@@ -10,10 +10,10 @@ project(LdpcMatrixGenerator VERSION 0.1.0 LANGUAGES C CXX)
 set(PROJECT_RELEASE 1)
 set(PROJECT_DESCRIPTION "A generator and tester for LDPC matrix.")
 
-file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/generated/self")
+file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/generated")
 configure_file(
     cmake/project.hpp.in
-    ${PROJECT_BINARY_DIR}/generated/self/project.hpp
+    ${PROJECT_BINARY_DIR}/generated/project.hpp
     @ONLY
 )
 
