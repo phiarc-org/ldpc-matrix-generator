@@ -13,8 +13,8 @@
 
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
     : config_(config)
-    , requests_(requests)
     , logger_("Record")
+    , requests_(requests)
 {
     std::filesystem::create_directories(config_.storage.path);
 

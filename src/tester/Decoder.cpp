@@ -63,8 +63,7 @@ void LdpcDecoder::DecodeStep()
             const size_t variable = decoder_matrix_.check_to_variable.neighbors[edge];
             const double extrinsic = (*posterior_llr_)[variable] - check_to_variable_messages_[edge];
             total_sign ^= extrinsic < 0;
-            const double magnitude = std::abs(extrinsic);
-            if (magnitude < smallest_first)
+            if (const double magnitude = std::abs(extrinsic); magnitude < smallest_first)
             {
                 smallest_second = smallest_first;
                 smallest_first = magnitude;
