@@ -35,8 +35,8 @@ int main(const int argc, char* argv[])
     TestData::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
 
-    BlockingQueue<SeedRequest> seed_requests;
-    BlockingQueue<RecordRequest> record_requests;
+    BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);
+    BlockingQueue<RecordRequest> record_requests(config.general.record_queue_size);
 
     LOG_DEBUG(logger, "Queue initialized");
 

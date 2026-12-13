@@ -18,6 +18,8 @@ struct Config
     {
         spdlog::level::level_enum log_level;
         size_t workers;
+        size_t seed_queue_size;
+        size_t record_queue_size;
         uint64_t seed;
         uint64_t data_seed;
     };

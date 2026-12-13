@@ -1,6 +1,8 @@
 [General]
 LogLevel = "trace"
 Workers = 1
+SeedQueueSize = 100
+RecordQueueSize = 100
 Seed = 0x0001
 
 [Storage]

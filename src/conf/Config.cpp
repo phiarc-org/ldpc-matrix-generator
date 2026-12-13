@@ -8,6 +8,7 @@
 
 
 #include <random>
+#include <limits>
 #include <self/conf/Config.hpp>
 
 #include <toml++/toml.hpp>
@@ -18,6 +19,8 @@ Config::Config(const std::string_view& log_path)
 
     general.log_level = spdlog::level::from_str(config["General"]["LogLevel"].value_or("info"));
     general.workers = config["General"]["Workers"].value_or(8);
+    general.seed_queue_size = config["General"]["SeedQueueSize"].value_or(std::numeric_limits<size_t>::max());
+    general.record_queue_size = config["General"]["RecordQueueSize"].value_or(std::numeric_limits<size_t>::max());
     general.seed = config["General"]["Seed"].value_or(std::random_device{}());
     storage.threshold = config["Storage"]["Threshold"].value_or(0.01);
     storage.path = config["Storage"]["Path"].value_or(std::string{"out"});
