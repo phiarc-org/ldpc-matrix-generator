@@ -13,9 +13,9 @@
 #include <self/generate/random/SeedRequest.hpp>
 #include <self/log/Logger.hpp>
 #include <self/tester/RecordRequest.hpp>
-
-#include "self/conf/Config.hpp"
-#include "self/generate/Matrix.hpp"
+#include <self/conf/Config.hpp>
+#include <self/generate/Matrix.hpp>
+#include <self/tester/TestData.hpp>
 
 class WorkerThread
 {
@@ -38,4 +38,6 @@ private:
 
     BlockingQueue<SeedRequest>& seeds_;
     BlockingQueue<RecordRequest>& recorder_;
+
+    double count_frac_ = static_cast<double>(matrix_.width - matrix_.height) / static_cast<double>(64 * TestData::data.size()) * 100;
 };

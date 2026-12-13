@@ -114,9 +114,7 @@ void WorkerThread::Run(const std::stop_token& st)
             code.clear();
         }
 
-        size_t count = TestData::data.size() / (matrix_.width - matrix_.height) * 64;
-
-        LOG_INFO(logger_, "Failed {}", static_cast<float>(false_count) / static_cast<float>(count));
+        LOG_DEBUG(logger_, "Failed {:06.2f}%", static_cast<float>(false_count) * count_frac_);
 
         matrix_.adjacency_list.neighbors.clear();
         matrix_.adjacency_list.offsets.clear();
