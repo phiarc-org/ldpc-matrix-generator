@@ -6,6 +6,8 @@
 - Add Load LDPC
 - Add Build Action
 - Add Google Test
+- Standardized Log Level
+- Update Log Recorder
 - Release v0.1-Beta
 - Add QC-LDPC Generate
 - Add PEG
