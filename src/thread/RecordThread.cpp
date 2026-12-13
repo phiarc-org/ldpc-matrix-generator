@@ -35,10 +35,6 @@ void RecordThread::Run()
         LOG_TRACE(logger_, "Handle Record Request");
 
         // TODO
-
-        *request.completed = true;
-
-        request.cv->notify_all();
     }
 
     LOG_INFO(logger_, "Thread Stopped");
