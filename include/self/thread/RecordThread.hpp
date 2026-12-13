@@ -1,0 +1,28 @@
+// =============================================================
+// Copyright (c) 2026 PhiARC Inc
+// Licensed under the Apache 2.0.
+// https://github.com/phiarc-org/ldpc-matrix-generator
+// =============================================================
+// Path /include/self/thread/RecordThread.hpp
+// Header for record thread.
+
+
+#pragma once
+
+#include <self/conf/Config.hpp>
+#include <self/log/Logger.hpp>
+#include <self/tester/RecordRequest.hpp>
+#include <self/util/Queue.hpp>
+
+class RecordThread
+{
+public:
+    RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests);
+
+    void Run();
+
+private:
+    const Config& config_;
+    BlockingQueue<RecordRequest>& requests_;
+    ThreadLogger logger_;
+};

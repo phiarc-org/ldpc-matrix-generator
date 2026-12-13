@@ -1,4 +1,4 @@
-add_library(LdpcMatrixGenerator_Tester Encoder.cpp Decoder.cpp)
+add_library(LdpcMatrixGenerator_Tester Encoder.cpp Decoder.cpp RecordRequest.cpp)
 add_library(LdpcMatrixGenerator::Tester ALIAS LdpcMatrixGenerator_Tester)
 
 target_include_directories(LdpcMatrixGenerator_Tester
