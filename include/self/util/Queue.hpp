@@ -18,6 +18,9 @@ template<typename T>
 class BlockingQueue
 {
 public:
+    BlockingQueue() = default;
+    BlockingQueue(size_t limit_capacity);
+
     void Push(T element);
     bool Pop(T& element);
 
@@ -32,6 +35,11 @@ private:
 
     size_t capacity_ = std::numeric_limits<size_t>::max();
 };
+
+template <typename T>
+BlockingQueue<T>::BlockingQueue(const size_t limit_capacity)
+    : capacity_(limit_capacity)
+{}
 
 template <typename T>
 void BlockingQueue<T>::Push(T element)
