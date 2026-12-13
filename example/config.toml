@@ -5,7 +5,7 @@ Seed = 0x0001
 
 [Storage]
 Threshold = 0.01
-Path = "./"
+Path = "out"
 
 [LDPC]
 Check = 4

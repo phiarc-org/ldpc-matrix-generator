@@ -8,3 +8,19 @@
 
 
 #include <self/thread/RecordThread.hpp>
+
+#include <chrono>
+
+RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
+    : config_(config)
+    , requests_(requests)
+    , logger_("Record")
+{
+    std::filesystem::create_directories(config_.storage.path);
+
+    const auto unix_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
+        std::chrono::system_clock::now().time_since_epoch()
+    ).count();
+    const std::filesystem::path record_path = config_.storage.path / std::to_string(unix_timestamp);
+    record_file_.open(record_path, std::ios::out);
+}

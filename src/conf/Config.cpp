@@ -20,7 +20,7 @@ Config::Config(const std::string_view& log_path)
     general.workers = config["General"]["Workers"].value_or(8);
     general.seed = config["General"]["Seed"].value_or(std::random_device{}());
     storage.threshold = config["Storage"]["Threshold"].value_or(0.01);
-    storage.path = config["Storage"]["Path"].value_or(std::string{"./"});
+    storage.path = config["Storage"]["Path"].value_or(std::string{"out"});
 
     ldpc.check = config["LDPC"]["Check"].value_or(64);
     ldpc.data = config["LDPC"]["Data"].value_or(64);

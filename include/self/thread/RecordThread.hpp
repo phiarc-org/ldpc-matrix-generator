@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <fstream>
+
 #include <self/conf/Config.hpp>
 #include <self/log/Logger.hpp>
 #include <self/tester/RecordRequest.hpp>
@@ -25,4 +27,5 @@ private:
     const Config& config_;
     BlockingQueue<RecordRequest>& requests_;
     ThreadLogger logger_;
+    std::ofstream record_file_;
 };
