@@ -28,12 +28,16 @@ void GeneratorManagerThread::Run()
     {
         LOG_TRACE(logger_, "Handle Seed Request");
 
-        *request.index = GetMatrixGenerateSeed(*request.seed);
-        LOG_TRACE(logger_, "Get Seed Request index: {}, seed: {}", *request.index, *request.seed);
+        {
+            std::lock_guard lock(*request.mutex);
 
-        *request.completed = true;
+            *request.index = GetMatrixGenerateSeed(*request.seed);
+            LOG_TRACE(logger_, "Get Seed Request index: {}, seed: {}", *request.index, *request.seed);
 
-        request.cv->notify_all();
+            *request.completed = true;
+        }
+
+        request.cv->notify_one();
     }
 
     LOG_INFO(logger_, "Thread Stopped");

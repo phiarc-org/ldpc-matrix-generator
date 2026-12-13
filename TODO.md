@@ -1,6 +1,5 @@
 # TODO List
 
-- Fix Data Competition for SeedRequest
 - Add Record File Title
 - Clarify the Semantics of Queue
 - Refactor
