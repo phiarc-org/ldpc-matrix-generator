@@ -1,5 +1,7 @@
 # TODO List
 
+- Align Google C++ Style
+- Fix the free pointer in WorkerThread Creator
 - Clarify the Semantics of Queue
 - Optimize the Copy of WorkerThread
 - Refactor
