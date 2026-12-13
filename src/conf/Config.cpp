@@ -19,7 +19,8 @@ Config::Config(const std::string_view& log_path)
     general.log_level = spdlog::level::from_str(config["General"]["LogLevel"].value_or("info"));
     general.workers = config["General"]["Workers"].value_or(8);
     general.seed = config["General"]["Seed"].value_or(std::random_device{}());
-    general.storage_threshold = config["General"]["StorageThreshold"].value_or(0.01);
+    storage.threshold = config["Storage"]["Threshold"].value_or(0.01);
+    storage.path = config["Storage"]["Path"].value_or(std::string{"./"});
 
     ldpc.check = config["LDPC"]["Check"].value_or(64);
     ldpc.data = config["LDPC"]["Data"].value_or(64);

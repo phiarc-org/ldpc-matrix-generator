@@ -3,6 +3,10 @@ LogLevel = "trace"
 Workers = 1
 Seed = 0x0001
 
+[Storage]
+Threshold = 0.01
+Path = "./"
+
 [LDPC]
 Check = 4
 Data = 4

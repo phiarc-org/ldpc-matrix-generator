@@ -20,7 +20,12 @@ struct Config
         size_t workers;
         uint64_t seed;
         uint64_t data_seed;
-        double storage_threshold;
+    };
+
+    struct Storage
+    {
+        double threshold;
+        std::filesystem::path path;
     };
 
     struct Ldpc
@@ -45,6 +50,7 @@ struct Config
     };
 
     General general{};
+    Storage storage{};
     Ldpc ldpc{};
     Test test{};
 
