@@ -42,9 +42,9 @@ void WorkerThread::Run(const std::stop_token& st)
         uint64_t seed{};
         std::mutex mutex;
         bool completed{false};
-        const SeedRequest request(&seed, &index, &completed, &mutex, &cv);
+        const SeedRequest seed_request(&seed, &index, &completed, &mutex, &cv);
         std::unique_lock lock(mutex);
-        seeds_.Push(request);
+        seeds_.Push(seed_request);
         LOG_DEBUG(logger_, "Push request");
 
         cv.wait(lock, [&completed] {return completed;});
@@ -114,7 +114,11 @@ void WorkerThread::Run(const std::stop_token& st)
             code.clear();
         }
 
-        LOG_DEBUG(logger_, "Failed {:06.2f}%", static_cast<float>(false_count) * count_frac_);
+        double pass_rate = static_cast<double>(false_count) * count_frac_;
+
+        const RecordRequest record_request(index, pass_rate);
+        recorder_.Push(record_request);
+        LOG_DEBUG(logger_, "Failed {:06.2f}%", pass_rate);
 
         matrix_.adjacency_list.neighbors.clear();
         matrix_.adjacency_list.offsets.clear();
