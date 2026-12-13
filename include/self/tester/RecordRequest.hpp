@@ -16,9 +16,4 @@ struct RecordRequest
 {
     std::size_t index;
     double value;
-
-    bool* completed;
-
-    std::mutex* mutex;
-    std::condition_variable* cv;
 };
