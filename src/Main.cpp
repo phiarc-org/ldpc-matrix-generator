@@ -13,6 +13,7 @@
 #include <self/thread/WorkerThread.hpp>
 #include <self/conf/Config.hpp>
 #include <self/tester/TestData.hpp>
+#include <self/thread/RecordThread.hpp>
 
 int main(const int argc, char* argv[])
 {
@@ -42,6 +43,10 @@ int main(const int argc, char* argv[])
     GeneratorManagerThread generator(config, seed_requests);
     std::jthread generatorThread(&GeneratorManagerThread::Run, &generator);
     LOG_DEBUG(logger, "Generator thread started");
+
+    RecordThread recorder(config, record_requests);
+    std::jthread recorderThread(&RecordThread::Run, &recorder);
+    LOG_DEBUG(logger, "Record thread started");
 
     std::vector<WorkerThread> workers;
     workers.reserve(config.general.workers);
