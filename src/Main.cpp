@@ -58,7 +58,10 @@ int main(const int argc, char* argv[])
     worker_threads.reserve(workers.size());
 
     for (WorkerThread& thread : workers)
-        worker_threads.emplace_back(&WorkerThread::Run, thread);
+        worker_threads.emplace_back([&thread](const std::stop_token& stop_token)
+        {
+            thread.Run(stop_token);
+        });
     LOG_DEBUG(logger, "Worker threads started");
 
     CtrlC::Wait();
