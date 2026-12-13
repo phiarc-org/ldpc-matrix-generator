@@ -34,7 +34,7 @@ void RecordThread::Run()
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
-        // TODO
+        record_file_ << request.index << ' ' << request.value << '\n';
     }
 
     LOG_INFO(logger_, "Thread Stopped");

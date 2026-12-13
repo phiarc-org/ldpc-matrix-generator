@@ -25,7 +25,8 @@ public:
 
 private:
     const Config& config_;
-    BlockingQueue<RecordRequest>& requests_;
     ThreadLogger logger_;
+
+    BlockingQueue<RecordRequest>& requests_;
     std::ofstream record_file_;
 };
