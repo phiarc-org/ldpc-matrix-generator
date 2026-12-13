@@ -1,6 +1,5 @@
 # TODO List
 
-- Add Record File Title
 - Clarify the Semantics of Queue
 - Optimize the Copy of WorkerThread
 - Refactor

@@ -8,6 +8,7 @@
 
 
 #include <self/thread/RecordThread.hpp>
+#include <project.hpp>
 
 #include <chrono>
 
@@ -23,6 +24,10 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     ).count();
     const std::filesystem::path record_path = config_.storage.path / std::to_string(unix_timestamp);
     record_file_.open(record_path, std::ios::out);
+
+    record_file_
+        << "Version " << project::kVersion <<'\n'
+        << "Seed " << config.general.seed << '\n';
 }
 
 void RecordThread::Run()
