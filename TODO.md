@@ -7,6 +7,8 @@
 - Update Log Recorder
 - Add Configuration Checker
 - Add Output for Record File Create Failed
+- Remove the global pointer
+- Update README
 - Release v0.1.0-Beta-1
 - Add QC-LDPC Generate
 - Add PEG
