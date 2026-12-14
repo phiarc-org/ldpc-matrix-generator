@@ -13,9 +13,9 @@
 #include <random>
 
 #include <self/generate/method/LowerTriangular.hpp>
-#include <self/tester/Encoder.hpp>
-#include <self/tester/TestData.hpp>
-#include <self/tester/Decoder.hpp>
+#include <self/core/Encoder.hpp>
+#include <self/core/TestData.hpp>
+#include <self/core/Decoder.hpp>
 
 WorkerThread::WorkerThread(
     const size_t& number,

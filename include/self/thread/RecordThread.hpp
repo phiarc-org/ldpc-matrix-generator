@@ -13,7 +13,7 @@
 
 #include <self/common/Config.hpp>
 #include <self/common/Logger.hpp>
-#include <self/tester/RecordRequest.hpp>
+#include <self/core/request/RecordRequest.hpp>
 #include <self/util/Queue.hpp>
 
 class RecordThread

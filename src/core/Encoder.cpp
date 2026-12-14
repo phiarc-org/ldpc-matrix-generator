@@ -7,7 +7,7 @@
 // LDPC encoder.
 
 
-#include <self/tester/Encoder.hpp>
+#include <self/core/Encoder.hpp>
 
 #include <random>
 

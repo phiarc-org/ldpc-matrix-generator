@@ -3,19 +3,10 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/generate/random/SeedRequest.hpp
-// Header for SeedRequest.
+// Path /src/core/request/RecordRequest.cpp
+// Record request.
 
 
-#pragma once
+#include <self/core/request/RecordRequest.hpp>
 
-struct SeedRequest
-{
-    std::uint64_t* seed;
-    size_t* index;
 
-    bool* completed;
-
-    std::mutex* mutex;
-    std::condition_variable_any* cv;
-};

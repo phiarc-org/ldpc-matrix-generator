@@ -10,12 +10,12 @@
 #pragma once
 
 #include <self/util/Queue.hpp>
-#include <self/generate/random/SeedRequest.hpp>
+#include <self/core/request/SeedRequest.hpp>
 #include <self/common/Logger.hpp>
-#include <self/tester/RecordRequest.hpp>
+#include <self/core/request/RecordRequest.hpp>
 #include <self/common/Config.hpp>
 #include <self/generate/Matrix.hpp>
-#include <self/tester/TestData.hpp>
+#include <self/core/TestData.hpp>
 
 class WorkerThread
 {

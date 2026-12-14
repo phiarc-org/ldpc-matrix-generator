@@ -3,10 +3,16 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/tester/RecordRequest.cpp
-// Record request.
+// Path /include/self/core/request/RecordRequest.hpp
+// Header for RecordRequest.
 
 
-#include <self/tester/RecordRequest.hpp>
+#pragma once
 
+#include <cstddef>
 
+struct RecordRequest
+{
+    std::size_t index;
+    double value;
+};

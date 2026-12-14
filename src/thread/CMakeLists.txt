@@ -11,5 +11,5 @@ target_link_libraries(LdpcMatrixGenerator_Thread
     PRIVATE
         spdlog::spdlog_header_only
         LdpcMatrixGenerator::Generate
-        LdpcMatrixGenerator::Tester
+        LdpcMatrixGenerator::Core
 )

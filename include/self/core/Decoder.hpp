@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/tester/Decoder.hpp
+// Path /include/self/core/Decoder.hpp
 // Header for LDPC decoder.
 
 

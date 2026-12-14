@@ -7,7 +7,7 @@
 // LDPC decoder.
 
 
-#include <self/tester/Decoder.hpp>
+#include <self/core/Decoder.hpp>
 
 LdpcDecoder::LdpcDecoder(const SparseMatrix& matrix, const double sigma, const double alpha)
     : decoder_matrix_(ToTannerMatrix(matrix))

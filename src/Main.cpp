@@ -12,7 +12,7 @@
 #include <self/thread/SeedGeneratorThread.hpp>
 #include <self/thread/WorkerThread.hpp>
 #include <self/common/Config.hpp>
-#include <self/tester/TestData.hpp>
+#include <self/core/TestData.hpp>
 #include <self/thread/RecordThread.hpp>
 
 int main(const int argc, char* argv[])

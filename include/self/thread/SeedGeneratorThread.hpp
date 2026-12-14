@@ -12,7 +12,7 @@
 #include <random>
 
 #include <self/util/Queue.hpp>
-#include <self/generate/random/SeedRequest.hpp>
+#include <self/core/request/SeedRequest.hpp>
 #include <self/util/GaussianGenerator.hpp>
 #include <self/common/Logger.hpp>
 #include <self/common/Config.hpp>
