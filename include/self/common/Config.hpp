@@ -53,6 +53,7 @@ struct Config
         size_t noise_length;
         double sigma;
         size_t max;
+        bool same_noise_for_parallel_tests;
     };
 
     General general{};

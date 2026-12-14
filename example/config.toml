@@ -21,3 +21,4 @@ Seed = 0x0001
 Block = 16
 Sigma = 0.5
 Max = 16
+SameNoiseForParallelTests = false

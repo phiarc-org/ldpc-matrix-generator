@@ -40,4 +40,5 @@ Config::Config(const std::string_view& log_path)
     test.noise_length = test.block * ldpc.width;
     test.sigma = config["Test"]["Sigma"].value_or(0.5);
     test.max = config["Test"]["Max"].value_or(16);
+    test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
 }
