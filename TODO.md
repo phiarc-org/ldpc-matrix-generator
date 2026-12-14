@@ -1,6 +1,5 @@
 # TODO List
 
-- Optimize the Copy of WorkerThread
 - Refactor
 - Add Load LDPC
 - Add Build Action
