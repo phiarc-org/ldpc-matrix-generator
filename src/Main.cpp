@@ -75,8 +75,8 @@ int main(const int argc, char* argv[])
         worker_thread.join();
     LOG_INFO(logger, "Worker thread stopped");
 
-    seed_requests.Close();
-    record_requests.Close();
+    seed_requests.NotifyNoMorePushes();
+    record_requests.NotifyNoMorePushes();
     LOG_INFO(logger, "Queue stopped");
 
     return 0;

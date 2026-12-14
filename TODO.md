@@ -1,6 +1,5 @@
 # TODO List
 
-- Clarify the Semantics of Queue
 - Optimize the Copy of WorkerThread
 - Refactor
 - Add Load LDPC

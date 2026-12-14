@@ -9,7 +9,6 @@
 
 #pragma once
 
-#include <cstddef>
 #include <limits>
 #include <mutex>
 #include <queue>
@@ -22,17 +21,17 @@ public:
     BlockingQueue() = default;
     explicit BlockingQueue(size_t limit_capacity);
 
-    void Push(T element);
+    bool Push(T element);
     bool Pop(T& element);
 
-    void Close();
+    void NotifyNoMorePushes();
 
 private:
     std::mutex mutex_;
     std::condition_variable cv_;
     std::condition_variable not_full_cv_;
     std::queue<T> queue_;
-    bool closed_ = false;
+    bool no_more_pushes_ = false;
 
     size_t capacity_ = std::numeric_limits<size_t>::max();
 };
@@ -43,17 +42,20 @@ BlockingQueue<T>::BlockingQueue(const size_t limit_capacity)
 {}
 
 template <typename T>
-void BlockingQueue<T>::Push(T element)
+bool BlockingQueue<T>::Push(T element)
 {
     std::unique_lock lock(mutex_);
     not_full_cv_.wait(lock, [this]
     {
-        return queue_.size() < capacity_;
+        return no_more_pushes_ || queue_.size() < capacity_;
     });
+
+    if (no_more_pushes_) return false;
 
     queue_.push(std::move(element));
     lock.unlock();
     cv_.notify_one();
+    return true;
 }
 
 template <typename T>
@@ -62,10 +64,10 @@ bool BlockingQueue<T>::Pop(T& element)
     std::unique_lock lock(mutex_);
     cv_.wait(lock, [this]
     {
-        return closed_ || !queue_.empty();
+        return no_more_pushes_ || !queue_.empty();
     });
 
-    if (queue_.empty() && closed_) return false;
+    if (queue_.empty() && no_more_pushes_) return false;
 
     element = std::move(queue_.front());
     queue_.pop();
@@ -76,11 +78,12 @@ bool BlockingQueue<T>::Pop(T& element)
 }
 
 template <typename T>
-void BlockingQueue<T>::Close()
+void BlockingQueue<T>::NotifyNoMorePushes()
 {
     {
         std::lock_guard lock(mutex_);
-        closed_ = true;
+        no_more_pushes_ = true;
     }
     cv_.notify_all();
+    not_full_cv_.notify_all();
 }
