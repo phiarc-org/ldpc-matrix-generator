@@ -48,6 +48,7 @@ struct Config
     struct Test
     {
         uint64_t seed;
+        size_t block;
         size_t length;
         size_t noise_length;
         double sigma;

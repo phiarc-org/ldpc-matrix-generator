@@ -35,8 +35,9 @@ Config::Config(const std::string_view& log_path)
     ldpc.width = ldpc.check + ldpc.data;
 
     test.seed = config["Test"]["Seed"].value_or(std::random_device{}());
-    test.length = config["Test"]["Length"].value_or(64);
-    test.noise_length = test.length / ldpc.data * ldpc.width;
+    test.block = config["Test"]["Block"].value_or(1);
+    test.length = test.block * ldpc.data;
+    test.noise_length = test.block * ldpc.width;
     test.sigma = config["Test"]["Sigma"].value_or(0.5);
     test.max = config["Test"]["Max"].value_or(16);
 }
