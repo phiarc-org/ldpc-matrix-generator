@@ -1,5 +1,7 @@
 # TODO List
 
+- Remove the global pointer
+- Split Record File
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test
@@ -7,7 +9,6 @@
 - Update Log Recorder
 - Add Configuration Checker
 - Add Output for Record File Create Failed
-- Remove the global pointer
 - Update README
 - Release v0.1.0-Beta-1
 - Add QC-LDPC Generate
@@ -15,6 +16,7 @@
 - Measure Widget Variance
 - Measure 4-Cycle
 - Allow Arbitrary Full Rank Matrix
+- Add test command
 - Release v1.0.0-Beta-1
 - Public Test
 - Release v1.0.0-Stable
