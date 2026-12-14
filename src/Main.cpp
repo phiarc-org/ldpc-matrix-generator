@@ -41,11 +41,11 @@ int main(const int argc, char* argv[])
     LOG_DEBUG(logger, "Queue initialized");
 
     SeedGeneratorThread seed_generator(config, seed_requests);
-    std::jthread generatorThread(&SeedGeneratorThread::Run, &seed_generator);
+    std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
     LOG_DEBUG(logger, "Generator thread started");
 
     RecordThread recorder(config, record_requests);
-    std::jthread recorderThread(&RecordThread::Run, &recorder);
+    std::jthread recorder_thread(&RecordThread::Run, &recorder);
     LOG_DEBUG(logger, "Record thread started");
 
     std::vector<WorkerThread> workers;
