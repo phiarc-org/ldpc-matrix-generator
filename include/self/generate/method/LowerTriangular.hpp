@@ -10,11 +10,11 @@
 #pragma once
 
 #include <self/generate/Matrix.hpp>
-#include <self/generate/random/Gaussian.hpp>
+#include <self/util/GaussianGenerator.hpp>
 
 namespace lower_triangular
 {
-    inline GaussianWeight* lower_triangular_weight;
-    void Init(GaussianWeight& weight);
+    inline GaussianGenerator* lower_triangular_weight;
+    void Init(GaussianGenerator& weight);
     void Fill(SparseMatrix& matrix, std::mt19937_64& rng);
 }

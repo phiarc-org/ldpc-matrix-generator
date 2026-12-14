@@ -9,7 +9,7 @@
 
 #include <self/generate/method/LowerTriangular.hpp>
 
-void lower_triangular::Init(GaussianWeight& weight)
+void lower_triangular::Init(GaussianGenerator& weight)
 {
     lower_triangular_weight = &weight;
 }
@@ -23,7 +23,7 @@ void lower_triangular::Fill(SparseMatrix& matrix, std::mt19937_64& rng)
         const size_t kRowLength = matrix.width + row_number + 1 - matrix.height;
         const size_t kWeight = std::ranges::min(
             kRowLength,
-            lower_triangular_weight->Generate(rng)
+            lower_triangular_weight->GenerateInteger(rng)
         );
 
         matrix.adjacency_list.neighbors.reserve(matrix.adjacency_list.neighbors.size() + kWeight);

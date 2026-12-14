@@ -13,7 +13,7 @@
 
 #include <self/util/Queue.hpp>
 #include <self/generate/random/SeedRequest.hpp>
-#include <self/generate/random/Gaussian.hpp>
+#include <self/util/GaussianGenerator.hpp>
 #include <self/common/Logger.hpp>
 #include <self/common/Config.hpp>
 
@@ -35,5 +35,5 @@ private:
     BlockingQueue<SeedRequest>& requests_;
     ThreadLogger logger_;
 
-    GaussianWeight weight_;
+    GaussianGenerator weight_;
 };
