@@ -40,9 +40,9 @@ int main(const int argc, char* argv[])
     );
 
     commands::ReplayArguments replay_args;
-    commands::RegisterReplay(app, replay_args);
+    commands::ReplayRegister(app, replay_args);
 
     CLI11_PARSE(app, argc, argv);
 
-
+    if (commands::ReplayParsed(app)) commands::Replay(replay_args);
 }

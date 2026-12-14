@@ -1,6 +1,5 @@
 # TODO List
 
-- Add Load LDPC
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
