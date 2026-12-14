@@ -88,7 +88,7 @@ void WorkerThread::Run(const std::stop_token& st)
                 for (size_t j = 0; j < 64; j++)
                     signal[j][i] =
                         (code[i] & (static_cast<uint64_t>(1) << j) ? -1.0 : 1.0)
-                        + test_data::noise[noise_index];
+                        + test_data::noise[config_.test.same_noise_for_parallel_tests ? noise_index : noise_index * 64 + j];
                 noise_index++;
             }
 

@@ -37,8 +37,8 @@ Config::Config(const std::string_view& log_path)
     test.seed = config["Test"]["Seed"].value_or(std::random_device{}());
     test.block = config["Test"]["Block"].value_or(1);
     test.length = test.block * ldpc.data;
-    test.noise_length = test.block * ldpc.width;
+    test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
+    test.noise_length = test.block * ldpc.width * (test.same_noise_for_parallel_tests ? 1 : 64);
     test.sigma = config["Test"]["Sigma"].value_or(0.5);
     test.max = config["Test"]["Max"].value_or(16);
-    test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
 }
