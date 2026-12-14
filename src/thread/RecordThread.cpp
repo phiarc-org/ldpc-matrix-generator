@@ -35,7 +35,7 @@ void RecordThread::Run(const std::stop_token& stop_token)
     LOG_INFO(logger_, "Record Thread Started");
 
     RecordRequest request{};
-    while (requests_.Pop(request))
+    while (!stop_token.stop_requested() || requests_.Pop(request))
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
