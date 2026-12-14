@@ -1,0 +1,13 @@
+add_executable(LdpcMatrixCommand Command.cpp)
+target_compile_features(LdpcMatrixCommand PRIVATE cxx_std_23)
+
+target_include_directories(LdpcMatrixCommand
+    PRIVATE
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${PROJECT_BINARY_DIR}/generated>
+)
+
+target_link_libraries(LdpcMatrixCommand
+    PRIVATE
+        LdpcMatrixGenerator::Matrix
+)
