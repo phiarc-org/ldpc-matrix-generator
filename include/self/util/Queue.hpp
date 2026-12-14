@@ -20,7 +20,7 @@ class BlockingQueue
 {
 public:
     BlockingQueue() = default;
-    BlockingQueue(size_t limit_capacity);
+    explicit BlockingQueue(size_t limit_capacity);
 
     void Push(T element);
     bool Pop(T& element);
