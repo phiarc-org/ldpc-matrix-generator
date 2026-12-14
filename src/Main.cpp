@@ -9,7 +9,7 @@
 #include <ctrlc/CtrlC.hpp>
 
 #include <self/common/Logger.hpp>
-#include <self/generate/GeneratorManagerThread.hpp>
+#include <self/thread/SeedGeneratorThread.hpp>
 #include <self/thread/WorkerThread.hpp>
 #include <self/common/Config.hpp>
 #include <self/tester/TestData.hpp>
@@ -40,8 +40,8 @@ int main(const int argc, char* argv[])
 
     LOG_DEBUG(logger, "Queue initialized");
 
-    GeneratorManagerThread generator(config, seed_requests);
-    std::jthread generatorThread(&GeneratorManagerThread::Run, &generator);
+    SeedGeneratorThread seed_generator(config, seed_requests);
+    std::jthread generatorThread(&SeedGeneratorThread::Run, &seed_generator);
     LOG_DEBUG(logger, "Generator thread started");
 
     RecordThread recorder(config, record_requests);

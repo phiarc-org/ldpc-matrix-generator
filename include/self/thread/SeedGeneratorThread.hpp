@@ -3,8 +3,8 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/generate/GeneratorManagerThread.hpp
-// Header for generator manager thread.
+// Path /include/self/thread/SeedGeneratorThread.hpp
+// Header for seed generator thread.
 
 
 #pragma once
@@ -17,10 +17,10 @@
 #include <self/common/Logger.hpp>
 #include <self/common/Config.hpp>
 
-class GeneratorManagerThread
+class SeedGeneratorThread
 {
 public:
-    GeneratorManagerThread(
+    SeedGeneratorThread(
         const Config& config,
         BlockingQueue<SeedRequest>& requests
     );

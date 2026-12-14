@@ -1,4 +1,4 @@
-add_library(LdpcMatrixGenerator_Generate Matrix.cpp GeneratorManagerThread.cpp method/LowerTriangular.cpp)
+add_library(LdpcMatrixGenerator_Generate Matrix.cpp method/LowerTriangular.cpp)
 add_library(LdpcMatrixGenerator::Generate ALIAS LdpcMatrixGenerator_Generate)
 
 target_include_directories(LdpcMatrixGenerator_Generate

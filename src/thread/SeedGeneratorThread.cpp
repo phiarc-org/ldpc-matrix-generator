@@ -3,25 +3,25 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/generate/GeneratorManagerThread.cpp
-// Thread for generator manager.
+// Path /src/thread/SeedGeneratorThread.cpp
+// Seed generator thread.
 
 
-#include <self/generate/GeneratorManagerThread.hpp>
+#include <self/thread/SeedGeneratorThread.hpp>
 #include <self/generate/method/LowerTriangular.hpp>
 
-GeneratorManagerThread::GeneratorManagerThread(const Config& config, BlockingQueue<SeedRequest>& requests)
+SeedGeneratorThread::SeedGeneratorThread(const Config& config, BlockingQueue<SeedRequest>& requests)
     : rng_(config.general.seed)
     , requests_(requests)
-    , logger_("Generator")
+    , logger_("Seed Generator")
     , weight_(config.ldpc.row_width, config.ldpc.sigma, config.ldpc.width)
 {
     lower_triangular::Init(weight_);
 }
 
-void GeneratorManagerThread::Run()
+void SeedGeneratorThread::Run()
 {
-    LOG_INFO(logger_, "Generator Thread Started");
+    LOG_INFO(logger_, "Seed Generator Thread Started");
 
     SeedRequest request{};
     while (requests_.Pop(request))
@@ -43,7 +43,7 @@ void GeneratorManagerThread::Run()
     LOG_INFO(logger_, "Thread Stopped");
 }
 
-size_t GeneratorManagerThread::GetMatrixGenerateSeed(uint64_t& seed)
+size_t SeedGeneratorThread::GetMatrixGenerateSeed(uint64_t& seed)
 {
     seed = rng_();
     return index_++;
