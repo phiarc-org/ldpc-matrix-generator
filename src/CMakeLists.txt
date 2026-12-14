@@ -11,14 +11,14 @@ target_link_libraries(LdpcMatrixGenerator
     PRIVATE
         spdlog::spdlog_header_only
         PhiARC::CtrlC
-        LdpcMatrixGenerator::Generate
+        LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Util
         LdpcMatrixGenerator::Thread
         LdpcMatrixGenerator::Common
         LdpcMatrixGenerator::Core
 )
 
-add_subdirectory(generate)
+add_subdirectory(matrix)
 add_subdirectory(util)
 add_subdirectory(thread)
 add_subdirectory(common)

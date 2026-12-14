@@ -9,7 +9,7 @@
 
 #pragma once
 
-#include <self/generate/Matrix.hpp>
+#include <self/matrix/Matrix.hpp>
 
 class LdpcDecoder
 {

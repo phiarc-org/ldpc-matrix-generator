@@ -3,11 +3,11 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/generate/Matrix.cpp
+// Path /src/matrix/Matrix.cpp
 // Matrix.
 
 
-#include <self/generate/Matrix.hpp>
+#include <self/matrix/Matrix.hpp>
 
 namespace matrix_util
 {

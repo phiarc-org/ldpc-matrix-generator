@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/generate/MatrixFormatter.tpp
+// Path /include/self/matrix/Formatter.tpp
 // Formatter for Matrix.
 
 

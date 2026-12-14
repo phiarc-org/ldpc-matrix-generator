@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/generate/Matrix.hpp
+// Path /include/self/matrix/Matrix.hpp
 // Header for matrix.
 
 
@@ -64,4 +64,4 @@ struct TannerMatrix
 Matrix ToMatrix(const SparseMatrix& matrix);
 TannerMatrix ToTannerMatrix(const SparseMatrix& matrix);
 
-#include <self/generate/MatrixFormatter.tpp>
+#include <self/matrix/Formatter.tpp>

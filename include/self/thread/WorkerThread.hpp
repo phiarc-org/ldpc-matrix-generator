@@ -14,7 +14,7 @@
 #include <self/common/Logger.hpp>
 #include <self/core/request/RecordRequest.hpp>
 #include <self/common/Config.hpp>
-#include <self/generate/Matrix.hpp>
+#include <self/matrix/Matrix.hpp>
 #include <self/core/TestData.hpp>
 
 class WorkerThread

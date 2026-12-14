@@ -3,11 +3,11 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/generate/method/LowerTriangular.cpp
+// Path /src/matrix/generator/LowerTriangular.cpp
 // Generate LowerTriangular Matrix.
 
 
-#include <self/generate/method/LowerTriangular.hpp>
+#include <self/matrix/generator/LowerTriangular.hpp>
 
 void lower_triangular::Init(GaussianGenerator& weight)
 {
