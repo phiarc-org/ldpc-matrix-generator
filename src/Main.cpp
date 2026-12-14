@@ -48,7 +48,10 @@ int main(const int argc, char* argv[])
     LOG_DEBUG(logger, "Generator thread started");
 
     RecordThread recorder(config, record_queue);
-    std::jthread recorderThread(&RecordThread::Run, &recorder);
+    std::jthread recorder_thread([record_thread = &recorder](const std::stop_token& stop_token)
+    {
+        record_thread->Run(stop_token);
+    });
     LOG_DEBUG(logger, "Record thread started");
 
     std::vector<WorkerThread> workers;
@@ -79,12 +82,15 @@ int main(const int argc, char* argv[])
     LOG_INFO(logger, "Worker thread stopped");
 
     generator_thread.request_stop();
-    seed_queue.Close();
+    recorder_thread.request_stop();
+    LOG_INFO(logger, "Request other thread stopped");
 
+    seed_queue.Close();
     record_queue.Close();
     LOG_INFO(logger, "Queue stopped");
 
     generator_thread.join();
+    recorder_thread.join();
 
     return 0;
 }
