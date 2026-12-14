@@ -19,12 +19,12 @@ GeneratorManagerThread::GeneratorManagerThread(const Config& config, BlockingQue
     lower_triangular::Init(weight_);
 }
 
-void GeneratorManagerThread::Run()
+void GeneratorManagerThread::Run(const std::stop_token& stop_token)
 {
     LOG_INFO(logger_, "Generator Thread Started");
 
     SeedRequest request{};
-    while (requests_.Pop(request))
+    while (!stop_token.stop_requested() && requests_.Pop(request))
     {
         LOG_TRACE(logger_, "Handle Seed Request");
 

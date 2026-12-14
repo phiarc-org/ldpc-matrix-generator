@@ -41,7 +41,10 @@ int main(const int argc, char* argv[])
     LOG_DEBUG(logger, "Queue initialized");
 
     GeneratorManagerThread generator(config, seed_requests);
-    std::jthread generatorThread(&GeneratorManagerThread::Run, &generator);
+    std::jthread generator_thread([generator_manager = &generator](const std::stop_token& stop_token)
+    {
+        generator_manager->Run(stop_token);
+    });
     LOG_DEBUG(logger, "Generator thread started");
 
     RecordThread recorder(config, record_requests);
@@ -75,9 +78,13 @@ int main(const int argc, char* argv[])
         worker_thread.join();
     LOG_INFO(logger, "Worker thread stopped");
 
+    generator_thread.request_stop();
     seed_requests.Close();
+
     record_requests.Close();
     LOG_INFO(logger, "Queue stopped");
+
+    generator_thread.join();
 
     return 0;
 }

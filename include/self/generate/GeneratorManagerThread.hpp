@@ -25,7 +25,7 @@ public:
         BlockingQueue<SeedRequest>& requests
     );
 
-    void Run();
+    void Run(const std::stop_token& stop_token);
 
     size_t GetMatrixGenerateSeed(uint64_t& seed);
 
