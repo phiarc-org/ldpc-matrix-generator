@@ -1,5 +1,8 @@
 # TODO List
 
+- Fix float trans
+- Fix over-boundary for test data
+- Change the Relevance of 64-bit code
 - Add Load LDPC
 - Add Build Action
 - Add Google Test
