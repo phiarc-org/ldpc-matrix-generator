@@ -16,7 +16,7 @@ GeneratorManagerThread::GeneratorManagerThread(const Config& config, BlockingQue
     , logger_("Generator")
     , weight_(config.ldpc.row_width, config.ldpc.sigma, config.ldpc.width)
 {
-    LowerTriangular::Init(weight_);
+    lower_triangular::Init(weight_);
 }
 
 void GeneratorManagerThread::Run()

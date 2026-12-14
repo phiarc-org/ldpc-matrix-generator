@@ -12,9 +12,9 @@
 #include <self/generate/Matrix.hpp>
 #include <self/generate/random/Gaussian.hpp>
 
-namespace LowerTriangular
+namespace lower_triangular
 {
-    inline GaussianWeight* g_lower_triangular_weight;
+    inline GaussianWeight* lower_triangular_weight;
     void Init(GaussianWeight& weight);
     void Fill(SparseMatrix& matrix, std::mt19937_64& rng);
 }

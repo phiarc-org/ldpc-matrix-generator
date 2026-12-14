@@ -41,7 +41,7 @@ struct std::formatter<SparseMatrix> : std::formatter<std::string>
 
     static constexpr auto format(const SparseMatrix& matrix_in, std::format_context& ctx)
     {
-        const Matrix matrix = ToMatrix(matrix_in);
-        return std::formatter<Matrix>::format(matrix, ctx);
+        const Matrix kMatrix = ToMatrix(matrix_in);
+        return std::formatter<Matrix>::format(kMatrix, ctx);
     }
 };

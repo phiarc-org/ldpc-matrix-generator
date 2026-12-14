@@ -39,5 +39,5 @@ private:
     BlockingQueue<SeedRequest>& seeds_;
     BlockingQueue<RecordRequest>& recorder_;
 
-    double count_frac_ = static_cast<double>(matrix_.width - matrix_.height) / static_cast<double>(64 * TestData::data.size()) * 100;
+    double count_frac_ = static_cast<double>(matrix_.width - matrix_.height) / static_cast<double>(64 * test_data::data.size()) * 100;
 };

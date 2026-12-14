@@ -9,7 +9,10 @@
 
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
 #include <filesystem>
+#include <string_view>
 #include <spdlog/spdlog.h>
 
 struct Config

@@ -22,8 +22,8 @@ std::vector<bool> LdpcDecoder::GetCode() const
     std::vector<bool> code;
     code.reserve(posterior_llr_->size());
 
-    for (const double& llr : *posterior_llr_)
-        code.push_back(llr < 0);
+    for (const double& kLlr : *posterior_llr_)
+        code.push_back(kLlr < 0);
 
     return code;
 }
@@ -60,26 +60,26 @@ void LdpcDecoder::DecodeStep()
         size_t smallest_first_edge = std::numeric_limits<size_t>::max();
         for (size_t edge = decoder_matrix_.check_to_variable.offsets[cn]; edge < decoder_matrix_.check_to_variable.offsets[cn + 1]; edge++)
         {
-            const size_t variable = decoder_matrix_.check_to_variable.neighbors[edge];
-            const double extrinsic = (*posterior_llr_)[variable] - check_to_variable_messages_[edge];
-            total_sign ^= extrinsic < 0;
-            if (const double magnitude = std::abs(extrinsic); magnitude < smallest_first)
+            const size_t kVariable = decoder_matrix_.check_to_variable.neighbors[edge];
+            const double kExtrinsic = (*posterior_llr_)[kVariable] - check_to_variable_messages_[edge];
+            total_sign ^= kExtrinsic < 0;
+            if (const double kMagnitude = std::abs(kExtrinsic); kMagnitude < smallest_first)
             {
                 smallest_second = smallest_first;
-                smallest_first = magnitude;
+                smallest_first = kMagnitude;
                 smallest_first_edge = edge;
             }
-            else if (magnitude < smallest_second)
-                smallest_second = magnitude;
+            else if (kMagnitude < smallest_second)
+                smallest_second = kMagnitude;
         }
 
         for (size_t edge = decoder_matrix_.check_to_variable.offsets[cn]; edge < decoder_matrix_.check_to_variable.offsets[cn + 1]; edge++)
         {
-            const size_t variable = decoder_matrix_.check_to_variable.neighbors[edge];
-            const double extrinsic = (*posterior_llr_)[variable] - check_to_variable_messages_[edge];
-            const double magnitude = edge == smallest_first_edge ? smallest_second : smallest_first;
-            const bool output_sign = total_sign ^ (extrinsic < 0);
-            check_to_variable_messages_[edge] = alpha_ * (output_sign ? -magnitude : magnitude);
+            const size_t kVariable = decoder_matrix_.check_to_variable.neighbors[edge];
+            const double kExtrinsic = (*posterior_llr_)[kVariable] - check_to_variable_messages_[edge];
+            const double kMagnitude = edge == smallest_first_edge ? smallest_second : smallest_first;
+            const bool kOutputSign = total_sign ^ (kExtrinsic < 0);
+            check_to_variable_messages_[edge] = alpha_ * (kOutputSign ? -kMagnitude : kMagnitude);
         }
     }
 
@@ -91,13 +91,13 @@ void LdpcDecoder::DecodeStep()
 
 bool LdpcDecoder::Check() const
 {
-    std::vector<bool> code = GetCode();
+    const std::vector<bool> kCode = GetCode();
 
     for (size_t cn = 0; cn < decoder_matrix_.height; cn++)
     {
         bool sign = false;
         for (size_t index = decoder_matrix_.check_to_variable.offsets[cn]; index < decoder_matrix_.check_to_variable.offsets[cn + 1]; index++)
-            sign ^= code[decoder_matrix_.check_to_variable.neighbors[index]];
+            sign ^= kCode[decoder_matrix_.check_to_variable.neighbors[index]];
         if (sign) return false;
     }
 

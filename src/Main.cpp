@@ -17,7 +17,7 @@
 
 int main(const int argc, char* argv[])
 {
-    Logger::InitLogger();
+    logger::InitLogger();
     CtrlC::Init();
 
     std::string path;
@@ -32,7 +32,7 @@ int main(const int argc, char* argv[])
 
     LOG_INFO(logger, "Running seed: {}", config.general.seed);
 
-    TestData::Init(config.test);
+    test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
 
     BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);

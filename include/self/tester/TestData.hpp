@@ -10,10 +10,11 @@
 #pragma once
 
 #include <random>
+#include <vector>
 
 #include <self/conf/Config.hpp>
 
-namespace TestData
+namespace test_data
 {
     inline std::vector<uint64_t> data{};
     inline std::vector<double> noise{};

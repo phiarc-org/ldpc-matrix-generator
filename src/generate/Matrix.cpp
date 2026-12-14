@@ -9,7 +9,7 @@
 
 #include <self/generate/Matrix.hpp>
 
-namespace MatrixUtil
+namespace matrix_util
 {
     size_t GetLocation(const size_t width, const size_t row, const size_t column)
     {
@@ -26,10 +26,10 @@ namespace MatrixUtil
 
     OffsetLocation GetOffset(const size_t width, const size_t row, const size_t column)
     {
-        const size_t location = GetLocation(width, row, column);
+        const size_t kLocation = GetLocation(width, row, column);
         return OffsetLocation {
-            .index = location >> 6,
-            .offset = location & 63
+            .index = kLocation >> 6,
+            .offset = kLocation & 63
         };
     }
 
@@ -38,35 +38,35 @@ namespace MatrixUtil
 Matrix::Matrix(const size_t width, const size_t height)
     : width(width), height(height)
 {
-    auto [index, offset] = MatrixUtil::GetOffset(width, height, width);
+    auto [index, offset] = matrix_util::GetOffset(width, height, width);
 
     data = std::vector<uint64_t>(index + 1);
 }
 
 bool Matrix::Get(const size_t location) const
 {
-    auto [index, offset] = MatrixUtil::GetOffset(location);
+    auto [index, offset] = matrix_util::GetOffset(location);
 
     return (data[index] >> offset) & uint64_t{1};
 }
 
 bool Matrix::Get(const size_t row, const size_t column) const
 {
-    auto [index, offset] = MatrixUtil::GetOffset(width, row, column);
+    auto [index, offset] = matrix_util::GetOffset(width, row, column);
 
     return (data[index] >> offset) & uint64_t{1};
 }
 
 void Matrix::Set(const size_t location)
 {
-    auto [index, offset] = MatrixUtil::GetOffset(location);
+    auto [index, offset] = matrix_util::GetOffset(location);
 
     data[index] = data[index] | (uint64_t{1} << offset);
 }
 
 void Matrix::Set(const size_t row, const size_t column)
 {
-    auto [index, offset] = MatrixUtil::GetOffset(width, row, column);
+    auto [index, offset] = matrix_util::GetOffset(width, row, column);
 
     data[index] = data[index] | (uint64_t{1} << offset);
 }
@@ -100,8 +100,8 @@ TannerMatrix ToTannerMatrix(const SparseMatrix& matrix)
     for (size_t cn = 0; cn < matrix.height; cn++)
         for (size_t index = matrix.adjacency_list.offsets[cn]; index < matrix.adjacency_list.offsets[cn + 1]; index++)
         {
-            const size_t vn_location = matrix.adjacency_list.neighbors[index];
-            vn_number[vn_location] ++;
+            const size_t kVariableLocation = matrix.adjacency_list.neighbors[index];
+            vn_number[kVariableLocation]++;
         }
 
     result.variable_to_check.offsets[0] = 0;
@@ -118,9 +118,9 @@ TannerMatrix ToTannerMatrix(const SparseMatrix& matrix)
     {
         for (size_t index = matrix.adjacency_list.offsets[cn]; index < matrix.adjacency_list.offsets[cn + 1]; index++)
         {
-            const size_t vn_location = matrix.adjacency_list.neighbors[index];
-            result.check_to_variable.neighbors.push_back(vn_location);
-            result.variable_to_check.neighbors[vn_number[vn_location]++] = cn;
+            const size_t kVariableLocation = matrix.adjacency_list.neighbors[index];
+            result.check_to_variable.neighbors.push_back(kVariableLocation);
+            result.variable_to_check.neighbors[vn_number[kVariableLocation]++] = cn;
         }
         result.check_to_variable.offsets[cn + 1] = result.check_to_variable.neighbors.size();
     }

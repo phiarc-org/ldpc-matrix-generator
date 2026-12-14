@@ -9,6 +9,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 #include <vector>
 #include <self/util/AdjacencyList.hpp>
@@ -19,7 +20,7 @@ struct OffsetLocation
     size_t offset;
 };
 
-namespace MatrixUtil
+namespace matrix_util
 {
     size_t GetLocation(size_t width, size_t row, size_t column);
     OffsetLocation GetOffset(size_t location);

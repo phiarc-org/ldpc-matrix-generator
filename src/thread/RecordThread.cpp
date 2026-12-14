@@ -19,11 +19,11 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
 {
     std::filesystem::create_directories(config_.storage.path);
 
-    const auto unix_timestamp = std::chrono::duration_cast<std::chrono::seconds>(
+    const auto kUnixTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
-    const std::filesystem::path record_path = config_.storage.path / std::to_string(unix_timestamp);
-    record_file_.open(record_path, std::ios::out);
+    const std::filesystem::path kRecordPath = config_.storage.path / std::to_string(kUnixTimestamp);
+    record_file_.open(kRecordPath, std::ios::out);
 
     record_file_
         << "Version " << project::kVersion <<'\n'

@@ -28,12 +28,12 @@ void LdpcEncoder::Encode()
 
 void LdpcEncoder::EncodeStep()
 {
-    const size_t index_code = code_.size();
-    const size_t index_data = code_.size() + matrix_.height - matrix_.width;
+    const size_t kCodeIndex = code_.size();
+    const size_t kDataIndex = code_.size() + matrix_.height - matrix_.width;
 
     code_.push_back(0);
 
-    for (size_t i = matrix_.adjacency_list.offsets[index_data]; i < matrix_.adjacency_list.offsets[index_data + 1]; i++)
-        code_[index_code] ^= code_[matrix_.adjacency_list.neighbors[i]];
+    for (size_t i = matrix_.adjacency_list.offsets[kDataIndex]; i < matrix_.adjacency_list.offsets[kDataIndex + 1]; i++)
+        code_[kCodeIndex] ^= code_[matrix_.adjacency_list.neighbors[i]];
 
 }

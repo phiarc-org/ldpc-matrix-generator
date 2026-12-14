@@ -24,11 +24,11 @@ public:
     size_t Generate(std::mt19937_64& rng) const
     {
         std::normal_distribution<> distribution(distribution_.param());
-        const double value = distribution(rng);
+        const double kValue = distribution(rng);
 
-        const auto rounded = static_cast<size_t>(std::round(value));
+        const auto kRounded = static_cast<size_t>(std::round(kValue));
 
-        return std::clamp<size_t>(rounded, 0, max_weight_);
+        return std::clamp<size_t>(kRounded, 0, max_weight_);
     }
 
 private:

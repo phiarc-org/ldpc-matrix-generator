@@ -9,9 +9,13 @@
 
 #pragma once
 
+#include <format>
+#include <string>
+#include <utility>
+
 #include <spdlog/spdlog.h>
 
-namespace Logger
+namespace logger
 {
     inline spdlog::logger* logger = spdlog::default_logger_raw();
     inline void InitLogger()
@@ -42,7 +46,7 @@ public:
         std::format_string<Args...> format,
         Args&&... args)
     {
-        Logger::logger->log(
+        logger::logger->log(
             spdlog::source_loc{file, line, func},
             level,
             "[Thread {}] {}",

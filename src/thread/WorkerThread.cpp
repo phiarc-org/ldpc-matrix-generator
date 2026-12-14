@@ -51,7 +51,7 @@ void WorkerThread::Run(const std::stop_token& st)
         LOG_DEBUG(logger_, "Complete request {}", seed);
         std::mt19937_64 rng(seed);
 
-        LowerTriangular::Fill(matrix_, rng);
+        lower_triangular::Fill(matrix_, rng);
         LOG_TRACE(logger_, "Generate matrix \n{}", matrix_);
 
         LdpcEncoder encoder(matrix_);
@@ -70,14 +70,14 @@ void WorkerThread::Run(const std::stop_token& st)
 
         size_t false_count{0};
 
-        while (data_index < TestData::data.size())
+        while (data_index < test_data::data.size())
         {
             code.resize(matrix_.width - matrix_.height);
             code.reserve(matrix_.width);
 
             for (size_t i = 0; i < matrix_.width - matrix_.height; i++)
             {
-                code[i] = TestData::data[data_index];
+                code[i] = test_data::data[data_index];
                 data_index++;
             }
 
@@ -88,7 +88,7 @@ void WorkerThread::Run(const std::stop_token& st)
                 for (size_t j = 0; j < 64; j++)
                     signal[j][i] =
                         (code[i] & (static_cast<uint64_t>(1) << j) ? -1.0 : 1.0)
-                        + TestData::noise[noise_index];
+                        + test_data::noise[noise_index];
                 noise_index++;
             }
 
