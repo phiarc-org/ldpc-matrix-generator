@@ -30,8 +30,8 @@ void lower_triangular::Generate(SparseMatrix& matrix, std::mt19937_64& rng)
 
         matrix.adjacency_list.neighbors.push_back(kRowLength - 1);
 
-        std::vector<size_t> indexes(kRowLength);
-        for (size_t i = 0; i < kRowLength; i++)
+        std::vector<size_t> indexes(kRowLength - 1);
+        for (size_t i = 0; i < indexes.size(); i++)
             indexes[i] = i + kRowStart;
 
         for (size_t iteration_count = 1; iteration_count < kWeight; iteration_count++)
