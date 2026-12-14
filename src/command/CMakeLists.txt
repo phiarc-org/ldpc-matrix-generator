@@ -9,5 +9,6 @@ target_include_directories(LdpcMatrixCommand
 
 target_link_libraries(LdpcMatrixCommand
     PRIVATE
+        CLI11::CLI11
         LdpcMatrixGenerator::Matrix
 )
