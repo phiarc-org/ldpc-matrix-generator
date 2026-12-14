@@ -16,20 +16,20 @@ class LdpcDecoder
 public:
     explicit LdpcDecoder(const SparseMatrix& matrix, double sigma, double alpha);
 
-    [[nodiscard]] std::vector<bool> GetCode() const;
-    void Load(std::vector<double>& signal);
+    [[nodiscard]] std::vector<bool> GetDecodedBits() const;
+    void LoadSignal(std::vector<double>& received_signal);
 
-    bool Decode(size_t max);
+    bool Decode(size_t max_iterations);
 
-    void DecodeStep();
-    [[nodiscard]] bool Check() const;
+    void RunNmsIteration();
+    [[nodiscard]] bool SatisfiesParityChecks() const;
 
 private:
-    const TannerMatrix decoder_matrix_;
+    const TannerMatrix tanner_matrix_;
     const SparseMatrix& encoder_matrix_;
 
-    const double frac_sigma_2_;
-    const double alpha_;
+    const double llr_scale_;
+    const double nms_scale_;
 
     std::vector<double>* posterior_llr_{};
 

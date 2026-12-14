@@ -16,7 +16,7 @@ SeedGeneratorThread::SeedGeneratorThread(const Config& config, BlockingQueue<See
     , logger_("Seed Generator")
     , weight_(config.ldpc.row_width, config.ldpc.sigma, config.ldpc.width)
 {
-    lower_triangular::Init(weight_);
+    lower_triangular::SetWeightGenerator(weight_);
 }
 
 void SeedGeneratorThread::Run()
@@ -29,21 +29,21 @@ void SeedGeneratorThread::Run()
         LOG_TRACE(logger_, "Handle Seed Request");
 
         {
-            std::lock_guard lock(*request.mutex);
+            std::lock_guard lock(*request.completion_mutex);
 
-            *request.index = GetMatrixGenerateSeed(*request.seed);
-            LOG_TRACE(logger_, "Get Seed Request index: {}, seed: {}", *request.index, *request.seed);
+            *request.matrix_index_output = GenerateSeed(*request.seed_output);
+            LOG_TRACE(logger_, "Get Seed Request index: {}, seed: {}", *request.matrix_index_output, *request.seed_output);
 
-            *request.completed = true;
+            *request.is_completed = true;
         }
 
-        request.cv->notify_one();
+        request.completion_cv->notify_one();
     }
 
     LOG_INFO(logger_, "Thread Stopped");
 }
 
-size_t SeedGeneratorThread::GetMatrixGenerateSeed(uint64_t& seed)
+size_t SeedGeneratorThread::GenerateSeed(uint64_t& seed)
 {
     seed = rng_();
     return index_++;

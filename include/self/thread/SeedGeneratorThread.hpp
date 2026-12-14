@@ -27,7 +27,7 @@ public:
 
     void Run();
 
-    size_t GetMatrixGenerateSeed(uint64_t& seed);
+    size_t GenerateSeed(uint64_t& seed);
 
 private:
     std::mt19937_64 rng_;

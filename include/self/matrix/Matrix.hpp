@@ -27,13 +27,13 @@ namespace matrix_util
     OffsetLocation GetOffset(size_t width, size_t row, size_t column);
 }
 
-struct Matrix
+struct DenseMatrix
 {
     std::vector<uint64_t> data;
     size_t width;
     size_t height;
 
-    Matrix(size_t width, size_t height);
+    DenseMatrix(size_t width, size_t height);
 
     [[nodiscard]] bool Get(size_t location) const;
     [[nodiscard]] bool Get(size_t row, size_t column) const;
@@ -61,7 +61,7 @@ struct TannerMatrix
     TannerMatrix(size_t width, size_t height);
 };
 
-Matrix ToMatrix(const SparseMatrix& matrix);
+DenseMatrix ToDenseMatrix(const SparseMatrix& matrix);
 TannerMatrix ToTannerMatrix(const SparseMatrix& matrix);
 
 #include <self/matrix/Formatter.tpp>

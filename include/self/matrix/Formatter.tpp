@@ -12,13 +12,13 @@
 #include <format>
 
 template <>
-struct std::formatter<Matrix> : std::formatter<std::string>
+struct std::formatter<DenseMatrix> : std::formatter<std::string>
 {
     static constexpr auto parse(const std::format_parse_context& ctx) {
         return ctx.begin();
     }
 
-    static constexpr auto format(const Matrix& matrix, std::format_context& ctx)
+    static constexpr auto format(const DenseMatrix& matrix, std::format_context& ctx)
     {
         auto out = ctx.out();
         for (size_t row = 0; row < matrix.height; row++)
@@ -41,7 +41,7 @@ struct std::formatter<SparseMatrix> : std::formatter<std::string>
 
     static constexpr auto format(const SparseMatrix& matrix_in, std::format_context& ctx)
     {
-        const Matrix kMatrix = ToMatrix(matrix_in);
-        return std::formatter<Matrix>::format(kMatrix, ctx);
+        const DenseMatrix kMatrix = ToDenseMatrix(matrix_in);
+        return std::formatter<DenseMatrix>::format(kMatrix, ctx);
     }
 };

@@ -1,6 +1,5 @@
 # TODO List
 
-- Refactor
 - Add Load LDPC
 - Add Build Action
 - Add Google Test

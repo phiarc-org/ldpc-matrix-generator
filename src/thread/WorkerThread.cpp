@@ -33,7 +33,7 @@ WorkerThread::WorkerThread(
 void WorkerThread::Run(const std::stop_token& st)
 {
     std::condition_variable_any cv;
-    size_t index = 0;
+    size_t matrix_index = 0;
 
     LOG_INFO(logger_, "Started");
 
@@ -42,7 +42,7 @@ void WorkerThread::Run(const std::stop_token& st)
         uint64_t seed{};
         std::mutex mutex;
         bool completed{false};
-        const SeedRequest seed_request(&seed, &index, &completed, &mutex, &cv);
+        const SeedRequest seed_request(&seed, &matrix_index, &completed, &mutex, &cv);
         std::unique_lock lock(mutex);
         seeds_.Push(seed_request);
         LOG_DEBUG(logger_, "Push request");
@@ -51,7 +51,7 @@ void WorkerThread::Run(const std::stop_token& st)
         LOG_DEBUG(logger_, "Complete request {}", seed);
         std::mt19937_64 rng(seed);
 
-        lower_triangular::Fill(matrix_, rng);
+        lower_triangular::Generate(matrix_, rng);
         LOG_TRACE(logger_, "Generate matrix \n{}", matrix_);
 
         LdpcEncoder encoder(matrix_);
@@ -94,9 +94,9 @@ void WorkerThread::Run(const std::stop_token& st)
 
             for (size_t i = 0; i < 64; i++)
             {
-                decoder.Load(signal[i]);
+                decoder.LoadSignal(signal[i]);
                 decoder.Decode(config_.test.max);
-                std::vector<bool> decoded = decoder.GetCode();
+                std::vector<bool> decoded = decoder.GetDecodedBits();
 
                 bool result = true;
                 for (size_t j = 0; j < code.size(); j++)
@@ -114,11 +114,11 @@ void WorkerThread::Run(const std::stop_token& st)
             code.clear();
         }
 
-        double pass_rate = static_cast<double>(false_count) * count_frac_;
+        double failure_rate_percent = static_cast<double>(false_count) * count_frac_;
 
-        const RecordRequest record_request(index, pass_rate);
+        const RecordRequest record_request(matrix_index, failure_rate_percent);
         recorder_.Push(record_request);
-        LOG_DEBUG(logger_, "Failed {:06.2f}%", pass_rate);
+        LOG_DEBUG(logger_, "Failed {:06.2f}%", failure_rate_percent);
 
         matrix_.adjacency_list.neighbors.clear();
         matrix_.adjacency_list.offsets.clear();

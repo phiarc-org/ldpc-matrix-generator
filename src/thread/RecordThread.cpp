@@ -39,7 +39,7 @@ void RecordThread::Run()
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
-        record_file_ << request.index << ' ' << request.value << '\n';
+        record_file_ << request.matrix_index << ' ' << request.failure_rate_percent << '\n';
     }
 
     LOG_INFO(logger_, "Thread Stopped");

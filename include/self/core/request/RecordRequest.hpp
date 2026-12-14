@@ -13,6 +13,6 @@
 
 struct RecordRequest
 {
-    std::size_t index;
-    double value;
+    std::size_t matrix_index;
+    double failure_rate_percent;
 };

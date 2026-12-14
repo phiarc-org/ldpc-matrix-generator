@@ -16,11 +16,11 @@
 
 struct SeedRequest
 {
-    std::uint64_t* seed;
-    std::size_t* index;
+    std::uint64_t* seed_output;
+    std::size_t* matrix_index_output;
 
-    bool* completed;
+    bool* is_completed;
 
-    std::mutex* mutex;
-    std::condition_variable_any* cv;
+    std::mutex* completion_mutex;
+    std::condition_variable_any* completion_cv;
 };

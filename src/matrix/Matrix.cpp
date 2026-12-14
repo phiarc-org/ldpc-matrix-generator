@@ -35,7 +35,7 @@ namespace matrix_util
 
 }
 
-Matrix::Matrix(const size_t width, const size_t height)
+DenseMatrix::DenseMatrix(const size_t width, const size_t height)
     : width(width), height(height)
 {
     auto [index, offset] = matrix_util::GetOffset(width, height, width);
@@ -43,28 +43,28 @@ Matrix::Matrix(const size_t width, const size_t height)
     data = std::vector<uint64_t>(index + 1);
 }
 
-bool Matrix::Get(const size_t location) const
+bool DenseMatrix::Get(const size_t location) const
 {
     auto [index, offset] = matrix_util::GetOffset(location);
 
     return (data[index] >> offset) & uint64_t{1};
 }
 
-bool Matrix::Get(const size_t row, const size_t column) const
+bool DenseMatrix::Get(const size_t row, const size_t column) const
 {
     auto [index, offset] = matrix_util::GetOffset(width, row, column);
 
     return (data[index] >> offset) & uint64_t{1};
 }
 
-void Matrix::Set(const size_t location)
+void DenseMatrix::Set(const size_t location)
 {
     auto [index, offset] = matrix_util::GetOffset(location);
 
     data[index] = data[index] | (uint64_t{1} << offset);
 }
 
-void Matrix::Set(const size_t row, const size_t column)
+void DenseMatrix::Set(const size_t row, const size_t column)
 {
     auto [index, offset] = matrix_util::GetOffset(width, row, column);
 
@@ -79,9 +79,9 @@ TannerMatrix::TannerMatrix(const size_t width, const size_t height)
     : width(width), height(height)
 {}
 
-Matrix ToMatrix(const SparseMatrix& matrix)
+DenseMatrix ToDenseMatrix(const SparseMatrix& matrix)
 {
-    Matrix result(matrix.width, matrix.height);
+    DenseMatrix result(matrix.width, matrix.height);
     for (size_t row = 0; row < matrix.height; ++row)
         for (size_t index = matrix.adjacency_list.offsets[row]; index < matrix.adjacency_list.offsets[row + 1]; ++index)
             result.Set(row, matrix.adjacency_list.neighbors[index]);
