@@ -1,4 +1,4 @@
-add_executable(LdpcMatrixCommand Command.cpp Generate.cpp)
+add_executable(LdpcMatrixCommand Command.cpp commands/Replay.cpp)
 target_compile_features(LdpcMatrixCommand PRIVATE cxx_std_23)
 
 target_include_directories(LdpcMatrixCommand
