@@ -30,12 +30,12 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         << "Seed " << config.general.seed << '\n';
 }
 
-void RecordThread::Run(const std::stop_token& stop_token)
+void RecordThread::Run()
 {
     LOG_INFO(logger_, "Record Thread Started");
 
     RecordRequest request{};
-    while (!stop_token.stop_requested() || requests_.Pop(request))
+    while (requests_.Pop(request))
     {
         LOG_TRACE(logger_, "Handle Record Request");
 

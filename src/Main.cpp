@@ -35,30 +35,24 @@ int main(const int argc, char* argv[])
     test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
 
-    BlockingQueue<SeedRequest> seed_queue(config.general.seed_queue_size);
-    BlockingQueue<RecordRequest> record_queue(config.general.record_queue_size);
+    BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);
+    BlockingQueue<RecordRequest> record_requests(config.general.record_queue_size);
 
     LOG_DEBUG(logger, "Queue initialized");
 
-    GeneratorManagerThread generator(config, seed_queue);
-    std::jthread generator_thread([generator_manager = &generator](const std::stop_token& stop_token)
-    {
-        generator_manager->Run(stop_token);
-    });
+    GeneratorManagerThread generator(config, seed_requests);
+    std::jthread generatorThread(&GeneratorManagerThread::Run, &generator);
     LOG_DEBUG(logger, "Generator thread started");
 
-    RecordThread recorder(config, record_queue);
-    std::jthread recorder_thread([record_thread = &recorder](const std::stop_token& stop_token)
-    {
-        record_thread->Run(stop_token);
-    });
+    RecordThread recorder(config, record_requests);
+    std::jthread recorderThread(&RecordThread::Run, &recorder);
     LOG_DEBUG(logger, "Record thread started");
 
     std::vector<WorkerThread> workers;
     workers.reserve(config.general.workers);
 
     for (size_t i = 0; i < config.general.workers; i++)
-        workers.emplace_back(i, config, seed_queue, record_queue);
+        workers.emplace_back(i, config, seed_requests, record_requests);
 
     std::vector<std::jthread> worker_threads;
     worker_threads.reserve(workers.size());
@@ -81,16 +75,9 @@ int main(const int argc, char* argv[])
         worker_thread.join();
     LOG_INFO(logger, "Worker thread stopped");
 
-    generator_thread.request_stop();
-    recorder_thread.request_stop();
-    LOG_INFO(logger, "Request other thread stopped");
-
-    seed_queue.Close();
-    record_queue.Close();
+    seed_requests.Close();
+    record_requests.Close();
     LOG_INFO(logger, "Queue stopped");
-
-    generator_thread.join();
-    recorder_thread.join();
 
     return 0;
 }

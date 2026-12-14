@@ -21,7 +21,7 @@ class RecordThread
 public:
     RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests);
 
-    void Run(const std::stop_token& stop_token);
+    void Run();
 
 private:
     const Config& config_;
