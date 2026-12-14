@@ -35,19 +35,19 @@ int main(const int argc, char* argv[])
     test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
 
-    BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);
-    BlockingQueue<RecordRequest> record_requests(config.general.record_queue_size);
+    BlockingQueue<SeedRequest> seed_queue(config.general.seed_queue_size);
+    BlockingQueue<RecordRequest> record_queue(config.general.record_queue_size);
 
     LOG_DEBUG(logger, "Queue initialized");
 
-    GeneratorManagerThread generator(config, seed_requests);
+    GeneratorManagerThread generator(config, seed_queue);
     std::jthread generator_thread([generator_manager = &generator](const std::stop_token& stop_token)
     {
         generator_manager->Run(stop_token);
     });
     LOG_DEBUG(logger, "Generator thread started");
 
-    RecordThread recorder(config, record_requests);
+    RecordThread recorder(config, record_queue);
     std::jthread recorderThread(&RecordThread::Run, &recorder);
     LOG_DEBUG(logger, "Record thread started");
 
@@ -55,7 +55,7 @@ int main(const int argc, char* argv[])
     workers.reserve(config.general.workers);
 
     for (size_t i = 0; i < config.general.workers; i++)
-        workers.emplace_back(i, config, seed_requests, record_requests);
+        workers.emplace_back(i, config, seed_queue, record_queue);
 
     std::vector<std::jthread> worker_threads;
     worker_threads.reserve(workers.size());
@@ -79,9 +79,9 @@ int main(const int argc, char* argv[])
     LOG_INFO(logger, "Worker thread stopped");
 
     generator_thread.request_stop();
-    seed_requests.Close();
+    seed_queue.Close();
 
-    record_requests.Close();
+    record_queue.Close();
     LOG_INFO(logger, "Queue stopped");
 
     generator_thread.join();
