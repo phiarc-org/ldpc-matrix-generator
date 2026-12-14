@@ -7,7 +7,7 @@
 // Command entry point.
 
 
-#include <CLI/App.hpp>
+#include <CLI/CLI.hpp>
 
 #include <format>
 
