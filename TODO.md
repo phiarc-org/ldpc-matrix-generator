@@ -1,6 +1,5 @@
 # TODO List
 
-- Add header message for Record File
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test

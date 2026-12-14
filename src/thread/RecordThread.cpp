@@ -7,8 +7,8 @@
 // Record thread.
 
 
-#include <self/thread/RecordThread.hpp>
 #include <project.hpp>
+#include <self/thread/RecordThread.hpp>
 
 #include <chrono>
 
@@ -27,7 +27,9 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
 
     record_file_
         << "Version " << project::kVersion <<'\n'
-        << "Seed " << config.general.seed << '\n';
+        << "Seed " << config.general.seed << '\n'
+        << "Height " << config.ldpc.height << '\n'
+        << "Width " << config.ldpc.width << '\n';;
 }
 
 void RecordThread::Run()
