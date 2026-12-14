@@ -12,7 +12,7 @@
 #include <random>
 #include <vector>
 
-#include <self/conf/Config.hpp>
+#include <self/common/Config.hpp>
 
 namespace test_data
 {

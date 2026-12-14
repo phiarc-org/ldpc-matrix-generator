@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/log/Logger.hpp
+// Path /include/self/common/Logger.hpp
 // Header for logger.
 
 

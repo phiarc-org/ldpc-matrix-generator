@@ -11,9 +11,9 @@
 
 #include <self/util/Queue.hpp>
 #include <self/generate/random/SeedRequest.hpp>
-#include <self/log/Logger.hpp>
+#include <self/common/Logger.hpp>
 #include <self/tester/RecordRequest.hpp>
-#include <self/conf/Config.hpp>
+#include <self/common/Config.hpp>
 #include <self/generate/Matrix.hpp>
 #include <self/tester/TestData.hpp>
 

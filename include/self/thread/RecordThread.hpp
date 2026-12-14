@@ -11,8 +11,8 @@
 
 #include <fstream>
 
-#include <self/conf/Config.hpp>
-#include <self/log/Logger.hpp>
+#include <self/common/Config.hpp>
+#include <self/common/Logger.hpp>
 #include <self/tester/RecordRequest.hpp>
 #include <self/util/Queue.hpp>
 

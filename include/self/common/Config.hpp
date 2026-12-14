@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/conf/Config.hpp
+// Path /include/self/common/Config.hpp
 // Header for configure.
 
 

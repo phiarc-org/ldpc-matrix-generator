@@ -14,8 +14,8 @@
 #include <self/util/Queue.hpp>
 #include <self/generate/random/SeedRequest.hpp>
 #include <self/generate/random/Gaussian.hpp>
-#include <self/log/Logger.hpp>
-#include <self/conf/Config.hpp>
+#include <self/common/Logger.hpp>
+#include <self/common/Config.hpp>
 
 class GeneratorManagerThread
 {

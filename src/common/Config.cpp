@@ -3,13 +3,13 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/conf/Config.cpp
+// Path /src/common/Config.cpp
 // Configure.
 
 
 #include <random>
 #include <limits>
-#include <self/conf/Config.hpp>
+#include <self/common/Config.hpp>
 
 #include <toml++/toml.hpp>
 

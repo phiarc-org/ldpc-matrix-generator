@@ -8,10 +8,10 @@
 
 #include <ctrlc/CtrlC.hpp>
 
-#include <self/log/Logger.hpp>
+#include <self/common/Logger.hpp>
 #include <self/generate/GeneratorManagerThread.hpp>
 #include <self/thread/WorkerThread.hpp>
-#include <self/conf/Config.hpp>
+#include <self/common/Config.hpp>
 #include <self/tester/TestData.hpp>
 #include <self/thread/RecordThread.hpp>
 
