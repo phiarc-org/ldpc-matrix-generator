@@ -12,9 +12,9 @@
 #include <self/command/commands/Replay.hpp>
 #include <self/matrix/generator/LowerTriangular.hpp>
 
-namespace commands
+namespace commands::replay
 {
-    void ReplayRegister(CLI::App& app, ReplayArguments& arguments)
+    void Register(CLI::App& app, Arguments& arguments)
     {
         auto* command = app.add_subcommand(
             "replay",
@@ -43,12 +43,12 @@ namespace commands
         )->required();
     }
 
-    bool ReplayParsed(const CLI::App& app)
+    bool WasParsed(const CLI::App& app)
     {
         return app.get_subcommand("replay")->parsed();
     }
 
-    void Replay(const ReplayArguments& arguments)
+    void Run(const Arguments& arguments)
     {
         uint64_t seed;
         {

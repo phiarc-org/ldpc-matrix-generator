@@ -14,9 +14,9 @@
 
 #include <CLI/App.hpp>
 
-namespace commands
+namespace commands::replay
 {
-    struct ReplayArguments
+    struct Arguments
     {
         uint64_t seed{};
         size_t index{};
@@ -24,7 +24,7 @@ namespace commands
         size_t check_size{};
     };
 
-    void ReplayRegister(CLI::App& app, ReplayArguments& arguments);
-    bool ReplayParsed(const CLI::App& app);
-    void Replay(const ReplayArguments& arguments);
+    void Register(CLI::App& app, Arguments& arguments);
+    bool WasParsed(const CLI::App& app);
+    void Run(const Arguments& arguments);
 }
