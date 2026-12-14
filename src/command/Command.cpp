@@ -18,6 +18,14 @@ int main(const int argc, char* argv[])
 {
     CLI::App app;
 
+    app.footer(std::format(
+        "\n{} {}\n{}\n{}",
+        project::kProgramName,
+        project::kVersion,
+        project::kCopyright,
+        project::kLicense
+    ));
+
     app.set_version_flag(
         "--version",
         [] {
