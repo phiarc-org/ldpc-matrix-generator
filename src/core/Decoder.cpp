@@ -47,7 +47,7 @@ bool LdpcDecoder::Decode(const size_t max_iterations)
         if (SatisfiesParityChecks()) return true;
         RunNmsIteration();
     }
-    return false;
+    return SatisfiesParityChecks();
 }
 
 void LdpcDecoder::RunNmsIteration()
