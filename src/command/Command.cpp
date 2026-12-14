@@ -7,7 +7,18 @@
 // Command entry point.
 
 
-int main()
+#include <CLI/App.hpp>
+
+#include <self/command/commands/Replay.hpp>
+
+int main(const int argc, char* argv[])
 {
-    return 0;
+    CLI::App app;
+
+    commands::ReplayArguments replay_args;
+    commands::RegisterReplay(app, replay_args);
+
+    CLI11_PARSE(app, argc, argv);
+
+
 }
