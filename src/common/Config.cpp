@@ -30,7 +30,7 @@ Config::Config(const std::string_view& log_path)
     ldpc.weight = config["LDPC"]["Weight"].value_or(6.0);
     ldpc.sigma = config["LDPC"]["Sigma"].value_or(0.5);
     ldpc.alpha = config["LDPC"]["Alpha"].value_or(0.8);
-    ldpc.generate_method = ParseGenerateMethod(
+    ldpc.generate_method = ParseGenerateMethodType(
         config["LDPC"]["GenerateMethod"].value_or("lower_triangular_only_random")
     );
 

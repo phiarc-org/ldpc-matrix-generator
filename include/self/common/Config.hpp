@@ -42,7 +42,7 @@ struct Config
         double weight;
         double sigma;
         double alpha;
-        GenerateMethod generate_method;
+        GenerateMethodType generate_method;
 
         size_t width;
         size_t height;

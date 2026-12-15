@@ -9,10 +9,10 @@
 
 #include <self/method/GenerateMethod.hpp>
 
-GenerateMethod ParseGenerateMethod(const std::string_view name)
+GenerateMethodType ParseGenerateMethodType(const std::string_view name)
 {
     if (name == "lower_triangular_only_random")
-        return GenerateMethod::LowerTriangularOnlyRandom;
+        return GenerateMethodType::LowerTriangularOnlyRandom;
 
-    return GenerateMethod::Unknown;
+    return GenerateMethodType::Unknown;
 }

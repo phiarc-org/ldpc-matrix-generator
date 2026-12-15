@@ -11,10 +11,10 @@
 
 #include <string_view>
 
-enum class GenerateMethod
+enum class GenerateMethodType
 {
     Unknown,
     LowerTriangularOnlyRandom,
 };
 
-GenerateMethod ParseGenerateMethod(std::string_view name);
+GenerateMethodType ParseGenerateMethodType(std::string_view name);
