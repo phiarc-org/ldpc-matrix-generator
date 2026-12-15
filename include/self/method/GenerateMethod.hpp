@@ -14,3 +14,22 @@
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 #include <self/common/Config.hpp>
 
+using GenerateMethod = std::variant<
+    LowerTriangularOnlyRandom
+>;
+
+namespace generate_method
+{
+    GenerateMethod Initialize(const Config& config);
+
+    inline void Generate(const GenerateMethod& method, SparseMatrix& matrix, std::mt19937_64 rng)
+    {
+        std::visit(
+            [&](const auto& value)
+            {
+                value.Generate(matrix, rng);
+            },
+            method
+        );
+    }
+}

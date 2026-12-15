@@ -16,8 +16,8 @@
 #include <self/common/Config.hpp>
 #include <self/matrix/Matrix.hpp>
 #include <self/core/TestData.hpp>
-
-#include "self/util/GaussianGenerator.hpp"
+#include <self/util/GaussianGenerator.hpp>
+#include <self/method/GenerateMethod.hpp>
 
 class WorkerThread
 {
@@ -25,7 +25,7 @@ public:
     WorkerThread(
         const size_t& number,
         const Config& config,
-        const GaussianGenerator& gaussian_generator,
+        const GenerateMethod& method,
         BlockingQueue<SeedRequest>& seeds,
         BlockingQueue<RecordRequest>& recorder
     );
@@ -36,7 +36,7 @@ private:
     ThreadLogger logger_;
 
     const Config& config_;
-    const GaussianGenerator& gaussian_generator_;
+    const GenerateMethod& method_;
 
     SparseMatrix matrix_;
 

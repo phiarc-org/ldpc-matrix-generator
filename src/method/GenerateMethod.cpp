@@ -9,3 +9,10 @@
 
 #include <self/method/GenerateMethod.hpp>
 
+GenerateMethod generate_method::Initialize(const Config& config)
+{
+    if (config.ldpc.generate_method == GenerateMethodType::LowerTriangularOnlyRandom)
+        return LowerTriangularOnlyRandom(config.ldpc.weight, config.ldpc.sigma, config.ldpc.width);
+
+    std::unreachable();
+}

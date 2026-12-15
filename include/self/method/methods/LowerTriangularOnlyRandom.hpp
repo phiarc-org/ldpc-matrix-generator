@@ -12,7 +12,10 @@
 #include <self/matrix/Matrix.hpp>
 #include <self/util/GaussianGenerator.hpp>
 
-namespace lower_triangular_only_random
+struct LowerTriangularOnlyRandom
 {
-    void Generate(SparseMatrix& matrix, std::mt19937_64& rng, const GaussianGenerator& gaussian_generator);
-}
+    const GaussianGenerator gaussian_generator;
+
+    LowerTriangularOnlyRandom(double center, double sigma, size_t max_weight);
+    void Generate(SparseMatrix& matrix, std::mt19937_64 rng) const;
+};

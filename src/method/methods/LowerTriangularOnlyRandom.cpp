@@ -9,7 +9,11 @@
 
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
-void lower_triangular_only_random::Generate(SparseMatrix& matrix, std::mt19937_64& rng, const GaussianGenerator& gaussian_generator)
+LowerTriangularOnlyRandom::LowerTriangularOnlyRandom(const double center, const double sigma, const size_t max_weight)
+    : gaussian_generator(center, sigma, max_weight)
+{}
+
+void LowerTriangularOnlyRandom::Generate(SparseMatrix& matrix, std::mt19937_64 rng) const
 {
     matrix.adjacency_list.offsets.push_back(0);
     for (size_t row_number = 0; row_number < matrix.height; row_number++)
