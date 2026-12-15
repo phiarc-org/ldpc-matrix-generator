@@ -1,6 +1,7 @@
 # TODO List
 
 - Make common Generate Method and include matrix type
+- Refactor the Structure for Configuration
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test
