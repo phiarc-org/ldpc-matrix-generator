@@ -40,5 +40,6 @@ struct RecordHeader
     double weight;
     double sigma;
 
+    RecordHeader(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;
 };

@@ -47,6 +47,14 @@ void RecordThread::Run()
     LOG_INFO(logger_, "Thread Stopped");
 }
 
+RecordHeader::RecordHeader(const Config& config)
+    : seed(config.general.seed)
+    , height(config.ldpc.height)
+    , width(config.ldpc.width)
+    , weight(config.ldpc.weight)
+    , sigma(config.ldpc.sigma)
+{}
+
 toml::table RecordHeader::ToTomlTable() const
 {
     toml::table table;
