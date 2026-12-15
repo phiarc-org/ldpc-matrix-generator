@@ -87,6 +87,7 @@ void RecordThread::Run()
 RecordHeader::RecordHeader(const Config& config)
     : version(project::kVersion)
     , seed(config.general.seed)
+    , method(config.ldpc.generate_method)
     , height(config.ldpc.height)
     , width(config.ldpc.width)
     , weight(config.ldpc.weight)
@@ -98,6 +99,15 @@ toml::table RecordHeader::ToTomlTable() const
     toml::table table;
     table.insert("Version", std::string(version));
     table.insert("Seed", std::to_string(seed));
+    switch (method)
+    {
+        case GenerateMethodType::LowerTriangularOnlyRandom:
+            table.insert("Method", "lower_triangular_only_random");
+            break;
+        case GenerateMethodType::Unknown:
+            table.insert("Method", "unknown");
+            break;
+    }
     table.insert("Height", static_cast<std::int64_t>(height));
     table.insert("Width", static_cast<std::int64_t>(width));
     table.insert("Weight", weight);

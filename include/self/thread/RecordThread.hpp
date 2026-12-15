@@ -44,6 +44,7 @@ struct RecordHeader
 {
     std::string_view version;
     uint64_t seed;
+    GenerateMethodType method;
     size_t height;
     size_t width;
     double weight;
