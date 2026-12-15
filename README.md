@@ -55,6 +55,8 @@ Producers wait when a bounded queue is full until a consumer removes an item.
 | `Threshold` | `0.01` | Storage threshold setting. |
 | `Path` | `"out"` | Output directory. The program creates a file named with the current Unix timestamp inside it. |
 
+Record filenames use Unix timestamps with one-second precision. If multiple processes start in the same second and use the same storage path, their filenames can collide and their output may be overwritten or corrupted.
+
 Each record file starts with six metadata lines:
 
 ```text
