@@ -72,6 +72,8 @@ Each remaining line contains a matrix index and its failure rate in percent, sep
 <matrix-index> <failure-rate-percent>
 ```
 
+The binary data and seed files use fixed-width 8-byte entries addressed by `matrix_index * 8`. This byte offset must fit in a signed 64-bit stream position, limiting the index to at most `INT64_MAX / 8` (about `1.15e18`).
+
 The record thread writes every received record; `Threshold` is parsed but is not yet used to filter records.
 
 ### LDPC

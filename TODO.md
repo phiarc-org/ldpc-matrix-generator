@@ -2,7 +2,6 @@
 
 - Refactor the structure for Record Data File
 - Remove the global pointer
-- Split Record File
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test

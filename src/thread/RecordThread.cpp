@@ -18,8 +18,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     : config_(config)
     , logger_("Record")
     , requests_(requests)
-    , write_ptr_local_(0)
-    , write_ptr_max_(0)
+    , last_index_(0)
 {
     std::filesystem::create_directories(config_.storage.path);
 
@@ -50,7 +49,36 @@ void RecordThread::Run()
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
-        // TODO
+        if (request.matrix_index + 1 > last_index_)
+        {
+            const size_t kDiff = request.matrix_index - last_index_;
+            last_index_ = request.matrix_index + 1;
+
+            record_data_file_.seekp(0, std::ios::end);
+            record_seed_file_.seekp(0, std::ios::end);
+
+            for (size_t i = 0; i < kDiff; i++)
+            {
+                record_data_file_.write(
+                    reinterpret_cast<const char*>(&kEmptyFailureRate),
+                    sizeof(kEmptyFailureRate)
+                );
+                record_seed_file_.write(
+                    reinterpret_cast<const char*>(&kEmptySeed),
+                    sizeof(kEmptySeed)
+                );
+            }
+        } else
+        {
+            const size_t kDataIndex = request.matrix_index * sizeof(double);
+            record_data_file_.seekp(std::in_range<int64_t>(kDataIndex) ? static_cast<int64_t>(kDataIndex) : 0);
+
+            const size_t kSeedIndex = request.matrix_index * sizeof(uint64_t);
+            record_seed_file_.seekp(std::in_range<int64_t>(kSeedIndex) ? static_cast<int64_t>(kSeedIndex) : 0);
+        }
+
+        record_data_file_.write(reinterpret_cast<const char*>(&request.failure_rate_percent), sizeof(double));
+        record_seed_file_.write(reinterpret_cast<const char*>(&request.seed), sizeof(uint64_t));
     }
 
     LOG_INFO(logger_, "Thread Stopped");
