@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/matrix/generator/LowerTriangular.hpp
+// Path /include/self/matrix/methods/LowerTriangular.hpp
 // Header for generator LowerTriangular Matrix.
 
 

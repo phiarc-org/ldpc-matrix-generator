@@ -10,7 +10,7 @@
 #include <random>
 
 #include <self/command/commands/Replay.hpp>
-#include <self/matrix/generator/LowerTriangular.hpp>
+#include <self/matrix/methods/LowerTriangular.hpp>
 
 namespace commands::replay
 {
