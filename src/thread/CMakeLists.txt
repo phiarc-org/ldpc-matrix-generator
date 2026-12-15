@@ -8,6 +8,8 @@ target_include_directories(LdpcMatrixGenerator_Thread
 )
 
 target_link_libraries(LdpcMatrixGenerator_Thread
+    PUBLIC
+        tomlplusplus::tomlplusplus
     PRIVATE
         spdlog::spdlog_header_only
         LdpcMatrixGenerator::Matrix

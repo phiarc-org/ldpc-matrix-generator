@@ -10,6 +10,7 @@
 #pragma once
 
 #include <fstream>
+#include <toml++/toml.hpp>
 
 #include <self/common/Config.hpp>
 #include <self/common/Logger.hpp>
@@ -38,4 +39,6 @@ struct RecordHeader
     size_t width;
     double weight;
     double sigma;
+
+    [[nodiscard]] toml::table ToTomlTable() const;
 };

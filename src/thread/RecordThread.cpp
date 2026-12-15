@@ -11,6 +11,7 @@
 #include <self/thread/RecordThread.hpp>
 
 #include <chrono>
+#include <string>
 
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
     : config_(config)
@@ -44,4 +45,16 @@ void RecordThread::Run()
     }
 
     LOG_INFO(logger_, "Thread Stopped");
+}
+
+toml::table RecordHeader::ToTomlTable() const
+{
+    toml::table table;
+    table.insert("Version", std::string(project::kVersion));
+    table.insert("Seed", seed);
+    table.insert("Height", height);
+    table.insert("Width", width);
+    table.insert("Weight", weight);
+    table.insert("Sigma", sigma);
+    return table;
 }
