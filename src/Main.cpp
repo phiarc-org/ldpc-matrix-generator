@@ -76,6 +76,9 @@ int main(const int argc, char* argv[])
         });
     LOG_DEBUG(logger, "Worker threads started");
 
+    Notify::Ready();
+    LOG_DEBUG(logger, "Notify Ready");
+
     Exit::Wait();
     LOG_INFO(logger, "Prepare to exit");
 
