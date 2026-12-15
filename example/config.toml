@@ -3,23 +3,23 @@ LogLevel = "trace"
 Workers = 1
 SeedQueueSize = 100
 RecordQueueSize = 100
-Seed = 0x0001
 
-[Storage]
-Threshold = 0.01
-Path = "out"
-
-[LDPC]
-Check = 4
-Data = 4
-Weight = 2.0
-Sigma = 0.5
-Alpha = 0.8
-GenerateMethod = "lower_triangular_only_random"
+[Generation]
+MatrixSeed = 0x0001
+CheckBitCount = 4
+InformationBitCount = 4
+RowWeightCenter = 2.0
+RowWeightStandardDeviation = 0.5
+Method = "lower_triangular_only_random"
 
 [Test]
-Seed = 0x0001
-Block = 16
-Sigma = 0.5
-Max = 16
+TestDataSeed = 0x0001
+DataBlockCount = 16
+ChannelNoiseSigma = 0.5
+NmsNormalizationFactor = 0.8
+MaxDecoderIterations = 16
 SameNoiseForParallelTests = false
+
+[Storage]
+FailureRateThreshold = 0.01
+OutputPath = "out"

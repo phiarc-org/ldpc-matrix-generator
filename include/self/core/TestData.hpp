@@ -21,16 +21,16 @@ namespace test_data
 
     inline void Init(const Config::Test& config)
     {
-        std::mt19937_64 rng(config.seed);
+        std::mt19937_64 rng(config.test_data_seed);
 
-        data.reserve(config.length);
-        noise.reserve(config.noise_length);
+        data.reserve(config.data_word_count);
+        noise.reserve(config.noise_sample_count);
 
-        for (size_t i = 0; i < config.length; i++)
+        for (size_t i = 0; i < config.data_word_count; i++)
             data.push_back(rng());
 
-        std::normal_distribution noise_dist(0.0, config.sigma);
-        for (size_t i = 0; i < config.noise_length; i++)
+        std::normal_distribution noise_dist(0.0, config.channel_noise_sigma);
+        for (size_t i = 0; i < config.noise_sample_count; i++)
             noise.push_back(noise_dist(rng));
     }
 }

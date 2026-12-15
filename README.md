@@ -44,16 +44,37 @@ See [`example/config.toml`](example/config.toml) for a complete TOML configurati
 | `Workers` | `8` | Number of worker threads. |
 | `SeedQueueSize` | `size_t` maximum | Seed request queue capacity. If omitted, the queue is effectively unbounded. |
 | `RecordQueueSize` | `size_t` maximum | Record request queue capacity. If omitted, the queue is effectively unbounded. |
-| `Seed` | Random device | Base seed used for matrix generation. |
 
 Producers wait when a bounded queue is full until a consumer removes an item.
+
+### Generation
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `MatrixSeed` | Random device | Base seed used to generate per-matrix seeds. |
+| `CheckBitCount` | `64` | Number of check bits, which determines the parity-check matrix height. |
+| `InformationBitCount` | `64` | Number of information bits. Matrix width is `CheckBitCount + InformationBitCount`. |
+| `RowWeightCenter` | `6.0` | Center parameter for the Gaussian row-weight distribution. |
+| `RowWeightStandardDeviation` | `0.5` | Standard deviation for the Gaussian row-weight distribution. |
+| `Method` | `"lower_triangular_only_random"` | Matrix generation method. |
+
+### Test
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `TestDataSeed` | Random device | Seed for test data and noise generation. |
+| `DataBlockCount` | `1` | Number of information data blocks generated for each matrix test. |
+| `ChannelNoiseSigma` | `0.5` | AWGN standard deviation and channel LLR scaling parameter. |
+| `NmsNormalizationFactor` | `0.8` | Normalization factor used by the NMS decoder. |
+| `MaxDecoderIterations` | `16` | Maximum decoder iterations per codeword. |
+| `SameNoiseForParallelTests` | `false` | Reuse the same noise sample across parallel bit tests. |
 
 ### Storage
 
 | Key | Default | Description |
 | --- | --- | --- |
-| `Threshold` | `0.01` | Storage threshold setting. |
-| `Path` | `"out"` | Output directory. The program creates a file named with the current Unix timestamp inside it. |
+| `FailureRateThreshold` | `0.01` | Failure-rate threshold setting. It is parsed but not currently used to filter records. |
+| `OutputPath` | `"out"` | Output directory. The program creates timestamp-named record files inside it. |
 
 Record filenames use Unix timestamps with one-second precision. If multiple processes start in the same second and use the same storage path, their filenames can collide and their output may be overwritten or corrupted.
 
@@ -76,28 +97,7 @@ Each remaining line contains a matrix index and its failure rate in percent, sep
 
 The binary data and seed files use fixed-width 8-byte entries addressed by `matrix_index * 8`. This byte offset must fit in a signed 64-bit stream position, limiting the index to at most `INT64_MAX / 8` (about `1.15e18`).
 
-The record thread writes every received record; `Threshold` is parsed but is not yet used to filter records.
-
-### LDPC
-
-| Key | Default | Description |
-| --- | --- | --- |
-| `Check` | `64` | Number of check nodes (parity-check matrix rows). |
-| `Data` | `64` | Number of information bits. |
-| `Weight` | `6.0` | Center parameter for the Gaussian row-weight distribution. |
-| `Sigma` | `0.5` | Standard deviation for the Gaussian row-weight distribution. |
-| `Alpha` | `0.8` | NMS normalization factor. |
-
-The matrix width is calculated as `Check + Data`.
-
-### Test
-
-| Key | Default | Description |
-| --- | --- | --- |
-| `Seed` | Random device | Seed for test data and noise generation. |
-| `Length` | `64` | Test data length. |
-| `Sigma` | `0.5` | AWGN standard deviation and channel LLR scaling parameter. |
-| `Max` | `16` | Maximum decoder iterations per codeword. |
+The record thread writes every received record; `FailureRateThreshold` is parsed but is not yet used to filter records.
 
 ## License
 

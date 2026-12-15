@@ -21,27 +21,28 @@ Config::Config(const std::string_view& config_path)
     general.workers = config["General"]["Workers"].value_or(8);
     general.seed_queue_size = config["General"]["SeedQueueSize"].value_or(std::numeric_limits<size_t>::max());
     general.record_queue_size = config["General"]["RecordQueueSize"].value_or(std::numeric_limits<size_t>::max());
-    general.seed = config["General"]["Seed"].value_or(std::random_device{}());
-    storage.threshold = config["Storage"]["Threshold"].value_or(0.01);
-    storage.path = config["Storage"]["Path"].value_or(std::string{"out"});
 
-    ldpc.check = config["LDPC"]["Check"].value_or(64);
-    ldpc.data = config["LDPC"]["Data"].value_or(64);
-    ldpc.weight = config["LDPC"]["Weight"].value_or(6.0);
-    ldpc.sigma = config["LDPC"]["Sigma"].value_or(0.5);
-    ldpc.alpha = config["LDPC"]["Alpha"].value_or(0.8);
-    ldpc.generate_method = ParseGenerateMethodType(
-        config["LDPC"]["GenerateMethod"].value_or("lower_triangular_only_random")
+    generation.matrix_seed = config["Generation"]["MatrixSeed"].value_or(std::random_device{}());
+    generation.check_bit_count = config["Generation"]["CheckBitCount"].value_or(64);
+    generation.information_bit_count = config["Generation"]["InformationBitCount"].value_or(64);
+    generation.row_weight_center = config["Generation"]["RowWeightCenter"].value_or(6.0);
+    generation.row_weight_standard_deviation = config["Generation"]["RowWeightStandardDeviation"].value_or(0.5);
+    generation.method = ParseGenerateMethodType(
+        config["Generation"]["Method"].value_or("lower_triangular_only_random")
     );
+    generation.matrix_height = generation.check_bit_count;
+    generation.matrix_width = generation.check_bit_count + generation.information_bit_count;
 
-    ldpc.height = ldpc.check;
-    ldpc.width = ldpc.check + ldpc.data;
-
-    test.seed = config["Test"]["Seed"].value_or(std::random_device{}());
-    test.block = config["Test"]["Block"].value_or(1);
-    test.length = test.block * ldpc.data;
+    test.test_data_seed = config["Test"]["TestDataSeed"].value_or(std::random_device{}());
+    test.data_block_count = config["Test"]["DataBlockCount"].value_or(1);
+    test.channel_noise_sigma = config["Test"]["ChannelNoiseSigma"].value_or(0.5);
+    test.nms_normalization_factor = config["Test"]["NmsNormalizationFactor"].value_or(0.8);
+    test.max_decoder_iterations = config["Test"]["MaxDecoderIterations"].value_or(16);
     test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
-    test.noise_length = test.block * ldpc.width * (test.same_noise_for_parallel_tests ? 1 : 64);
-    test.sigma = config["Test"]["Sigma"].value_or(0.5);
-    test.max = config["Test"]["Max"].value_or(16);
+    test.data_word_count = test.data_block_count * generation.information_bit_count;
+    test.noise_sample_count = test.data_block_count * generation.matrix_width
+        * (test.same_noise_for_parallel_tests ? 1 : 64);
+
+    storage.failure_rate_threshold = config["Storage"]["FailureRateThreshold"].value_or(0.01);
+    storage.output_path = config["Storage"]["OutputPath"].value_or(std::string{"out"});
 }

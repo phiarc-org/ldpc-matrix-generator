@@ -30,7 +30,7 @@ int main(const int argc, char* argv[])
     ThreadLogger logger("Main");
     LOG_INFO(logger, "Starting LDPC Matrix Generator.");
 
-    LOG_INFO(logger, "Running seed: {}", config.general.seed);
+    LOG_INFO(logger, "Running seed: {}", config.generation.matrix_seed);
 
     test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");

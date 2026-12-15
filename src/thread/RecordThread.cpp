@@ -20,20 +20,20 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     , requests_(requests)
     , last_index_(0)
 {
-    std::filesystem::create_directories(config_.storage.path);
+    std::filesystem::create_directories(config_.storage.output_path);
 
     const auto kUnixTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
 
-    const std::filesystem::path kRecordDataPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".data.lmg");
+    const std::filesystem::path kRecordDataPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".data.lmg");
     record_data_file_.open(kRecordDataPath, std::ios::binary);
 
-    const std::filesystem::path kRecordSeedPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".seed.lmg");
+    const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".seed.lmg");
     record_seed_file_.open(kRecordSeedPath, std::ios::binary);
 
     {
-        const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
+        const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
         std::ofstream record_header_file;
         record_header_file.open(kRecordHeaderPath);
         record_header_file << RecordHeader(config).ToTomlTable();
@@ -86,12 +86,12 @@ void RecordThread::Run()
 
 RecordHeader::RecordHeader(const Config& config)
     : version(project::kVersion)
-    , seed(config.general.seed)
-    , method(config.ldpc.generate_method)
-    , height(config.ldpc.height)
-    , width(config.ldpc.width)
-    , weight(config.ldpc.weight)
-    , sigma(config.ldpc.sigma)
+    , seed(config.generation.matrix_seed)
+    , method(config.generation.method)
+    , height(config.generation.matrix_height)
+    , width(config.generation.matrix_width)
+    , weight(config.generation.row_weight_center)
+    , sigma(config.generation.row_weight_standard_deviation)
 {}
 
 toml::table RecordHeader::ToTomlTable() const

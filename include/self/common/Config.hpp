@@ -24,44 +24,44 @@ struct Config
         size_t workers;
         size_t seed_queue_size;
         size_t record_queue_size;
-        uint64_t seed;
-        uint64_t data_seed;
     };
 
-    struct Storage
+    struct Generation
     {
-        double threshold;
-        std::filesystem::path path;
-    };
+        uint64_t matrix_seed;
+        size_t check_bit_count;
+        size_t information_bit_count;
+        double row_weight_center;
+        double row_weight_standard_deviation;
+        GenerateMethodType method;
 
-    struct Ldpc
-    {
-        size_t check;
-        size_t data;
-        double weight;
-        double sigma;
-        double alpha;
-        GenerateMethodType generate_method;
-
-        size_t width;
-        size_t height;
+        size_t matrix_width;
+        size_t matrix_height;
     };
 
     struct Test
     {
-        uint64_t seed;
-        size_t block;
-        size_t length;
-        size_t noise_length;
-        double sigma;
-        size_t max;
+        uint64_t test_data_seed;
+        size_t data_block_count;
+        double channel_noise_sigma;
+        double nms_normalization_factor;
+        size_t max_decoder_iterations;
         bool same_noise_for_parallel_tests;
+
+        size_t data_word_count;
+        size_t noise_sample_count;
+    };
+
+    struct Storage
+    {
+        double failure_rate_threshold;
+        std::filesystem::path output_path;
     };
 
     General general{};
-    Storage storage{};
-    Ldpc ldpc{};
+    Generation generation{};
     Test test{};
+    Storage storage{};
 
     explicit Config(const std::string_view& config_path);
 };

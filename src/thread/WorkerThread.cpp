@@ -27,7 +27,7 @@ WorkerThread::WorkerThread(
     : logger_(std::format("Worker {}", number))
     , config_(config)
     , method_(method)
-    , matrix_(config_.ldpc.width, config_.ldpc.height)
+    , matrix_(config_.generation.matrix_width, config_.generation.matrix_height)
     , seeds_(seeds)
     , recorder_(recorder)
 {}
@@ -60,7 +60,7 @@ void WorkerThread::Run(const std::stop_token& st)
         LOG_TRACE(logger_, "Initialize the encoder");
         std::vector<uint64_t>& code = encoder.GetCode();
 
-        LdpcDecoder decoder(matrix_, config_.test.sigma, config_.ldpc.alpha);
+        LdpcDecoder decoder(matrix_, config_.test.channel_noise_sigma, config_.test.nms_normalization_factor);
         LOG_TRACE(logger_, "Initialize the decoder");
 
         size_t data_index = 0;
@@ -97,7 +97,7 @@ void WorkerThread::Run(const std::stop_token& st)
             for (size_t i = 0; i < 64; i++)
             {
                 decoder.LoadSignal(signal[i]);
-                decoder.Decode(config_.test.max);
+                decoder.Decode(config_.test.max_decoder_iterations);
                 std::vector<bool> decoded = decoder.GetDecodedBits();
 
                 bool result = true;

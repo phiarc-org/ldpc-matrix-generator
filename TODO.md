@@ -1,7 +1,6 @@
 # TODO List
 
 - Add Configuration Checker
-- Refactor the Structure for Configuration
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test

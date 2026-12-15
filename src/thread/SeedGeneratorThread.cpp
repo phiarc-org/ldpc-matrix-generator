@@ -11,10 +11,10 @@
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
 SeedGeneratorThread::SeedGeneratorThread(const Config& config, BlockingQueue<SeedRequest>& requests)
-    : rng_(config.general.seed)
+    : rng_(config.generation.matrix_seed)
     , requests_(requests)
     , logger_("Seed Generator")
-    , weight_(config.ldpc.weight, config.ldpc.sigma, config.ldpc.width)
+    , weight_(config.generation.row_weight_center, config.generation.row_weight_standard_deviation, config.generation.matrix_width)
 {}
 
 void SeedGeneratorThread::Run()
