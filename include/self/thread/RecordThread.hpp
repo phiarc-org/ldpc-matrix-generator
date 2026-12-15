@@ -30,3 +30,12 @@ private:
     BlockingQueue<RecordRequest>& requests_;
     std::ofstream record_file_;
 };
+
+struct RecordHeader
+{
+    uint64_t seed;
+    size_t height;
+    size_t width;
+    double row_width;
+    double sigma;
+};
