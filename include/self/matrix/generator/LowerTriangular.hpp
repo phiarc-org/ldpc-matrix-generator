@@ -14,7 +14,5 @@
 
 namespace lower_triangular
 {
-    inline GaussianGenerator* lower_triangular_weight;
-    void SetWeightGenerator(GaussianGenerator& weight_generator);
-    void Generate(SparseMatrix& matrix, std::mt19937_64& rng);
+    void Generate(SparseMatrix& matrix, std::mt19937_64& rng, const GaussianGenerator& gaussian_generator);
 }

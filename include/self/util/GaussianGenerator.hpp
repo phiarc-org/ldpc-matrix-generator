@@ -17,8 +17,8 @@ class GaussianGenerator
 {
 public:
     GaussianGenerator(const double center, const double sigma, const size_t max_weight)
-        : distribution_(center, sigma),
-          max_weight_(static_cast<double>(max_weight))
+        : distribution_(center, sigma)
+        , max_weight_(static_cast<double>(max_weight))
     {}
 
     size_t GenerateInteger(std::mt19937_64& rng) const

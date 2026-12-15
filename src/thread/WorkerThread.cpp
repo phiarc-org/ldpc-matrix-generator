@@ -20,11 +20,13 @@
 WorkerThread::WorkerThread(
     const size_t& number,
     const Config& config,
+    const GaussianGenerator& gaussian_generator,
     BlockingQueue<SeedRequest>& seeds,
     BlockingQueue<RecordRequest>& recorder
 )
     : logger_(std::format("Worker {}", number))
     , config_(config)
+    , gaussian_generator_(gaussian_generator)
     , matrix_(config_.ldpc.width, config_.ldpc.height)
     , seeds_(seeds)
     , recorder_(recorder)
@@ -51,7 +53,7 @@ void WorkerThread::Run(const std::stop_token& st)
         LOG_DEBUG(logger_, "Complete request {}", seed);
         std::mt19937_64 rng(seed);
 
-        lower_triangular::Generate(matrix_, rng);
+        lower_triangular::Generate(matrix_, rng, gaussian_generator_);
         LOG_TRACE(logger_, "Generate matrix \n{}", matrix_);
 
         LdpcEncoder encoder(matrix_);

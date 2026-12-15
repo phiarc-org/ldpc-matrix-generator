@@ -1,6 +1,6 @@
 # TODO List
 
-- Remove the global pointer
+- Make common Generate Method and include matrix type
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test
@@ -13,7 +13,6 @@
 - Release v0.1.0-Beta-1
 - Make noise by GaussianGenerator
 - Optimize test data by pre-generate
-- Make common Generate Method and include matrix type
 - Add QC-LDPC Generate
 - Add PEG
 - Measure Widget Variance

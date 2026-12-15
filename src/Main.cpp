@@ -48,11 +48,15 @@ int main(const int argc, char* argv[])
     std::jthread recorder_thread(&RecordThread::Run, &recorder);
     LOG_DEBUG(logger, "Record thread started");
 
+    // TODO(generate): should be replaced by common generator.
+    const GaussianGenerator kLowerTriangularWeight(config.ldpc.weight, config.ldpc.sigma, config.ldpc.width);
+    LOG_DEBUG(logger, "Create gaussian generator");
+
     std::vector<WorkerThread> workers;
     workers.reserve(config.general.workers);
 
     for (size_t i = 0; i < config.general.workers; i++)
-        workers.emplace_back(i, config, seed_requests, record_requests);
+        workers.emplace_back(i, config, kLowerTriangularWeight, seed_requests, record_requests);
 
     std::vector<std::jthread> worker_threads;
     worker_threads.reserve(workers.size());

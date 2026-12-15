@@ -9,12 +9,7 @@
 
 #include <self/matrix/generator/LowerTriangular.hpp>
 
-void lower_triangular::SetWeightGenerator(GaussianGenerator& weight_generator)
-{
-    lower_triangular_weight = &weight_generator;
-}
-
-void lower_triangular::Generate(SparseMatrix& matrix, std::mt19937_64& rng)
+void lower_triangular::Generate(SparseMatrix& matrix, std::mt19937_64& rng, const GaussianGenerator& gaussian_generator)
 {
     matrix.adjacency_list.offsets.push_back(0);
     for (size_t row_number = 0; row_number < matrix.height; row_number++)
@@ -22,7 +17,7 @@ void lower_triangular::Generate(SparseMatrix& matrix, std::mt19937_64& rng)
         const size_t kRowLength = matrix.width + row_number - matrix.height;
         const size_t kWeight = std::ranges::min(
             kRowLength + 1,
-            lower_triangular_weight->GenerateInteger(rng)
+            gaussian_generator.GenerateInteger(rng)
         );
 
         matrix.adjacency_list.neighbors.reserve(matrix.adjacency_list.neighbors.size() + kWeight);
