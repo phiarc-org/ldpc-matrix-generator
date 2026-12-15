@@ -10,7 +10,8 @@ target_include_directories(LdpcMatrixGenerator
 target_link_libraries(LdpcMatrixGenerator
     PRIVATE
         spdlog::spdlog_header_only
-        PhiARC::CtrlC
+        CtrlC::Exit
+        CtrlC::Notify
         LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Util
         LdpcMatrixGenerator::Thread

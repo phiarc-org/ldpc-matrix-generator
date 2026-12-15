@@ -7,7 +7,8 @@
 // Entrypoint for LDPC Matrix Generator.
 
 #include <iostream>
-#include <ctrlc/CtrlC.hpp>
+#include <ctrlc/Exit.hpp>
+#include <ctrlc/Notify.hpp>
 
 #include <self/common/Logger.hpp>
 #include <self/thread/SeedGeneratorThread.hpp>
@@ -19,7 +20,7 @@
 int main(const int argc, char* argv[])
 {
     logger::InitLogger();
-    CtrlC::Init();
+    Exit::Init();
 
     std::string path;
     if (argc <= 1) path = "config.toml";
@@ -75,7 +76,7 @@ int main(const int argc, char* argv[])
         });
     LOG_DEBUG(logger, "Worker threads started");
 
-    CtrlC::Wait();
+    Exit::Wait();
     LOG_INFO(logger, "Prepare to exit");
 
     for (std::jthread& worker_thread : worker_threads)
