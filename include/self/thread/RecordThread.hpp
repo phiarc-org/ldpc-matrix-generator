@@ -36,6 +36,6 @@ struct RecordHeader
     uint64_t seed;
     size_t height;
     size_t width;
-    double row_width;
+    double weight;
     double sigma;
 };

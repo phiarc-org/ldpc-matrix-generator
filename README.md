@@ -55,7 +55,24 @@ Producers wait when a bounded queue is full until a consumer removes an item.
 | `Threshold` | `0.01` | Storage threshold setting. |
 | `Path` | `"out"` | Output directory. The program creates a file named with the current Unix timestamp inside it. |
 
-Each record line contains the request index and value separated by a space. The record thread currently writes every received record; `Threshold` is parsed but is not yet used to filter records.
+Each record file starts with six metadata lines:
+
+```text
+Version <version>
+Seed <base-seed>
+Height <check-bit-count>
+Width <data-bit-count + check-bit-count>
+Weight <row-weight-distribution-center>
+Sigma <row-weight-distribution-standard-deviation>
+```
+
+Each remaining line contains a matrix index and its failure rate in percent, separated by a space:
+
+```text
+<matrix-index> <failure-rate-percent>
+```
+
+The record thread writes every received record; `Threshold` is parsed but is not yet used to filter records.
 
 ### LDPC
 
@@ -63,7 +80,7 @@ Each record line contains the request index and value separated by a space. The 
 | --- | --- | --- |
 | `Check` | `64` | Number of check nodes (parity-check matrix rows). |
 | `Data` | `64` | Number of information bits. |
-| `RowWidth` | `6.0` | Center parameter for the Gaussian row-weight distribution. |
+| `Weight` | `6.0` | Center parameter for the Gaussian row-weight distribution. |
 | `Sigma` | `0.5` | Standard deviation for the Gaussian row-weight distribution. |
 | `Alpha` | `0.8` | NMS normalization factor. |
 

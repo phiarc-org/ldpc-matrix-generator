@@ -14,7 +14,7 @@ SeedGeneratorThread::SeedGeneratorThread(const Config& config, BlockingQueue<See
     : rng_(config.general.seed)
     , requests_(requests)
     , logger_("Seed Generator")
-    , weight_(config.ldpc.row_width, config.ldpc.sigma, config.ldpc.width)
+    , weight_(config.ldpc.weight, config.ldpc.sigma, config.ldpc.width)
 {
     lower_triangular::SetWeightGenerator(weight_);
 }

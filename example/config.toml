@@ -12,7 +12,7 @@ Path = "out"
 [LDPC]
 Check = 4
 Data = 4
-RowWidth = 2.0
+Weight = 2.0
 Sigma = 0.5
 Alpha = 0.8
 

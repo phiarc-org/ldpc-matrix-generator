@@ -37,7 +37,7 @@ struct Config
     {
         size_t check;
         size_t data;
-        double row_width;
+        double weight;
         double sigma;
         double alpha;
 
