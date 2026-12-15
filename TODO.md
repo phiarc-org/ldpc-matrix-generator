@@ -1,6 +1,5 @@
 # TODO List
 
-- Add checker for Record Header
 - Refactor the structure for Record Data File
 - Remove the global pointer
 - Split Record File
@@ -10,7 +9,8 @@
 - Standardized Log Level
 - Update Log Recorder
 - Add Configuration Checker
-- Add Output for Record File Create Failed
+- Add Output for Record Files Create Failed
+- Add Matrix Export File
 - Update README
 - Release v0.1.0-Beta-1
 - Add QC-LDPC Generate
