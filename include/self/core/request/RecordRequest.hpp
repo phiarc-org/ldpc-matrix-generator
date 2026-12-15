@@ -10,9 +10,11 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 
 struct RecordRequest
 {
     std::size_t matrix_index;
+    std::uint64_t seed;
     double failure_rate_percent;
 };

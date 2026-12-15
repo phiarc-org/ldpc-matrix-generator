@@ -116,7 +116,7 @@ void WorkerThread::Run(const std::stop_token& st)
 
         double failure_rate_percent = static_cast<double>(false_count) * count_frac_;
 
-        const RecordRequest record_request(matrix_index, failure_rate_percent);
+        const RecordRequest record_request(matrix_index, seed, failure_rate_percent);
         recorder_.Push(record_request);
         LOG_DEBUG(logger_, "Failed {:06.2f}%", failure_rate_percent);
 
