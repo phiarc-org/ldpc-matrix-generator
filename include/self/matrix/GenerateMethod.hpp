@@ -9,7 +9,12 @@
 
 #pragma once
 
+#include <string_view>
+
 enum class GenerateMethod
 {
+    Unknown,
     LowerTriangularOnlyRandom,
 };
+
+GenerateMethod ParseGenerateMethod(std::string_view name);

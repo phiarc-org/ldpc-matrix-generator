@@ -8,3 +8,11 @@
 
 
 #include <self/matrix/GenerateMethod.hpp>
+
+GenerateMethod ParseGenerateMethod(const std::string_view name)
+{
+    if (name == "lower_triangular_only_random")
+        return GenerateMethod::LowerTriangularOnlyRandom;
+
+    return GenerateMethod::Unknown;
+}
