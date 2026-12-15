@@ -9,12 +9,8 @@
 
 #pragma once
 
-#include <string_view>
+#include <variant>
 
-enum class GenerateMethodType
-{
-    Unknown,
-    LowerTriangularOnlyRandom,
-};
+#include <self/method/methods/LowerTriangularOnlyRandom.hpp>
+#include <self/common/Config.hpp>
 
-GenerateMethodType ParseGenerateMethodType(std::string_view name);

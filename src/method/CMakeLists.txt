@@ -1,4 +1,4 @@
-add_library(LdpcMatrixGenerator_Method GenerateMethod.cpp methods/LowerTriangularOnlyRandom.cpp)
+add_library(LdpcMatrixGenerator_Method GenerateMethod.cpp GenerateMethodType.cpp methods/LowerTriangularOnlyRandom.cpp)
 add_library(LdpcMatrixGenerator::Method ALIAS LdpcMatrixGenerator_Method)
 
 target_include_directories(LdpcMatrixGenerator_Method

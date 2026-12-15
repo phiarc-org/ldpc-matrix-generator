@@ -15,7 +15,7 @@
 #include <string_view>
 #include <spdlog/spdlog.h>
 
-#include <self/method/GenerateMethod.hpp>
+#include <self/method/GenerateMethodType.hpp>
 
 struct Config
 {
