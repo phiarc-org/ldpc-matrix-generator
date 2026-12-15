@@ -20,6 +20,7 @@ target_link_libraries(LdpcMatrixGenerator
 
 add_subdirectory(matrix)
 add_subdirectory(util)
+add_subdirectory(method)
 add_subdirectory(thread)
 add_subdirectory(common)
 add_subdirectory(core)

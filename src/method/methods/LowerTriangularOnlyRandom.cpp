@@ -3,11 +3,11 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/matrix/methods/LowerTriangularOnlyRandom.cpp
+// Path /src/method/methods/LowerTriangularOnlyRandom.cpp
 // Generate a random lower-triangular matrix.
 
 
-#include <self/matrix/methods/LowerTriangularOnlyRandom.hpp>
+#include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
 void lower_triangular_only_random::Generate(SparseMatrix& matrix, std::mt19937_64& rng, const GaussianGenerator& gaussian_generator)
 {

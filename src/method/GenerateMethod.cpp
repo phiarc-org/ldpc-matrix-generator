@@ -3,11 +3,11 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/matrix/GenerateMethod.cpp
+// Path /src/method/GenerateMethod.cpp
 // Matrix generation method.
 
 
-#include <self/matrix/GenerateMethod.hpp>
+#include <self/method/GenerateMethod.hpp>
 
 GenerateMethod ParseGenerateMethod(const std::string_view name)
 {

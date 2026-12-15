@@ -3,7 +3,7 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /include/self/matrix/GenerateMethod.hpp
+// Path /include/self/method/GenerateMethod.hpp
 // Header for matrix generation method.
 
 

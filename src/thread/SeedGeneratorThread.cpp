@@ -8,7 +8,7 @@
 
 
 #include <self/thread/SeedGeneratorThread.hpp>
-#include <self/matrix/methods/LowerTriangularOnlyRandom.hpp>
+#include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
 SeedGeneratorThread::SeedGeneratorThread(const Config& config, BlockingQueue<SeedRequest>& requests)
     : rng_(config.general.seed)

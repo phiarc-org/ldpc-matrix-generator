@@ -12,7 +12,7 @@
 #include <iostream>
 #include <random>
 
-#include <self/matrix/methods/LowerTriangularOnlyRandom.hpp>
+#include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 #include <self/core/Encoder.hpp>
 #include <self/core/TestData.hpp>
 #include <self/core/Decoder.hpp>
