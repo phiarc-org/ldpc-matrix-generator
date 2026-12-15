@@ -1,6 +1,5 @@
 # TODO List
 
-- Refactor the structure for Record Data File
 - Remove the global pointer
 - Allow read arguments from Record File
 - Add Build Action
