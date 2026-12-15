@@ -36,6 +36,8 @@ private:
 
     size_t last_index_;
 
+    size_t notified_index_ = 0;
+
     static constexpr double kEmptyFailureRate{};
     static constexpr uint64_t kEmptySeed{};
 };

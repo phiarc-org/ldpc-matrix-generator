@@ -12,6 +12,7 @@ target_link_libraries(LdpcMatrixGenerator_Thread
         tomlplusplus::tomlplusplus
     PRIVATE
         spdlog::spdlog_header_only
+        CtrlC::Notify
         LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Method
         LdpcMatrixGenerator::Core
