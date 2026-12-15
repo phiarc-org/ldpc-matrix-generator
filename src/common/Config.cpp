@@ -14,7 +14,7 @@
 
 #include <toml++/toml.hpp>
 
-std::expected<Config, std::string> LoadConfig(const std::string_view config_path)
+std::expected<Config, std::string> Config::Load(const std::string_view config_path)
 {
     try
     {

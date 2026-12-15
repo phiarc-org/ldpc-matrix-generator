@@ -25,7 +25,7 @@ int main(const int argc, char* argv[])
     if (argc <= 1) path = "config.toml";
     else path = argv[1];
 
-    const std::expected<Config, std::string> config_result = LoadConfig(path);
+    const std::expected<Config, std::string> config_result = Config::Load(path);
     if (!config_result)
     {
         std::cerr << std::format("Failed to load config: {}", config_result.error());

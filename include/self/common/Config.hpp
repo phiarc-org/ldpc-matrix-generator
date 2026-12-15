@@ -64,6 +64,6 @@ struct Config
     Generation generation{};
     Test test{};
     Storage storage{};
-};
 
-std::expected<Config, std::string> LoadConfig(std::string_view config_path);
+    static std::expected<Config, std::string> Load(std::string_view config_path);
+};
