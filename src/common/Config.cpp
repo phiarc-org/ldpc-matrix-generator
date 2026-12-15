@@ -9,40 +9,51 @@
 
 #include <random>
 #include <limits>
+#include <string>
 #include <self/common/Config.hpp>
 
 #include <toml++/toml.hpp>
 
-Config::Config(const std::string_view& config_path)
+std::expected<Config, std::string> LoadConfig(const std::string_view config_path)
 {
-    toml::table config = toml::parse_file(config_path);
+    try
+    {
+        toml::table config = toml::parse_file(config_path);
+        Config result{};
 
-    general.log_level = spdlog::level::from_str(config["General"]["LogLevel"].value_or("info"));
-    general.workers = config["General"]["Workers"].value_or(8);
-    general.seed_queue_size = config["General"]["SeedQueueSize"].value_or(std::numeric_limits<size_t>::max());
-    general.record_queue_size = config["General"]["RecordQueueSize"].value_or(std::numeric_limits<size_t>::max());
+        result.general.log_level = spdlog::level::from_str(config["General"]["LogLevel"].value_or("info"));
+        result.general.workers = config["General"]["Workers"].value_or(8);
+        result.general.seed_queue_size = config["General"]["SeedQueueSize"].value_or(std::numeric_limits<size_t>::max());
+        result.general.record_queue_size = config["General"]["RecordQueueSize"].value_or(std::numeric_limits<size_t>::max());
 
-    generation.matrix_seed = config["Generation"]["MatrixSeed"].value_or(std::random_device{}());
-    generation.check_bit_count = config["Generation"]["CheckBitCount"].value_or(64);
-    generation.information_bit_count = config["Generation"]["InformationBitCount"].value_or(64);
-    generation.row_weight_center = config["Generation"]["RowWeightCenter"].value_or(6.0);
-    generation.row_weight_standard_deviation = config["Generation"]["RowWeightStandardDeviation"].value_or(0.5);
-    generation.method = ParseGenerateMethodType(
-        config["Generation"]["Method"].value_or("lower_triangular_only_random")
-    );
-    generation.matrix_height = generation.check_bit_count;
-    generation.matrix_width = generation.check_bit_count + generation.information_bit_count;
+        result.generation.matrix_seed = config["Generation"]["MatrixSeed"].value_or(std::random_device{}());
+        result.generation.check_bit_count = config["Generation"]["CheckBitCount"].value_or(64);
+        result.generation.information_bit_count = config["Generation"]["InformationBitCount"].value_or(64);
+        result.generation.row_weight_center = config["Generation"]["RowWeightCenter"].value_or(6.0);
+        result.generation.row_weight_standard_deviation = config["Generation"]["RowWeightStandardDeviation"].value_or(0.5);
+        result.generation.method = ParseGenerateMethodType(
+            config["Generation"]["Method"].value_or("lower_triangular_only_random")
+        );
+        result.generation.matrix_height = result.generation.check_bit_count;
+        result.generation.matrix_width = result.generation.check_bit_count + result.generation.information_bit_count;
 
-    test.test_data_seed = config["Test"]["TestDataSeed"].value_or(std::random_device{}());
-    test.data_block_count = config["Test"]["DataBlockCount"].value_or(1);
-    test.channel_noise_sigma = config["Test"]["ChannelNoiseSigma"].value_or(0.5);
-    test.nms_normalization_factor = config["Test"]["NmsNormalizationFactor"].value_or(0.8);
-    test.max_decoder_iterations = config["Test"]["MaxDecoderIterations"].value_or(16);
-    test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
-    test.data_word_count = test.data_block_count * generation.information_bit_count;
-    test.noise_sample_count = test.data_block_count * generation.matrix_width
-        * (test.same_noise_for_parallel_tests ? 1 : 64);
+        result.test.test_data_seed = config["Test"]["TestDataSeed"].value_or(std::random_device{}());
+        result.test.data_block_count = config["Test"]["DataBlockCount"].value_or(1);
+        result.test.channel_noise_sigma = config["Test"]["ChannelNoiseSigma"].value_or(0.5);
+        result.test.nms_normalization_factor = config["Test"]["NmsNormalizationFactor"].value_or(0.8);
+        result.test.max_decoder_iterations = config["Test"]["MaxDecoderIterations"].value_or(16);
+        result.test.same_noise_for_parallel_tests = config["Test"]["SameNoiseForParallelTests"].value_or(false);
+        result.test.data_word_count = result.test.data_block_count * result.generation.information_bit_count;
+        result.test.noise_sample_count = result.test.data_block_count * result.generation.matrix_width
+            * (result.test.same_noise_for_parallel_tests ? 1 : 64);
 
-    storage.failure_rate_threshold = config["Storage"]["FailureRateThreshold"].value_or(0.01);
-    storage.output_path = config["Storage"]["OutputPath"].value_or(std::string{"out"});
+        result.storage.failure_rate_threshold = config["Storage"]["FailureRateThreshold"].value_or(0.01);
+        result.storage.output_path = config["Storage"]["OutputPath"].value_or(std::string{"out"});
+
+        return result;
+    }
+    catch (const toml::parse_error& error)
+    {
+        return std::unexpected(std::string(error.description()));
+    }
 }

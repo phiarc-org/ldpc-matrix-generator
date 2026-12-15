@@ -6,6 +6,7 @@
 // Path /src/Main.cpp
 // Entrypoint for LDPC Matrix Generator.
 
+#include <iostream>
 #include <ctrlc/CtrlC.hpp>
 
 #include <self/common/Logger.hpp>
@@ -23,7 +24,14 @@ int main(const int argc, char* argv[])
     std::string path;
     if (argc <= 1) path = "config.toml";
     else path = argv[1];
-    Config config(path);
+
+    const std::expected<Config, std::string> config_result = LoadConfig(path);
+    if (!config_result)
+    {
+        std::cerr << std::format("Failed to load config: {}", config_result.error());
+        return 1;
+    }
+    const Config& config = *config_result;
 
     spdlog::set_level(config.general.log_level);
 

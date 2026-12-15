@@ -10,7 +10,9 @@
 #pragma once
 
 #include <cstdint>
+#include <expected>
 #include <filesystem>
+#include <string>
 #include <string_view>
 #include <spdlog/spdlog.h>
 
@@ -62,6 +64,6 @@ struct Config
     Generation generation{};
     Test test{};
     Storage storage{};
-
-    explicit Config(const std::string_view& config_path);
 };
+
+std::expected<Config, std::string> LoadConfig(std::string_view config_path);
