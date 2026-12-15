@@ -11,6 +11,7 @@
 #include <self/thread/RecordThread.hpp>
 
 #include <chrono>
+#include <cstdint>
 #include <string>
 
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
@@ -35,7 +36,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     {
         const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
         std::ofstream record_header_file;
-        record_header_file.open(kRecordHeaderPath, std::ios::out);
+        record_header_file.open(kRecordHeaderPath);
         record_header_file << RecordHeader(config).ToTomlTable();
     }
 }
@@ -68,9 +69,9 @@ toml::table RecordHeader::ToTomlTable() const
 {
     toml::table table;
     table.insert("Version", std::string(version));
-    table.insert("Seed", seed);
-    table.insert("Height", height);
-    table.insert("Width", width);
+    table.insert("Seed", std::to_string(seed));
+    table.insert("Height", static_cast<std::int64_t>(height));
+    table.insert("Width", static_cast<std::int64_t>(width));
     table.insert("Weight", weight);
     table.insert("Sigma", sigma);
     return table;
