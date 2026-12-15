@@ -23,8 +23,12 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     const auto kUnixTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
+
     const std::filesystem::path kRecordDataPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".data.lmg");
-    record_data_file_.open(kRecordDataPath, std::ios::out);
+    record_data_file_.open(kRecordDataPath, std::ios::binary);
+
+    const std::filesystem::path kRecordSeedPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".seed.lmg");
+    record_seed_file_.open(kRecordSeedPath, std::ios::binary);
 
     {
         const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
@@ -43,7 +47,7 @@ void RecordThread::Run()
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
-        record_data_file_ << request.matrix_index << ' ' << request.failure_rate_percent << '\n';
+        // TODO
     }
 
     LOG_INFO(logger_, "Thread Stopped");

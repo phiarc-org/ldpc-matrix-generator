@@ -29,7 +29,9 @@ private:
     ThreadLogger logger_;
 
     BlockingQueue<RecordRequest>& requests_;
+
     std::ofstream record_data_file_;
+    std::ofstream record_seed_file_;
 };
 
 struct RecordHeader
