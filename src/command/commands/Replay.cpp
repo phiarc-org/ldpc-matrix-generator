@@ -10,7 +10,7 @@
 #include <random>
 
 #include <self/command/commands/Replay.hpp>
-#include <self/matrix/methods/LowerTriangular.hpp>
+#include <self/matrix/methods/LowerTriangularOnlyRandom.hpp>
 
 namespace commands::replay
 {
@@ -60,7 +60,7 @@ namespace commands::replay
 
         SparseMatrix matrix(arguments.data_size + arguments.check_size, arguments.check_size);
 
-        //lower_triangular::Generate(matrix, rng);
+        //lower_triangular_only_random::Generate(matrix, rng);
 
         std::cout << std::format("{}", matrix) << std::endl;
     }

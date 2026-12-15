@@ -12,7 +12,7 @@
 #include <iostream>
 #include <random>
 
-#include <self/matrix/methods/LowerTriangular.hpp>
+#include <self/matrix/methods/LowerTriangularOnlyRandom.hpp>
 #include <self/core/Encoder.hpp>
 #include <self/core/TestData.hpp>
 #include <self/core/Decoder.hpp>
@@ -53,7 +53,7 @@ void WorkerThread::Run(const std::stop_token& st)
         LOG_DEBUG(logger_, "Complete request {}", seed);
         std::mt19937_64 rng(seed);
 
-        lower_triangular::Generate(matrix_, rng, gaussian_generator_);
+        lower_triangular_only_random::Generate(matrix_, rng, gaussian_generator_);
         LOG_TRACE(logger_, "Generate matrix \n{}", matrix_);
 
         LdpcEncoder encoder(matrix_);
