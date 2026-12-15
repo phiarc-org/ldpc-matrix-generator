@@ -26,10 +26,12 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     const std::filesystem::path kRecordDataPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".data.lmg");
     record_data_file_.open(kRecordDataPath, std::ios::out);
 
-    const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
-    std::ofstream record_header_file;
-    record_header_file.open(kRecordHeaderPath, std::ios::out);
-    //record_header_file << config;
+    {
+        const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
+        std::ofstream record_header_file;
+        record_header_file.open(kRecordHeaderPath, std::ios::out);
+        record_header_file << RecordHeader(config).ToTomlTable();
+    }
 }
 
 void RecordThread::Run()
