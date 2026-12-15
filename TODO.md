@@ -1,6 +1,5 @@
 # TODO List
 
-- Add Status for Systemd
 - Allow read arguments from Record File
 - Add Matrix Replayer
 - Statistical output for Matrices
