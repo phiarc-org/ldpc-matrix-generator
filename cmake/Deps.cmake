@@ -22,7 +22,7 @@ FetchContent_MakeAvailable(spdlog)
 
 FetchContent_Declare(
         ctrlc
-        GIT_REPOSITORY https://github.com/phi-amateur-radio-community/ctrlc.git
+        GIT_REPOSITORY https://github.com/phiarc-org/ctrlc.git
         GIT_TAG v1.0.4
         GIT_SHALLOW TRUE
 )
