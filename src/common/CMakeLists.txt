@@ -12,4 +12,5 @@ target_link_libraries(LdpcMatrixGenerator_Common
         spdlog::spdlog_header_only
     PRIVATE
         tomlplusplus::tomlplusplus
+        LdpcMatrixGenerator::Matrix
 )

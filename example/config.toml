@@ -15,6 +15,7 @@ Data = 4
 Weight = 2.0
 Sigma = 0.5
 Alpha = 0.8
+GenerateMethod = "lower_triangular_only_random"
 
 [Test]
 Seed = 0x0001

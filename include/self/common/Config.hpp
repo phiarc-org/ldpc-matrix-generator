@@ -15,6 +15,8 @@
 #include <string_view>
 #include <spdlog/spdlog.h>
 
+#include <self/matrix/GenerateMethod.hpp>
+
 struct Config
 {
     struct General
@@ -40,6 +42,7 @@ struct Config
         double weight;
         double sigma;
         double alpha;
+        GenerateMethod generate_method;
 
         size_t width;
         size_t height;
