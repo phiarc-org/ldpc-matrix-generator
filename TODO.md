@@ -1,6 +1,10 @@
 # TODO List
 
+- Add Status for Systemd
 - Allow read arguments from Record File
+- Add Matrix Replayer
+- Statistical output for Matrices
+- Allow output List for Matrix and Effect
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
@@ -8,7 +12,7 @@
 - Add Output for Record Files Create Failed
 - Add Matrix Export File
 - Update README
-- Release v0.1.0-Beta-1
+- Release v1.0.0-Beta-1
 - Make noise by GaussianGenerator
 - Optimize test data by pre-generate
 - Add QC-LDPC Generate
@@ -17,6 +21,6 @@
 - Measure 4-Cycle
 - Allow Arbitrary Full Rank Matrix
 - Add test command
-- Release v1.0.0-Beta-1
+- Release v2.0.0-Beta-1
 - Public Test
-- Release v1.0.0-Stable
+- Release v2.0.0-Stable
