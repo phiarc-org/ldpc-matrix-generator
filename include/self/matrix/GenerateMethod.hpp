@@ -9,5 +9,7 @@
 
 #pragma once
 
-struct GenerateMethod
-{};
+enum class GenerateMethod
+{
+    LowerTriangularOnlyRandom,
+};
