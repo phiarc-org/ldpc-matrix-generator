@@ -26,6 +26,7 @@ std::expected<Config, std::string> Config::Load(const std::string_view config_pa
         result.general.workers = config["General"]["Workers"].value_or(8);
         result.general.seed_queue_size = config["General"]["SeedQueueSize"].value_or(std::numeric_limits<size_t>::max());
         result.general.record_queue_size = config["General"]["RecordQueueSize"].value_or(std::numeric_limits<size_t>::max());
+        result.general.systemd_status_update_interval = config["General"]["SystemdStatusUpdateInterval"].value_or(1);
 
         result.generation.matrix_seed = config["Generation"]["MatrixSeed"].value_or(std::random_device{}());
         result.generation.check_bit_count = config["Generation"]["CheckBitCount"].value_or(64);
@@ -70,7 +71,6 @@ std::expected<void, std::string_view> Config::Check() const
         return std::unexpected(std::string("SeedQueueSize must be greater than zero."));
     if (general.record_queue_size == 0)
         return std::unexpected(std::string("RecordQueueSize must be greater than zero."));
-
     if (generation.check_bit_count == 0)
         return std::unexpected(std::string("CheckBitCount must be greater than zero."));
     if (generation.information_bit_count == 0)

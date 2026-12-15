@@ -3,6 +3,7 @@ LogLevel = "trace"
 Workers = 1
 SeedQueueSize = 100
 RecordQueueSize = 100
+SystemdStatusUpdateInterval = 1
 
 [Generation]
 MatrixSeed = 0x0001

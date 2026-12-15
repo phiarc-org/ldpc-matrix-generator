@@ -26,6 +26,7 @@ struct Config
         size_t workers;
         size_t seed_queue_size;
         size_t record_queue_size;
+        size_t systemd_status_update_interval;
     };
 
     struct Generation
