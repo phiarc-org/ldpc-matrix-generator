@@ -1,12 +1,12 @@
 # TODO List
 
+- Add Configuration Checker
 - Refactor the Structure for Configuration
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
 - Update Log Recorder
-- Add Configuration Checker
 - Add Output for Record Files Create Failed
 - Add Matrix Export File
 - Update README
