@@ -9,7 +9,6 @@
 
 #pragma once
 
-#include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <string_view>
@@ -64,5 +63,5 @@ struct Config
     Ldpc ldpc{};
     Test test{};
 
-    explicit Config(const std::string_view& log_path);
+    explicit Config(const std::string_view& config_path);
 };

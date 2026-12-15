@@ -13,9 +13,9 @@
 
 #include <toml++/toml.hpp>
 
-Config::Config(const std::string_view& log_path)
+Config::Config(const std::string_view& config_path)
 {
-    toml::table config = toml::parse_file(log_path);
+    toml::table config = toml::parse_file(config_path);
 
     general.log_level = spdlog::level::from_str(config["General"]["LogLevel"].value_or("info"));
     general.workers = config["General"]["Workers"].value_or(8);
