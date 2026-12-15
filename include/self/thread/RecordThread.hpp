@@ -33,6 +33,10 @@ private:
 
     std::ofstream record_data_file_;
     std::ofstream record_seed_file_;
+
+    size_t write_ptr_local_;
+    size_t write_ptr_max_;
+
 };
 
 struct RecordHeader

@@ -17,6 +17,8 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     : config_(config)
     , logger_("Record")
     , requests_(requests)
+    , write_ptr_local_(0)
+    , write_ptr_max_(0)
 {
     std::filesystem::create_directories(config_.storage.path);
 
