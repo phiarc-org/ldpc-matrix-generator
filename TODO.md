@@ -11,6 +11,8 @@
 - Add Matrix Export File
 - Update README
 - Release v0.1.0-Beta-1
+- Make noise by GaussianGenerator
+- Optimize test data by pre-generate
 - Add QC-LDPC Generate
 - Add PEG
 - Measure Widget Variance
