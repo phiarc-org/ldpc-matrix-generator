@@ -1,6 +1,5 @@
 # TODO List
 
-- Add Configuration Checker
 - Allow read arguments from Record File
 - Add Build Action
 - Add Google Test
