@@ -22,14 +22,13 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     const auto kUnixTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
-    const std::filesystem::path kRecordPath = config_.storage.path / std::to_string(kUnixTimestamp);
-    record_file_.open(kRecordPath, std::ios::out);
+    const std::filesystem::path kRecordDataPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".data.lmg");
+    record_data_file_.open(kRecordDataPath, std::ios::out);
 
-    record_file_
-        << "Version " << project::kVersion <<'\n'
-        << "Seed " << config.general.seed << '\n'
-        << "Height " << config.ldpc.height << '\n'
-        << "Width " << config.ldpc.width << '\n';;
+    const std::filesystem::path kRecordHeaderPath = config_.storage.path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
+    std::ofstream record_header_file;
+    record_header_file.open(kRecordHeaderPath, std::ios::out);
+    //record_header_file << config;
 }
 
 void RecordThread::Run()
@@ -41,7 +40,7 @@ void RecordThread::Run()
     {
         LOG_TRACE(logger_, "Handle Record Request");
 
-        record_file_ << request.matrix_index << ' ' << request.failure_rate_percent << '\n';
+        record_data_file_ << request.matrix_index << ' ' << request.failure_rate_percent << '\n';
     }
 
     LOG_INFO(logger_, "Thread Stopped");
