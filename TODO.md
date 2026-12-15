@@ -1,6 +1,7 @@
 # TODO List
 
 - Add checker for Record Header
+- Refactor the structure for Record Data File
 - Remove the global pointer
 - Split Record File
 - Allow read arguments from Record File
