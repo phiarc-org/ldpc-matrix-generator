@@ -54,7 +54,8 @@ void RecordThread::Run()
 }
 
 RecordHeader::RecordHeader(const Config& config)
-    : seed(config.general.seed)
+    : version(project::kVersion)
+    , seed(config.general.seed)
     , height(config.ldpc.height)
     , width(config.ldpc.width)
     , weight(config.ldpc.weight)
@@ -64,7 +65,7 @@ RecordHeader::RecordHeader(const Config& config)
 toml::table RecordHeader::ToTomlTable() const
 {
     toml::table table;
-    table.insert("Version", std::string(project::kVersion));
+    table.insert("Version", std::string(version));
     table.insert("Seed", seed);
     table.insert("Height", height);
     table.insert("Width", width);

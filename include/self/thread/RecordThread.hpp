@@ -10,6 +10,7 @@
 #pragma once
 
 #include <fstream>
+#include <string_view>
 #include <toml++/toml.hpp>
 
 #include <self/common/Config.hpp>
@@ -36,6 +37,7 @@ private:
 
 struct RecordHeader
 {
+    std::string_view version;
     uint64_t seed;
     size_t height;
     size_t width;
