@@ -18,4 +18,5 @@
 namespace header_parser
 {
     std::expected<RecordHeader, std::string> Parse(const std::filesystem::path& header_path);
+    std::expected<void, std::string> IsCompatibleVersion(const VersionNumber& in);
 }

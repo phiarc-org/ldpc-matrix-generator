@@ -11,6 +11,7 @@
 
 #include <fstream>
 #include <iostream>
+#include <project.hpp>
 
 #include <self/command/HeaderParser.hpp>
 #include <self/core/RecordHeader.hpp>
@@ -45,6 +46,12 @@ namespace commands::list
         else
         {
             std::cerr << "Error parsing toml header: " << result.error() << std::endl;
+            return;
+        }
+
+        if (std::expected<void, std::string> result = header_parser::IsCompatibleVersion(header.version); !result)
+        {
+            std::cerr << result.error() << std::endl;
             return;
         }
 

@@ -11,6 +11,7 @@
 
 #include <charconv>
 #include <cstdint>
+#include <project.hpp>
 #include <utility>
 #include <toml++/toml.hpp>
 
@@ -77,5 +78,12 @@ namespace header_parser
         {
             return std::unexpected(std::string(error.description()));
         }
+    }
+
+    std::expected<void, std::string> IsCompatibleVersion(const VersionNumber& in)
+    {
+        if (in < project::kCompatibleVersionNumber)
+            return std::unexpected(std::format("Incompatible version: {}, least version {}", in, project::kCompatibleVersion));
+        return {};
     }
 }

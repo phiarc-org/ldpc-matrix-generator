@@ -9,7 +9,6 @@
 - Add Google Test
 - Standardized Log Level
 - Update Log Recorder
-- Maintain the List of Compatible Versions
 - Update README
 - Release v1.0.0-Beta-1
 - Public Test
