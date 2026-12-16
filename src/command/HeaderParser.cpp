@@ -64,13 +64,13 @@ namespace header_parser
                 return std::unexpected(std::string("Sigma is missing or invalid."));
 
             return RecordHeader{
-                .version = project::kVersion,
+                .version = version.value(),
                 .seed = seed,
                 .method = method,
-                .height = static_cast<size_t>(*height_value),
-                .width = static_cast<size_t>(*width_value),
-                .weight = *weight,
-                .sigma = *sigma
+                .height = static_cast<size_t>(height_value.value()),
+                .width = static_cast<size_t>(width_value.value()),
+                .weight = weight.value(),
+                .sigma = sigma.value()
             };
         }
         catch (const toml::parse_error& error)
