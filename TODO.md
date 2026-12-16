@@ -1,14 +1,15 @@
 # TODO List
 
 - Allow read arguments from Record File
-- Add Matrix Replayer
-- Statistical output for Matrices
-- Allow output List for Matrix and Effect
+- Add `list` command
+- Add `head` command
+- Add `replay` command
+- Add `stat` command
+- Add `export` command
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
 - Update Log Recorder
-- Add Matrix Export File
 - Maintain the List of Compatible Versions
 - Update README
 - Release v1.0.0-Beta-1
