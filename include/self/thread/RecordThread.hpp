@@ -10,10 +10,9 @@
 #pragma once
 
 #include <fstream>
-#include <string_view>
-#include <toml++/toml.hpp>
 
 #include <self/common/Config.hpp>
+#include <self/core/RecordHeader.hpp>
 #include <self/common/Logger.hpp>
 #include <self/core/request/RecordRequest.hpp>
 #include <self/util/Queue.hpp>
@@ -42,16 +41,3 @@ private:
     static constexpr uint64_t kEmptySeed{};
 };
 
-struct RecordHeader
-{
-    std::string_view version;
-    uint64_t seed;
-    GenerateMethodType method;
-    size_t height;
-    size_t width;
-    double weight;
-    double sigma;
-
-    explicit RecordHeader(const Config& config);
-    [[nodiscard]] toml::table ToTomlTable() const;
-};

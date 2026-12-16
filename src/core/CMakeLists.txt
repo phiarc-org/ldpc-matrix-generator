@@ -1,4 +1,4 @@
-add_library(LdpcMatrixGenerator_Core Encoder.cpp Decoder.cpp)
+add_library(LdpcMatrixGenerator_Core Encoder.cpp Decoder.cpp RecordHeader.cpp)
 add_library(LdpcMatrixGenerator::Core ALIAS LdpcMatrixGenerator_Core)
 
 target_include_directories(LdpcMatrixGenerator_Core
@@ -8,6 +8,8 @@ target_include_directories(LdpcMatrixGenerator_Core
 )
 
 target_link_libraries(LdpcMatrixGenerator_Core
+    PUBLIC
+        tomlplusplus::tomlplusplus
     PRIVATE
         spdlog::spdlog_header_only
         LdpcMatrixGenerator::Matrix

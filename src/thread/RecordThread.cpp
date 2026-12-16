@@ -7,7 +7,6 @@
 // Record thread.
 
 
-#include <project.hpp>
 #include <self/thread/RecordThread.hpp>
 
 #include <chrono>
@@ -108,35 +107,4 @@ void RecordThread::Run()
     }
 
     LOG_INFO(logger_, "Thread Stopped");
-}
-
-RecordHeader::RecordHeader(const Config& config)
-    : version(project::kVersion)
-    , seed(config.generation.matrix_seed)
-    , method(config.generation.method)
-    , height(config.generation.matrix_height)
-    , width(config.generation.matrix_width)
-    , weight(config.generation.row_weight_center)
-    , sigma(config.generation.row_weight_standard_deviation)
-{}
-
-toml::table RecordHeader::ToTomlTable() const
-{
-    toml::table table;
-    table.insert("Version", std::string(version));
-    table.insert("Seed", std::to_string(seed));
-    switch (method)
-    {
-        case GenerateMethodType::LowerTriangularOnlyRandom:
-            table.insert("Method", "lower_triangular_only_random");
-            break;
-        case GenerateMethodType::Unknown:
-            table.insert("Method", "unknown");
-            break;
-    }
-    table.insert("Height", static_cast<std::int64_t>(height));
-    table.insert("Width", static_cast<std::int64_t>(width));
-    table.insert("Weight", weight);
-    table.insert("Sigma", sigma);
-    return table;
 }
