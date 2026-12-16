@@ -48,18 +48,13 @@ int main(const int argc, char* argv[])
 
     BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);
     BlockingQueue<RecordRequest> record_requests(config.general.record_queue_size);
-
     LOG_DEBUG(logger, "Queue initialized");
 
     SeedGeneratorThread seed_generator(config, seed_requests);
-    std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
-    LOG_DEBUG(logger, "Generator thread started");
+    LOG_DEBUG(logger, "Generator thread initialized");
 
     RecordThread recorder(config, record_requests, is_failed);
-    std::jthread recorder_thread(&RecordThread::Run, &recorder);
-    LOG_DEBUG(logger, "Record thread started");
-
-    if (is_failed) exit(EXIT_FAILURE);
+    LOG_DEBUG(logger, "Record thread initialized");
 
     const GenerateMethod method = generate_method::Initialize(config);
     LOG_DEBUG(logger, "Initialize matrix generate method");
@@ -69,6 +64,14 @@ int main(const int argc, char* argv[])
 
     for (size_t i = 0; i < config.general.workers; i++)
         workers.emplace_back(i, config, method, seed_requests, record_requests);
+
+    if (is_failed) exit(EXIT_FAILURE);
+
+    std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
+    LOG_DEBUG(logger, "Generator thread started");
+
+    std::jthread recorder_thread(&RecordThread::Run, &recorder);
+    LOG_DEBUG(logger, "Record thread started");
 
     std::vector<std::jthread> worker_threads;
     worker_threads.reserve(workers.size());
@@ -99,4 +102,9 @@ int main(const int argc, char* argv[])
     LOG_INFO(logger, "Queue stopped");
 
     return 0;
+}
+
+int init(int argc, char* argv[], bool& is_failed)
+{
+    d;
 }
