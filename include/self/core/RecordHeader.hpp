@@ -11,7 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <string_view>
+#include <string>
 #include <toml++/toml.hpp>
 
 #include <self/method/GenerateMethodType.hpp>
@@ -20,7 +20,7 @@ struct Config;
 
 struct RecordHeader
 {
-    std::string_view version;
+    std::string version;
     uint64_t seed;
     GenerateMethodType method;
     size_t height;

@@ -17,7 +17,7 @@
 RecordHeader RecordHeader::FromConfig(const Config& config)
 {
     return {
-        .version = project::kVersion,
+        .version = std::string(project::kVersion),
         .seed = config.generation.matrix_seed,
         .method = config.generation.method,
         .height = config.generation.matrix_height,
@@ -30,7 +30,7 @@ RecordHeader RecordHeader::FromConfig(const Config& config)
 toml::table RecordHeader::ToTomlTable() const
 {
     toml::table table;
-    table.insert("Version", std::string(version));
+    table.insert("Version", version);
     table.insert("Seed", std::to_string(seed));
     switch (method)
     {
