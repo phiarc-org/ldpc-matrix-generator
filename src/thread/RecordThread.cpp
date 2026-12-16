@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <string>
 #include <ctrlc/Notify.hpp>
+#include <spdlog/spdlog.h>
 
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
     : config_(config)
@@ -29,14 +30,29 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
 
     const std::filesystem::path kRecordDataPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.data");
     record_data_file_.open(kRecordDataPath, std::ios::binary);
+    if (!record_data_file_.is_open())
+    {
+        LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordDataPath.string());
+        return;
+    }
 
     const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.seed");
     record_seed_file_.open(kRecordSeedPath, std::ios::binary);
+    if (!record_seed_file_.is_open())
+    {
+        LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordSeedPath.string());
+        return;
+    }
 
     {
         const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.toml");
         std::ofstream record_header_file;
         record_header_file.open(kRecordHeaderPath);
+        if (!record_header_file.is_open())
+        {
+            LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordHeaderPath.string());
+            return;
+        }
         record_header_file << RecordHeader(config).ToTomlTable();
     }
 }
