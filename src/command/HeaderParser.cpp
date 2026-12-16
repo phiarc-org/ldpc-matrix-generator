@@ -25,6 +25,9 @@ namespace header_parser
             const auto version = header["Version"].value<std::string>();
             if (!version)
                 return std::unexpected(std::string("Version is missing or invalid."));
+            const auto version_number = VersionNumber::Parse(version.value());
+            if (!version_number)
+                return std::unexpected(version_number.error());
 
             const auto seed_text = header["Seed"].value<std::string>();
             if (!seed_text)
@@ -61,7 +64,7 @@ namespace header_parser
                 return std::unexpected(std::string("Sigma is missing or invalid."));
 
             return RecordHeader{
-                .version = version.value(),
+                .version = version_number.value(),
                 .seed = seed,
                 .method = method,
                 .height = static_cast<size_t>(height_value.value()),

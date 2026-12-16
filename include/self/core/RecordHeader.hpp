@@ -11,16 +11,16 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <string>
 #include <toml++/toml.hpp>
 
 #include <self/method/GenerateMethodType.hpp>
+#include <self/util/VersionParse.hpp>
 
 struct Config;
 
 struct RecordHeader
 {
-    std::string version;
+    VersionNumber version;
     uint64_t seed;
     GenerateMethodType method;
     size_t height;
