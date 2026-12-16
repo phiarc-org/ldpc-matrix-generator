@@ -1,6 +1,5 @@
 # TODO List
 
-- Allow read arguments from Record File
 - Add `list` command
 - Add `head` command
 - Add `replay` command

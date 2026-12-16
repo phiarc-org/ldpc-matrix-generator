@@ -12,6 +12,9 @@
 #include <fstream>
 #include <iostream>
 
+#include <self/command/HeaderParser.hpp>
+#include <self/core/RecordHeader.hpp>
+
 namespace commands::list
 {
     void Register(CLI::App& app, Arguments& arguments)
@@ -36,10 +39,12 @@ namespace commands::list
     void Run(const Arguments& arguments)
     {
         const std::string kHeaderPath = arguments.path + ".toml";
-        std::ifstream header_file(kHeaderPath);
-        if (!header_file.is_open())
+        RecordHeader header;
+        if (std::expected<RecordHeader, std::string> result = header_parser::Parse(kHeaderPath); result)
+            header = result.value();
+        else
         {
-            std::cerr << kHeaderPath << " open failed\n";
+            std::cerr << "Error parsing toml header: " << result.error() << std::endl;
             return;
         }
 
