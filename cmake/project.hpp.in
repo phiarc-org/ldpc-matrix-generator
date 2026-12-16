@@ -10,11 +10,13 @@
 #pragma once
 
 #include <string_view>
+#include <self/util/VersionParse.hpp>
 
 namespace project
 {
     inline constexpr std::string_view kProgramName = "LDPC Matrix Generator";
     inline constexpr std::string_view kVersion = "@PROJECT_VERSION@";
+    inline constexpr VersionNumber kVersionNumber = VersionNumber::Parse(project::kVersion).value();
     inline constexpr std::string_view kCopyright = "Copyright (c) 2026 PhiARC Inc";
     inline constexpr std::string_view kLicense = "Licensed under the Apache 2.0";
 }

@@ -21,7 +21,7 @@
 class VersionNumber
 {
 public:
-    [[nodiscard]] static std::expected<VersionNumber, std::string> Parse(const std::string_view version)
+    [[nodiscard]] constexpr static std::expected<VersionNumber, std::string> Parse(const std::string_view version)
     {
         const size_t kFirstSeparator = version.find('.');
         if (kFirstSeparator == std::string_view::npos)
@@ -43,7 +43,7 @@ public:
         return VersionNumber(major.value(), minor.value(), patch.value());
     }
 
-    [[nodiscard]] std::string ToString() const
+    [[nodiscard]] constexpr std::string ToString() const
     {
         return std::format("{}.{}.{}", major_, minor_, patch_);
     }
@@ -51,13 +51,13 @@ public:
     auto operator<=>(const VersionNumber&) const = default;
 
 private:
-    VersionNumber(const size_t major, const size_t minor, const size_t patch)
+    constexpr VersionNumber(const size_t major, const size_t minor, const size_t patch)
         : major_(major)
         , minor_(minor)
         , patch_(patch)
     {}
 
-    static std::expected<size_t, std::string> ParseComponent(const std::string_view component)
+    constexpr static std::expected<size_t, std::string> ParseComponent(const std::string_view component)
     {
         if (component.empty())
             return std::unexpected(std::string("Version components must be unsigned integers."));
@@ -86,3 +86,8 @@ struct std::formatter<VersionNumber, char> : std::formatter<std::string>
         return std::formatter<std::string>::format(version.ToString(), context);
     }
 };
+
+namespace version_number
+{
+;
+}
