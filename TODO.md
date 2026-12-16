@@ -11,6 +11,8 @@
 - Add Matrix Export File
 - Update README
 - Release v1.0.0-Beta-1
+- Public Test
+- Release v1.0.0-Stable
 - Make noise by GaussianGenerator
 - Optimize test data by pre-generate
 - Add QC-LDPC Generate
