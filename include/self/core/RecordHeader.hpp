@@ -20,13 +20,13 @@ struct Config;
 
 struct RecordHeader
 {
-    VersionNumber version;
-    uint64_t seed;
-    GenerateMethodType method;
-    size_t height;
-    size_t width;
-    double weight;
-    double sigma;
+    VersionNumber version = project::kVersionNumber;
+    uint64_t seed{};
+    GenerateMethodType method = GenerateMethodType::Unknown;
+    size_t height{};
+    size_t width{};
+    double weight{};
+    double sigma{};
 
     [[nodiscard]] static RecordHeader FromConfig(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;
