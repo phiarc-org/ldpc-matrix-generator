@@ -14,15 +14,18 @@
 
 #include <self/common/Config.hpp>
 
-RecordHeader::RecordHeader(const Config& config)
-    : version(project::kVersion)
-    , seed(config.generation.matrix_seed)
-    , method(config.generation.method)
-    , height(config.generation.matrix_height)
-    , width(config.generation.matrix_width)
-    , weight(config.generation.row_weight_center)
-    , sigma(config.generation.row_weight_standard_deviation)
-{}
+RecordHeader RecordHeader::FromConfig(const Config& config)
+{
+    return {
+        project::kVersion,
+        config.generation.matrix_seed,
+        config.generation.method,
+        config.generation.matrix_height,
+        config.generation.matrix_width,
+        config.generation.row_weight_center,
+        config.generation.row_weight_standard_deviation
+    };
+}
 
 toml::table RecordHeader::ToTomlTable() const
 {

@@ -28,6 +28,6 @@ struct RecordHeader
     double weight;
     double sigma;
 
-    explicit RecordHeader(const Config& config);
+    [[nodiscard]] static RecordHeader FromConfig(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;
 };

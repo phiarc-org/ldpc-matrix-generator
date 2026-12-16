@@ -55,7 +55,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
             is_failed = true;
             return;
         }
-        record_header_file << RecordHeader(config).ToTomlTable();
+        record_header_file << RecordHeader::FromConfig(config).ToTomlTable();
     }
 }
 
