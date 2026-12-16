@@ -86,6 +86,8 @@ std::expected<void, std::string_view> Config::Check() const
     if (!std::isfinite(generation.row_weight_standard_deviation)
         || generation.row_weight_standard_deviation <= 0)
         return std::unexpected(std::string("RowWeightStandardDeviation must be finite and greater than zero."));
+    if (general.systemd_status_update_interval <= 0)
+        return std::unexpected(std::string("SystemdStatusUpdateInterval must be greater than zero."));
 
     if (test.data_block_count == 0)
         return std::unexpected(std::string("DataBlockCount must be greater than zero."));
