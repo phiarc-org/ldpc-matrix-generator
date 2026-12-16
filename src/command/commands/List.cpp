@@ -35,5 +35,20 @@ namespace commands::list
 
     void Run(const Arguments& arguments)
     {
+        const std::string toml_filename = arguments.path + ".toml";
+        std::ifstream toml_file(toml_filename);
+        if (!toml_file.is_open())
+        {
+            std::cerr << toml_filename << " open failed\n";
+            return;
+        }
+
+        const std::string data_filename = arguments.path + ".data";
+        std::ifstream data_file(data_filename, std::ios::binary);
+        if (!data_file.is_open())
+        {
+            std::cerr << data_filename << " open failed\n";
+            return;
+        }
     }
 }
