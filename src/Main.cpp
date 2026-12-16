@@ -19,6 +19,8 @@
 
 int main(const int argc, char* argv[])
 {
+    bool is_failed = false;
+
     logger::InitLogger();
     Exit::Init();
 
@@ -53,9 +55,11 @@ int main(const int argc, char* argv[])
     std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
     LOG_DEBUG(logger, "Generator thread started");
 
-    RecordThread recorder(config, record_requests);
+    RecordThread recorder(config, record_requests, is_failed);
     std::jthread recorder_thread(&RecordThread::Run, &recorder);
     LOG_DEBUG(logger, "Record thread started");
+
+    if (is_failed) exit(EXIT_FAILURE);
 
     const GenerateMethod method = generate_method::Initialize(config);
     LOG_DEBUG(logger, "Initialize matrix generate method");

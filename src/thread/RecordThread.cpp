@@ -16,7 +16,7 @@
 #include <ctrlc/Notify.hpp>
 #include <spdlog/spdlog.h>
 
-RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests)
+RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests, bool& is_failed)
     : config_(config)
     , logger_("Record")
     , requests_(requests)
@@ -33,6 +33,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     if (!record_data_file_.is_open())
     {
         LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordDataPath.string());
+        is_failed = true;
         return;
     }
 
@@ -41,6 +42,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     if (!record_seed_file_.is_open())
     {
         LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordSeedPath.string());
+        is_failed = true;
         return;
     }
 
@@ -51,6 +53,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         if (!record_header_file.is_open())
         {
             LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordHeaderPath.string());
+            is_failed = true;
             return;
         }
         record_header_file << RecordHeader(config).ToTomlTable();

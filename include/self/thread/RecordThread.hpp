@@ -21,7 +21,7 @@
 class RecordThread
 {
 public:
-    RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests);
+    RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests, bool& is_failed);
 
     void Run();
 
