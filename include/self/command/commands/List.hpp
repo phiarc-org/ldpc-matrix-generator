@@ -9,5 +9,17 @@
 
 #pragma once
 
+#include <CLI/App.hpp>
+#include <string>
+
 namespace commands::list
-{}
+{
+    struct Arguments
+    {
+        std::string path;
+    };
+
+    void Register(CLI::App& app, Arguments& arguments);
+    bool WasParsed(const CLI::App& app);
+    void Run(const Arguments& arguments);
+}
