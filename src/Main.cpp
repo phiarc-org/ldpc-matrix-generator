@@ -32,7 +32,8 @@ int main(const int argc, char* argv[])
     if (!config_result)
     {
         std::cerr << std::format("Failed to load config: {}", config_result.error());
-        return 1;
+        is_failed = true;
+        return EXIT_FAILURE;
     }
     const Config& config = *config_result;
 
@@ -65,7 +66,7 @@ int main(const int argc, char* argv[])
     for (size_t i = 0; i < config.general.workers; i++)
         workers.emplace_back(i, config, method, seed_requests, record_requests);
 
-    if (is_failed) exit(EXIT_FAILURE);
+    if (is_failed) return EXIT_FAILURE;
 
     std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
     LOG_DEBUG(logger, "Generator thread started");
@@ -101,10 +102,5 @@ int main(const int argc, char* argv[])
     record_requests.NotifyNoMorePushes();
     LOG_INFO(logger, "Queue stopped");
 
-    return 0;
-}
-
-int init(int argc, char* argv[], bool& is_failed)
-{
-    d;
+    return EXIT_SUCCESS;
 }

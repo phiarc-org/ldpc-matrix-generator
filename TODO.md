@@ -8,7 +8,6 @@
 - Add Google Test
 - Standardized Log Level
 - Update Log Recorder
-- Add Output for Record Files Create Failed
 - Add Matrix Export File
 - Update README
 - Release v1.0.0-Beta-1
