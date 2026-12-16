@@ -9,6 +9,7 @@
 - Standardized Log Level
 - Update Log Recorder
 - Add Matrix Export File
+- Maintain the List of Compatible Versions
 - Update README
 - Release v1.0.0-Beta-1
 - Public Test
