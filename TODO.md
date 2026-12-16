@@ -5,6 +5,7 @@
 - Add `replay` command
 - Add `stat` command
 - Add `export` command
+- Address the Problem when the Degree Distribution is 1
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
