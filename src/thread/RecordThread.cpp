@@ -27,14 +27,14 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
 
-    const std::filesystem::path kRecordDataPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".data.lmg");
+    const std::filesystem::path kRecordDataPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.data");
     record_data_file_.open(kRecordDataPath, std::ios::binary);
 
-    const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".seed.lmg");
+    const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.seed");
     record_seed_file_.open(kRecordSeedPath, std::ios::binary);
 
     {
-        const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".toml.lmg");
+        const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.toml");
         std::ofstream record_header_file;
         record_header_file.open(kRecordHeaderPath);
         record_header_file << RecordHeader(config).ToTomlTable();
