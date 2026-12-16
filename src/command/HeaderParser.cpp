@@ -7,7 +7,6 @@
 // Record header parser.
 
 
-#include <project.hpp>
 #include <self/command/HeaderParser.hpp>
 
 #include <charconv>
@@ -26,8 +25,6 @@ namespace header_parser
             const auto version = header["Version"].value<std::string>();
             if (!version)
                 return std::unexpected(std::string("Version is missing or invalid."));
-            if (version.value() != project::kVersion)
-                return std::unexpected(std::format("Record version {} is incompatible with program version {}", version.value(), project::kVersion));
 
             const auto seed_text = header["Seed"].value<std::string>();
             if (!seed_text)
