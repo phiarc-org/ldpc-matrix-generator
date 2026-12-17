@@ -14,6 +14,8 @@
 #include <project.hpp>
 #include <self/command/commands/Replay.hpp>
 
+#include "self/command/commands/List.hpp"
+
 int main(const int argc, char* argv[])
 {
     CLI::App app;
@@ -39,10 +41,14 @@ int main(const int argc, char* argv[])
         }
     );
 
-    commands::replay::Arguments arguments;
-    commands::replay::Register(app, arguments);
+    commands::replay::Arguments arguments_replay;
+    commands::replay::Register(app, arguments_replay);
+
+    commands::list::Arguments arguments_list;
+    commands::list::Register(app, arguments_list);
 
     CLI11_PARSE(app, argc, argv);
 
-    if (commands::replay::WasParsed(app)) commands::replay::Run(arguments);
+    if (commands::replay::WasParsed(app)) commands::replay::Run(arguments_replay);
+    else if (commands::list::WasParsed(app)) commands::list::Run(arguments_list);
 }
