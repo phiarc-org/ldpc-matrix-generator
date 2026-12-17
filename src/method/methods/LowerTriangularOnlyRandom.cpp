@@ -9,8 +9,15 @@
 
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <utility>
+
 LowerTriangularOnlyRandom::LowerTriangularOnlyRandom(const double center, const double sigma, const size_t max_weight)
-    : gaussian_generator(center, sigma, max_weight)
+    : center(center)
+    , sigma(sigma)
+    , gaussian_generator(center, sigma, max_weight)
 {}
 
 void LowerTriangularOnlyRandom::Generate(SparseMatrix& matrix, std::mt19937_64 rng) const
@@ -44,4 +51,21 @@ void LowerTriangularOnlyRandom::Generate(SparseMatrix& matrix, std::mt19937_64 r
 
         matrix.adjacency_list.offsets.push_back(matrix.adjacency_list.neighbors.size());
     }
+}
+
+std::expected<LowerTriangularOnlyRandom, std::string> LowerTriangularOnlyRandom::FromToml(const toml::table& table)
+{
+    const auto center = table["Center"].value<double>();
+    if (!center)
+        return std::unexpected(std::string("Center is missing or invalid."));
+
+    const auto sigma = table["Sigma"].value<double>();
+    if (!sigma)
+        return std::unexpected(std::string("Sigma is missing or invalid."));
+
+    const auto max_weight = table["MaxWeight"].value<int64_t>();
+    if (!max_weight || max_weight.value() < 0 || !std::in_range<size_t>(max_weight.value()))
+        return std::unexpected(std::string("MaxWeight is missing or invalid."));
+
+    return LowerTriangularOnlyRandom(center.value(), sigma.value(), static_cast<size_t>(max_weight.value()));
 }

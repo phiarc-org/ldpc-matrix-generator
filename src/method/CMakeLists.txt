@@ -9,6 +9,7 @@ target_include_directories(LdpcMatrixGenerator_Method
 
 target_link_libraries(LdpcMatrixGenerator_Method
     PUBLIC
+        tomlplusplus::tomlplusplus
         LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Util
         LdpcMatrixGenerator::Common
