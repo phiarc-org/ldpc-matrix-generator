@@ -22,13 +22,13 @@ namespace statistics
         requires std::ranges::random_access_range<const Sequence>
             && std::ranges::sized_range<const Sequence>
             && std::is_arithmetic_v<std::ranges::range_value_t<const Sequence>>
-    [[nodiscard]] double Percentile(const Sequence& sorted_sequence, const double position)
+    [[nodiscard]] double Percentile(const Sequence& sorted_sequence, const double percentile)
     {
         const size_t kSize = std::ranges::size(sorted_sequence);
-        if (kSize == 0 || !(position >= 0 && position <= 1))
+        if (kSize == 0 || !(percentile >= 0 && percentile <= 100))
             return std::numeric_limits<double>::quiet_NaN();
 
-        const double kIndex = position * static_cast<double>(kSize - 1);
+        const double kIndex = percentile / 100 * static_cast<double>(kSize - 1);
         const size_t kFirstIndex = static_cast<size_t>(kIndex);
         const size_t kSecondIndex = std::min(kFirstIndex + 1, kSize - 1);
         const double kFraction = kIndex - static_cast<double>(kFirstIndex);
