@@ -14,8 +14,8 @@ namespace commands::head
     void Register(CLI::App& app, Arguments& arguments)
     {
         auto* command = app.add_subcommand(
-            "list",
-            "Show the effect results of all matrices."
+            "head",
+            "Show the metadata for Header File."
         );
 
         command->add_option(
