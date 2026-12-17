@@ -11,8 +11,19 @@
 
 namespace commands::stat
 {
-    void Register(CLI::App&, Arguments&)
-    {}
+    void Register(CLI::App& app, Arguments& arguments)
+    {
+        auto* command = app.add_subcommand(
+            "stat",
+            "Analyze the statistics information."
+        );
+
+        command->add_option(
+            "path",
+            arguments.path,
+            "Path to the output file ( without last file extension )"
+        )->required();
+    }
 
     bool WasParsed(const CLI::App&)
     {
