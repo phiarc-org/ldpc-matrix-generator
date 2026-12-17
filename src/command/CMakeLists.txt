@@ -13,4 +13,5 @@ target_link_libraries(LdpcMatrixCommand
         tomlplusplus::tomlplusplus
         LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Method
+        LdpcMatrixGenerator::Core
 )

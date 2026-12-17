@@ -15,6 +15,7 @@
 
 #include <self/method/GenerateMethodType.hpp>
 #include <self/util/VersionParse.hpp>
+#include <project.hpp>
 
 struct Config;
 
