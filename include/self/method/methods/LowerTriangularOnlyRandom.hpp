@@ -19,6 +19,7 @@ struct LowerTriangularOnlyRandom
 {
     const double center;
     const double sigma;
+    const size_t max_weight;
     const GaussianGenerator gaussian_generator;
 
     LowerTriangularOnlyRandom(double center, double sigma, size_t max_weight);

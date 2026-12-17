@@ -17,6 +17,7 @@
 LowerTriangularOnlyRandom::LowerTriangularOnlyRandom(const double center, const double sigma, const size_t max_weight)
     : center(center)
     , sigma(sigma)
+    , max_weight(max_weight)
     , gaussian_generator(center, sigma, max_weight)
 {}
 
@@ -68,4 +69,13 @@ std::expected<LowerTriangularOnlyRandom, std::string> LowerTriangularOnlyRandom:
         return std::unexpected(std::string("MaxWeight is missing or invalid."));
 
     return LowerTriangularOnlyRandom(center.value(), sigma.value(), static_cast<size_t>(max_weight.value()));
+}
+
+toml::table LowerTriangularOnlyRandom::ToTomlTable() const
+{
+    toml::table table;
+    table.insert("Center", center);
+    table.insert("Sigma", sigma);
+    table.insert("MaxWeight", static_cast<int64_t>(max_weight));
+    return table;
 }
