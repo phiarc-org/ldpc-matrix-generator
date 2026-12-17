@@ -10,6 +10,7 @@
 - Add Google Test
 - Standardized Log Level
 - Update Log Recorder
+- Add Method Parameters for Record Header instead of Only LowerTriangularOnlyRandom
 - Update README
 - Release v1.0.0-Beta-1
 - Public Test
