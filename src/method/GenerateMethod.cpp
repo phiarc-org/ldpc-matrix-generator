@@ -11,41 +11,44 @@
 
 #include <utility>
 
-GenerateMethod generate_method::Initialize(const Config& config)
+namespace generate_method
 {
-    if (config.generation.method == GenerateMethodType::LowerTriangularOnlyRandom)
-        return LowerTriangularOnlyRandom(
-            config.generation.row_weight_center,
-            config.generation.row_weight_standard_deviation,
-            config.generation.matrix_width
-        );
-
-    std::unreachable();
-}
-
-std::expected<GenerateMethod, std::string> generate_method::FromToml(
-    const toml::table& table,
-    const GenerateMethodType type
-)
-{
-    if (type == GenerateMethodType::LowerTriangularOnlyRandom)
+    GenerateMethod Initialize(const Config& config)
     {
-        auto method = LowerTriangularOnlyRandom::FromToml(table);
-        if (!method)
-            return std::unexpected(method.error());
-        return GenerateMethod{std::move(method.value())};
+        if (config.generation.method == GenerateMethodType::LowerTriangularOnlyRandom)
+            return LowerTriangularOnlyRandom(
+                config.generation.row_weight_center,
+                config.generation.row_weight_standard_deviation,
+                config.generation.matrix_width
+            );
+
+        std::unreachable();
     }
 
-    return std::unexpected(std::string("Unsupported generation method type."));
-}
-
-toml::table generate_method::ToTomlTable(const GenerateMethod& method)
-{
-    return std::visit(
-        [](const auto& method_parameters)
+    std::expected<GenerateMethod, std::string> FromToml(
+        const toml::table& table,
+        const GenerateMethodType type
+    )
+    {
+        if (type == GenerateMethodType::LowerTriangularOnlyRandom)
         {
-            return method_parameters.ToTomlTable();
-        },
-        method
-    );
+            auto method = LowerTriangularOnlyRandom::FromToml(table);
+            if (!method)
+                return std::unexpected(method.error());
+            return GenerateMethod{std::move(method.value())};
+        }
+
+        return std::unexpected(std::string("Unsupported generation method type."));
+    }
+
+    toml::table ToTomlTable(const GenerateMethod& method)
+    {
+        return std::visit(
+            [](const auto& method_parameters)
+            {
+                return method_parameters.ToTomlTable();
+            },
+            method
+        );
+    }
 }
