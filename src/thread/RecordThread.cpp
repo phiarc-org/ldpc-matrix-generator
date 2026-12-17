@@ -15,6 +15,9 @@
 #include <ctrlc/Notify.hpp>
 #include <spdlog/spdlog.h>
 
+#include <project.hpp>
+#include <self/core/RecordHeader.hpp>
+
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests, bool& is_failed)
     : config_(config)
     , logger_("Record")

@@ -11,9 +11,10 @@
 
 #include <charconv>
 #include <cstdint>
-#include <project.hpp>
 #include <utility>
 #include <toml++/toml.hpp>
+
+#include <project.hpp>
 
 namespace header_parser
 {

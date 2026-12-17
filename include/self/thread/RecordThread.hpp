@@ -12,7 +12,6 @@
 #include <fstream>
 
 #include <self/common/Config.hpp>
-#include <self/core/RecordHeader.hpp>
 #include <self/common/Logger.hpp>
 #include <self/core/request/RecordRequest.hpp>
 #include <self/util/Queue.hpp>
