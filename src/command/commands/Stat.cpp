@@ -25,9 +25,9 @@ namespace commands::stat
         )->required();
     }
 
-    bool WasParsed(const CLI::App&)
+    bool WasParsed(const CLI::App& app)
     {
-        return false;
+        return app.get_subcommand("stat")->parsed();
     }
 
     void Run(const Arguments&)
