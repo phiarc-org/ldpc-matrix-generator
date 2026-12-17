@@ -9,6 +9,7 @@
 
 #include <self/method/GenerateMethod.hpp>
 
+#include <type_traits>
 #include <utility>
 
 namespace generate_method
@@ -23,6 +24,21 @@ namespace generate_method
             );
 
         std::unreachable();
+    }
+
+    GenerateMethodType GetType(const GenerateMethod& method)
+    {
+        return std::visit(
+            []<typename T>(const T&)
+            {
+                using Method = std::decay_t<T>;
+                if constexpr (std::is_same_v<Method, LowerTriangularOnlyRandom>)
+                    return GenerateMethodType::LowerTriangularOnlyRandom;
+                else
+                    return GenerateMethodType::Unknown;
+            },
+            method
+        );
     }
 
     std::expected<GenerateMethod, std::string> FromToml(

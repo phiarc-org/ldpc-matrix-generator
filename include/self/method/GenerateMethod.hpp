@@ -23,6 +23,7 @@ using GenerateMethod = std::variant<
 namespace generate_method
 {
     GenerateMethod Initialize(const Config& config);
+    GenerateMethodType GetType(const GenerateMethod& method);
     std::expected<GenerateMethod, std::string> FromToml(
         const toml::table& table,
         GenerateMethodType type
