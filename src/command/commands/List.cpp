@@ -11,7 +11,6 @@
 
 #include <fstream>
 #include <iostream>
-#include <project.hpp>
 
 #include <self/command/HeaderParser.hpp>
 #include <self/core/RecordHeader.hpp>
@@ -62,5 +61,10 @@ namespace commands::list
             std::cerr << kDataPath << " open failed\n";
             return;
         }
+
+        size_t index = 0;
+        double value;
+        while (data_file.read(reinterpret_cast<char*>(&value), sizeof(double)))
+            std::cout << index++ << ": " << value << std::endl;
     }
 }

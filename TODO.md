@@ -1,6 +1,5 @@
 # TODO List
 
-- Add `list` command
 - Add `replay` command
 - Add `stat` command
 - Add `export` command
