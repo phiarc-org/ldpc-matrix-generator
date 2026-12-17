@@ -1,0 +1,22 @@
+// =============================================================
+// Copyright (c) 2026 PhiARC Inc
+// Licensed under the Apache 2.0.
+// https://github.com/phiarc-org/ldpc-matrix-generator
+// =============================================================
+// Path /include/self/command/commands/Stat.hpp
+// Header for stat command.
+
+
+#pragma once
+
+#include <CLI/App.hpp>
+
+namespace commands::stat
+{
+    struct Arguments
+    {};
+
+    void Register(CLI::App& app, Arguments& arguments);
+    bool WasParsed(const CLI::App& app);
+    void Run(const Arguments& arguments);
+}
