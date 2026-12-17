@@ -90,10 +90,10 @@ void RecordThread::Run()
         } else
         {
             const size_t kDataIndex = request.matrix_index * sizeof(double);
-            record_data_file_.seekp(std::in_range<int64_t>(kDataIndex) ? static_cast<int64_t>(kDataIndex) : 0);
+            record_data_file_.seekp(static_cast<int64_t>(kDataIndex));
 
             const size_t kSeedIndex = request.matrix_index * sizeof(uint64_t);
-            record_seed_file_.seekp(std::in_range<int64_t>(kSeedIndex) ? static_cast<int64_t>(kSeedIndex) : 0);
+            record_seed_file_.seekp(static_cast<int64_t>(kSeedIndex));
         }
 
         record_data_file_.write(reinterpret_cast<const char*>(&request.failure_rate_percent), sizeof(double));
