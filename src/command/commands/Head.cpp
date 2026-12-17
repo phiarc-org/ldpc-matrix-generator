@@ -49,12 +49,17 @@ namespace commands::head
             "Data Version {}\n"
             "Running Seed {}\n"
             "Generate Method {}\n"
-            "Matrix Size {}*{}",
+            "Matrix Size {}*{}\n\n"
+            "{} {}\n{}\n{}\n",
             header.version,
             header.seed,
             header.method,
             header.height,
-            header.width
+            header.width,
+            project::kProgramName,
+            project::kVersion,
+            project::kCopyright,
+            project::kLicense
         );
     }
 }
