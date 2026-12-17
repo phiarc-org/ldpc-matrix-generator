@@ -10,6 +10,7 @@
 #pragma once
 
 #include <string_view>
+#include <format>
 
 enum class GenerateMethodType
 {
@@ -17,4 +18,24 @@ enum class GenerateMethodType
     LowerTriangularOnlyRandom,
 };
 
+namespace generate_method_type
+{
+    inline std::string_view ToString(const GenerateMethodType& type)
+    {
+        if (type == GenerateMethodType::LowerTriangularOnlyRandom)
+            return "lower_triangular_only_random";
+        return "unknown";
+    }
+}
+
 GenerateMethodType ParseGenerateMethodType(std::string_view name);
+
+template<>
+struct std::formatter<GenerateMethodType, char> : std::formatter<std::string_view>
+{
+    template<typename FormatContext>
+    auto format(const GenerateMethodType& type, FormatContext& context) const
+    {
+        return std::formatter<std::string_view>::format(generate_method_type::ToString(type), context);
+    }
+};
