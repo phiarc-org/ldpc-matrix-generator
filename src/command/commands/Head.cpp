@@ -11,8 +11,19 @@
 
 namespace commands::head
 {
-    void Register(CLI::App&, Arguments&)
-    {}
+    void Register(CLI::App& app, Arguments& arguments)
+    {
+        auto* command = app.add_subcommand(
+            "list",
+            "Show the effect results of all matrices."
+        );
+
+        command->add_option(
+            "path",
+            arguments.path,
+            "Path to the output file ( without last file extension )"
+        )->required();
+    }
 
     bool WasParsed(const CLI::App&)
     {

@@ -14,7 +14,9 @@
 namespace commands::head
 {
     struct Arguments
-    {};
+    {
+        std::string path;
+    };
 
     void Register(CLI::App& app, Arguments& arguments);
     bool WasParsed(const CLI::App& app);
