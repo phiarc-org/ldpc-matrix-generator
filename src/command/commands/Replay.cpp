@@ -36,7 +36,7 @@ namespace commands::replay
         )->required();
 
         command->add_flag(
-            "has-seed",
+            "--not-seed",
             arguments.not_seed,
             "Don't use the Seed file"
         );
