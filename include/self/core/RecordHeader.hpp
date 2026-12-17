@@ -26,8 +26,7 @@ struct RecordHeader
     GenerateMethodType method = GenerateMethodType::Unknown;
     size_t height{};
     size_t width{};
-    double weight{};
-    double sigma{};
+    toml::table method_parameters{};
 
     [[nodiscard]] static RecordHeader FromConfig(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;

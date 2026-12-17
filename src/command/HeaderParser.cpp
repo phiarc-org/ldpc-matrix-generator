@@ -57,13 +57,10 @@ namespace header_parser
             if (!width_value || *width_value < 0 || !std::in_range<size_t>(*width_value))
                 return std::unexpected(std::string("Width is missing or invalid."));
 
-            const auto weight = header["Weight"].value<double>();
-            if (!weight)
-                return std::unexpected(std::string("Weight is missing or invalid."));
+            const auto method_parameters = header.get_as<toml::table>("MethodParameters");
+            if (!method_parameters)
+                return std::unexpected(std::string("MethodParameters is missing."));
 
-            const auto sigma = header["Sigma"].value<double>();
-            if (!sigma)
-                return std::unexpected(std::string("Sigma is missing or invalid."));
 
             return RecordHeader{
                 .version = version_number.value(),
@@ -71,8 +68,7 @@ namespace header_parser
                 .method = method,
                 .height = static_cast<size_t>(height_value.value()),
                 .width = static_cast<size_t>(width_value.value()),
-                .weight = weight.value(),
-                .sigma = sigma.value()
+                .method_parameters = *method_parameters
             };
         }
         catch (const toml::parse_error& error)

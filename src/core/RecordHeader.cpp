@@ -7,12 +7,13 @@
 // Record metadata.
 
 
-#include <project.hpp>
 #include <self/core/RecordHeader.hpp>
 
 #include <format>
 
+#include <project.hpp>
 #include <self/common/Config.hpp>
+#include <self/method/GenerateMethod.hpp>
 
 RecordHeader RecordHeader::FromConfig(const Config& config)
 {
@@ -22,8 +23,7 @@ RecordHeader RecordHeader::FromConfig(const Config& config)
         .method = config.generation.method,
         .height = config.generation.matrix_height,
         .width = config.generation.matrix_width,
-        .weight = config.generation.row_weight_center,
-        .sigma = config.generation.row_weight_standard_deviation
+        .method_parameters = generate_method::ToTomlTable(generate_method::Initialize(config)),
     };
 }
 
@@ -43,7 +43,6 @@ toml::table RecordHeader::ToTomlTable() const
     }
     table.insert("Height", static_cast<std::int64_t>(height));
     table.insert("Width", static_cast<std::int64_t>(width));
-    table.insert("Weight", weight);
-    table.insert("Sigma", sigma);
+    table.insert("MethodParameters", method_parameters);
     return table;
 }
