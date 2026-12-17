@@ -25,9 +25,9 @@ namespace commands::head
         )->required();
     }
 
-    bool WasParsed(const CLI::App&)
+    bool WasParsed(const CLI::App& app)
     {
-        return false;
+        return app.get_subcommand("head")->parsed();
     }
 
     void Run(const Arguments&)
