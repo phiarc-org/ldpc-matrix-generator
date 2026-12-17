@@ -3,18 +3,18 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/command/commands/Stat.cpp
-// Stat command.
+// Path /src/command/commands/Analyze.cpp
+// Analyze command.
 
 
-#include <self/command/commands/Stat.hpp>
+#include <self/command/commands/Analyze.hpp>
 
-namespace commands::stat
+namespace commands::analyze
 {
     void Register(CLI::App& app, Arguments& arguments)
     {
         auto* command = app.add_subcommand(
-            "stat",
+            "analyze",
             "Analyze the statistics information."
         );
 
@@ -27,7 +27,7 @@ namespace commands::stat
 
     bool WasParsed(const CLI::App& app)
     {
-        return app.get_subcommand("stat")->parsed();
+        return app.get_subcommand("analyze")->parsed();
     }
 
     void Run(const Arguments&)

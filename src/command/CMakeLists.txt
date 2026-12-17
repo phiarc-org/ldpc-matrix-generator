@@ -1,4 +1,4 @@
-add_executable(LdpcMatrixCommand Command.cpp HeaderParser.cpp commands/Replay.cpp commands/List.cpp commands/Head.cpp commands/Stat.cpp commands/Export.cpp)
+add_executable(LdpcMatrixCommand Command.cpp HeaderParser.cpp commands/Replay.cpp commands/List.cpp commands/Head.cpp commands/Analyze.cpp commands/Export.cpp)
 target_compile_features(LdpcMatrixCommand PRIVATE cxx_std_23)
 
 target_include_directories(LdpcMatrixCommand
