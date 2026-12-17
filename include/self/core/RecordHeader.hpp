@@ -13,9 +13,9 @@
 #include <cstdint>
 #include <toml++/toml.hpp>
 
-#include <self/method/GenerateMethodType.hpp>
-#include <self/util/VersionParse.hpp>
 #include <project.hpp>
+#include <self/util/VersionParse.hpp>
+#include <self/method/GenerateMethod.hpp>
 
 struct Config;
 
@@ -23,10 +23,9 @@ struct RecordHeader
 {
     VersionNumber version = project::kVersionNumber;
     uint64_t seed{};
-    GenerateMethodType method = GenerateMethodType::Unknown;
+    GenerateMethod method;
     size_t height{};
     size_t width{};
-    toml::table method_parameters{};
 
     [[nodiscard]] static RecordHeader FromConfig(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;

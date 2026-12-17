@@ -45,8 +45,8 @@ namespace header_parser
             const auto method_name = header["Method"].value<std::string>();
             if (!method_name)
                 return std::unexpected(std::string("Method is missing or invalid."));
-            const GenerateMethodType method = ParseGenerateMethodType(*method_name);
-            if (method == GenerateMethodType::Unknown)
+            const GenerateMethodType method_type = ParseGenerateMethodType(*method_name);
+            if (method_type == GenerateMethodType::Unknown)
                 return std::unexpected(std::string("Method does not name a supported generation method."));
 
             const auto height_value = header["Height"].value<int64_t>();
@@ -57,18 +57,20 @@ namespace header_parser
             if (!width_value || *width_value < 0 || !std::in_range<size_t>(*width_value))
                 return std::unexpected(std::string("Width is missing or invalid."));
 
-            const auto method_parameters = header.get_as<toml::table>("MethodParameters");
-            if (!method_parameters)
+            const auto method_table = header.get_as<toml::table>("MethodParameters");
+            if (!method_table)
                 return std::unexpected(std::string("MethodParameters is missing."));
+            const auto method = generate_method::FromToml(*method_table, method_type);
+            if (!method)
+                return std::unexpected(method.error());
 
 
             return RecordHeader{
                 .version = version_number.value(),
                 .seed = seed,
-                .method = method,
+                .method = method.value(),
                 .height = static_cast<size_t>(height_value.value()),
                 .width = static_cast<size_t>(width_value.value()),
-                .method_parameters = *method_parameters
             };
         }
         catch (const toml::parse_error& error)

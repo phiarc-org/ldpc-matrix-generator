@@ -20,10 +20,9 @@ RecordHeader RecordHeader::FromConfig(const Config& config)
     return {
         .version = project::kVersionNumber,
         .seed = config.generation.matrix_seed,
-        .method = config.generation.method,
+        .method = generate_method::Initialize(config),
         .height = config.generation.matrix_height,
-        .width = config.generation.matrix_width,
-        .method_parameters = generate_method::ToTomlTable(generate_method::Initialize(config)),
+        .width = config.generation.matrix_width
     };
 }
 
@@ -32,7 +31,7 @@ toml::table RecordHeader::ToTomlTable() const
     toml::table table;
     table.insert("Version", std::format("{}", version));
     table.insert("Seed", std::to_string(seed));
-    switch (method)
+    switch (generate_method::GetType(method))
     {
         case GenerateMethodType::LowerTriangularOnlyRandom:
             table.insert("Method", "lower_triangular_only_random");
@@ -43,6 +42,6 @@ toml::table RecordHeader::ToTomlTable() const
     }
     table.insert("Height", static_cast<std::int64_t>(height));
     table.insert("Width", static_cast<std::int64_t>(width));
-    table.insert("MethodParameters", method_parameters);
+    table.insert("MethodParameters", generate_method::ToTomlTable(method));
     return table;
 }
