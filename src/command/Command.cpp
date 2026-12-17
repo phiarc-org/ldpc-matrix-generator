@@ -12,9 +12,10 @@
 #include <format>
 
 #include <project.hpp>
-#include <self/command/commands/Replay.hpp>
+#include <self/command/commands/Analyze.hpp>
 #include <self/command/commands/Head.hpp>
 #include <self/command/commands/List.hpp>
+#include <self/command/commands/Replay.hpp>
 
 int main(const int argc, char* argv[])
 {
@@ -41,18 +42,22 @@ int main(const int argc, char* argv[])
         }
     );
 
-    commands::replay::Arguments arguments_replay;
-    commands::replay::Register(app, arguments_replay);
-
-    commands::list::Arguments arguments_list;
-    commands::list::Register(app, arguments_list);
+    commands::analyze::Arguments arguments_analyze;
+    commands::analyze::Register(app, arguments_analyze);
 
     commands::head::Arguments arguments_head;
     commands::head::Register(app, arguments_head);
 
+    commands::list::Arguments arguments_list;
+    commands::list::Register(app, arguments_list);
+
+    commands::replay::Arguments arguments_replay;
+    commands::replay::Register(app, arguments_replay);
+
     CLI11_PARSE(app, argc, argv);
 
-    if (commands::replay::WasParsed(app)) commands::replay::Run(arguments_replay);
-    else if (commands::list::WasParsed(app)) commands::list::Run(arguments_list);
+    if (commands::analyze::WasParsed(app)) commands::analyze::Run(arguments_analyze);
     else if (commands::head::WasParsed(app)) commands::head::Run(arguments_head);
+    else if (commands::list::WasParsed(app)) commands::list::Run(arguments_list);
+    else if (commands::replay::WasParsed(app)) commands::replay::Run(arguments_replay);
 }
