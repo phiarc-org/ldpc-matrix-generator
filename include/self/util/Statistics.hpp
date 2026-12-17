@@ -29,11 +29,11 @@ namespace statistics
             return std::numeric_limits<double>::quiet_NaN();
 
         const double kIndex = percentile / 100 * static_cast<double>(kSize - 1);
-        const size_t kFirstIndex = static_cast<size_t>(kIndex);
+        const auto kFirstIndex = static_cast<size_t>(kIndex);
         const size_t kSecondIndex = std::min(kFirstIndex + 1, kSize - 1);
         const double kFraction = kIndex - static_cast<double>(kFirstIndex);
-        const double kFirstValue = static_cast<double>(sorted_sequence[kFirstIndex]);
-        const double kSecondValue = static_cast<double>(sorted_sequence[kSecondIndex]);
+        const auto kFirstValue = static_cast<double>(sorted_sequence[kFirstIndex]);
+        const auto kSecondValue = static_cast<double>(sorted_sequence[kSecondIndex]);
 
         return kFirstValue + (kSecondValue - kFirstValue) * kFraction;
     }
@@ -50,7 +50,7 @@ namespace statistics
         for (const auto value : sequence)
         {
             count++;
-            const double kValue = static_cast<double>(value);
+            const auto kValue = static_cast<double>(value);
             const double kDelta = kValue - mean;
             mean += kDelta / static_cast<double>(count);
             const double kUpdatedDelta = kValue - mean;
@@ -59,7 +59,7 @@ namespace statistics
 
         if (count == 0)
         {
-            const double kNotANumber = std::numeric_limits<double>::quiet_NaN();
+            constexpr double kNotANumber = std::numeric_limits<double>::quiet_NaN();
             return {kNotANumber, kNotANumber, kNotANumber};
         }
 
