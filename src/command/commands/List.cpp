@@ -40,14 +40,14 @@ namespace commands::list
     void Run(const Arguments& arguments)
     {
         const std::string kHeaderPath = arguments.path + ".toml";
-        RecordHeader header;
-        if (std::expected<RecordHeader, std::string> result = header_parser::Parse(kHeaderPath); result)
-            header = result.value();
-        else
+
+        std::expected<RecordHeader, std::string> header_result = header_parser::Parse(kHeaderPath);
+        if (!header_result)
         {
-            std::cerr << "Error parsing toml header: " << result.error() << std::endl;
+            std::cerr << "Error parsing toml header: " << header_result.error() << std::endl;
             return;
         }
+        RecordHeader header = header_result.value();
 
         if (std::expected<void, std::string> result = header_parser::IsCompatibleVersion(header.version); !result)
         {

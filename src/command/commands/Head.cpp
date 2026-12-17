@@ -9,6 +9,7 @@
 
 #include <self/command/commands/Head.hpp>
 
+#include <project.hpp>
 #include <self/core/RecordHeader.hpp>
 #include <self/command/HeaderParser.hpp>
 
@@ -36,14 +37,14 @@ namespace commands::head
     void Run(const Arguments& arguments)
     {
         const std::string kHeaderPath = arguments.path + ".toml";
-        RecordHeader header;
-        if (std::expected<RecordHeader, std::string> result = header_parser::Parse(kHeaderPath); result)
-            header = result.value();
-        else
+
+        std::expected<RecordHeader, std::string> header_result = header_parser::Parse(kHeaderPath);
+        if (!header_result)
         {
-            std::cerr << "Error parsing toml header: " << result.error() << std::endl;
+            std::cerr << "Error parsing toml header: " << header_result.error() << std::endl;
             return;
         }
+        auto [version, seed, method, height, width] = header_result.value();
 
         std::cout << std::format(
             "Data Version {}\n"
@@ -51,11 +52,11 @@ namespace commands::head
             "Generate Method {}\n"
             "Matrix Size {}*{}\n\n"
             "{} {}\n{}\n{}\n",
-            header.version,
-            header.seed,
-            header.method,
-            header.height,
-            header.width,
+            version,
+            seed,
+            generate_method::GetType(method),
+            height,
+            width,
             project::kProgramName,
             project::kVersion,
             project::kCopyright,

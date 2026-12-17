@@ -13,7 +13,6 @@
 #include <cstdint>
 #include <toml++/toml.hpp>
 
-#include <project.hpp>
 #include <self/util/VersionParse.hpp>
 #include <self/method/GenerateMethod.hpp>
 
@@ -21,11 +20,11 @@ struct Config;
 
 struct RecordHeader
 {
-    VersionNumber version = project::kVersionNumber;
-    uint64_t seed{};
+    VersionNumber version;
+    uint64_t seed;
     GenerateMethod method;
-    size_t height{};
-    size_t width{};
+    size_t height;
+    size_t width;
 
     [[nodiscard]] static RecordHeader FromConfig(const Config& config);
     [[nodiscard]] toml::table ToTomlTable() const;
