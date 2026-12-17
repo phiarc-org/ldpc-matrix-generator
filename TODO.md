@@ -1,6 +1,5 @@
 # TODO List
 
-- Add `replay` command
 - Add `stat` command
 - Add `export` command
 - Address the Problem when the Degree Distribution is 1

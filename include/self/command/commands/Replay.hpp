@@ -18,10 +18,9 @@ namespace commands::replay
 {
     struct Arguments
     {
-        uint64_t seed{};
         size_t index{};
-        size_t data_size{};
-        size_t check_size{};
+        std::string path;
+        bool not_seed;
     };
 
     void Register(CLI::App& app, Arguments& arguments);
