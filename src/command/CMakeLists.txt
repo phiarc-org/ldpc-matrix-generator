@@ -14,4 +14,5 @@ target_link_libraries(LdpcMatrixCommand
         LdpcMatrixGenerator::Matrix
         LdpcMatrixGenerator::Method
         LdpcMatrixGenerator::Core
+        LdpcMatrixGenerator::Util
 )

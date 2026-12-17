@@ -21,4 +21,6 @@ namespace commands::analyze
     void Register(CLI::App& app, Arguments& arguments);
     bool WasParsed(const CLI::App& app);
     void Run(const Arguments& arguments);
+
+    constexpr std::array<double, 8> kPercentLocation = {0, 1, 5, 10, 25, 50, 75, 100};
 }
