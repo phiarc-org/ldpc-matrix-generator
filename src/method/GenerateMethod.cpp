@@ -9,6 +9,8 @@
 
 #include <self/method/GenerateMethod.hpp>
 
+#include <utility>
+
 GenerateMethod generate_method::Initialize(const Config& config)
 {
     if (config.generation.method == GenerateMethodType::LowerTriangularOnlyRandom)
@@ -19,4 +21,31 @@ GenerateMethod generate_method::Initialize(const Config& config)
         );
 
     std::unreachable();
+}
+
+std::expected<GenerateMethod, std::string> generate_method::FromToml(
+    const toml::table& table,
+    const GenerateMethodType type
+)
+{
+    if (type == GenerateMethodType::LowerTriangularOnlyRandom)
+    {
+        auto method = LowerTriangularOnlyRandom::FromToml(table);
+        if (!method)
+            return std::unexpected(method.error());
+        return GenerateMethod{std::move(method.value())};
+    }
+
+    return std::unexpected(std::string("Unsupported generation method type."));
+}
+
+toml::table generate_method::ToTomlTable(const GenerateMethod& method)
+{
+    return std::visit(
+        [](const auto& method_parameters)
+        {
+            return method_parameters.ToTomlTable();
+        },
+        method
+    );
 }

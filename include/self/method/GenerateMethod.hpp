@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <expected>
+#include <string>
 #include <variant>
 
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
@@ -21,6 +23,11 @@ using GenerateMethod = std::variant<
 namespace generate_method
 {
     GenerateMethod Initialize(const Config& config);
+    std::expected<GenerateMethod, std::string> FromToml(
+        const toml::table& table,
+        GenerateMethodType type
+    );
+    [[nodiscard]] toml::table ToTomlTable(const GenerateMethod& method);
 
     inline void Generate(const GenerateMethod& method, SparseMatrix& matrix, std::mt19937_64 rng)
     {
