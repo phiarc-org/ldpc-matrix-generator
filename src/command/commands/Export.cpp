@@ -11,8 +11,30 @@
 
 namespace commands::export_
 {
-    void Register(CLI::App&, Arguments&)
-    {}
+    void Register(CLI::App& app, Arguments& arguments)
+    {
+        auto* command = app.add_subcommand(
+            "export",
+            "Export the Matrix by seed and index."
+        );
+
+        command->add_option(
+            "path",
+            arguments.path,
+            "Path to the output file ( without last file extension )"
+        )->required();
+
+        command->add_option("index",
+            arguments.index,
+            "Matrix index to replay."
+        )->required();
+
+        command->add_flag(
+            "--not-seed",
+            arguments.not_seed,
+            "Don't use the Seed file"
+        );
+    }
 
     bool WasParsed(const CLI::App&)
     {

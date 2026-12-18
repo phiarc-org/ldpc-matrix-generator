@@ -14,7 +14,11 @@
 namespace commands::export_
 {
     struct Arguments
-    {};
+    {
+        size_t index;
+        std::string path;
+        bool not_seed;
+    };
 
     void Register(CLI::App& app, Arguments& arguments);
     bool WasParsed(const CLI::App& app);
