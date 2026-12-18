@@ -17,6 +17,7 @@ namespace commands::export_
     {
         size_t index;
         std::string path;
+        std::string out;
         bool not_seed;
     };
 
