@@ -5,6 +5,7 @@
 - Standardized Log Level
 - Update Log Recorder
 - Update README
+- Add Release Action
 - Release v1.0.0-Beta-1
 - Public Test
 - Release v1.0.0-Stable
