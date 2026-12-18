@@ -27,10 +27,7 @@ void LowerTriangularOnlyRandom::Generate(SparseMatrix& matrix, std::mt19937_64 r
     for (size_t row_number = 0; row_number < matrix.height; row_number++)
     {
         const size_t kRowLength = matrix.width + row_number - matrix.height;
-        const size_t kWeight = std::ranges::min(
-            kRowLength + 1,
-            gaussian_generator.GenerateInteger(rng)
-        );
+        const size_t kWeight = std::clamp<size_t>(gaussian_generator.GenerateInteger(rng), 2, kRowLength + 1);
 
         matrix.adjacency_list.neighbors.reserve(matrix.adjacency_list.neighbors.size() + kWeight);
 

@@ -1,6 +1,5 @@
 # TODO List
 
-- Address the Problem when the Degree Distribution is 1
 - Add Build Action
 - Add Google Test
 - Standardized Log Level
