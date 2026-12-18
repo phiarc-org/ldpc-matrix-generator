@@ -1,6 +1,5 @@
 # TODO List
 
-- Add `export` command
 - Address the Problem when the Degree Distribution is 1
 - Add Build Action
 - Add Google Test
