@@ -105,11 +105,16 @@ namespace commands::export_
                 index < matrix.adjacency_list.offsets[row_index + 1];
                 index++
             )
+            {
+                const uint64_t kValue =
+                    matrix.adjacency_list.neighbors[index] + row_index * matrix.width;
+
                 matrix_file.write(
                     reinterpret_cast<const char*>(
-                        matrix.adjacency_list.neighbors[index] + row_index * matrix.width
+                        &kValue
                     ),
                     sizeof(uint64_t)
                 );
+            }
     }
 }
