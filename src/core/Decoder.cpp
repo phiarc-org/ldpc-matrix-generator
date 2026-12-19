@@ -9,6 +9,8 @@
 
 #include <self/core/Decoder.hpp>
 
+#include <algorithm>
+
 LdpcDecoder::LdpcDecoder(const SparseMatrix& matrix, const double sigma, const double alpha)
     : tanner_matrix_(ToTannerMatrix(matrix))
     , encoder_matrix_(matrix)
