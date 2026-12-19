@@ -1,4 +1,6 @@
-add_library(LdpcMatrixGenerator_Core encode/Encoder.cpp encode/methods/LowerTriangular.cpp Decoder.cpp RecordHeader.cpp)
+add_subdirectory(encode)
+
+add_library(LdpcMatrixGenerator_Core Decoder.cpp RecordHeader.cpp)
 add_library(LdpcMatrixGenerator::Core ALIAS LdpcMatrixGenerator_Core)
 
 target_include_directories(LdpcMatrixGenerator_Core
@@ -10,6 +12,7 @@ target_include_directories(LdpcMatrixGenerator_Core
 target_link_libraries(LdpcMatrixGenerator_Core
     PUBLIC
         tomlplusplus::tomlplusplus
+        LdpcMatrixGenerator::Core::Encode
     PRIVATE
         spdlog::spdlog_header_only
         LdpcMatrixGenerator::Matrix
