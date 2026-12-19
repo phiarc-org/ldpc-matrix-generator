@@ -1,7 +1,7 @@
 enable_testing()
 
 add_executable(LdpcMatrixGenerator_Test
-        test/Main.cpp
+        unit/DenseMatrixTest.cpp
 )
 
 target_link_libraries(LdpcMatrixGenerator_Test
