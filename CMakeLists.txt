@@ -21,3 +21,10 @@ configure_file(
 include(cmake/Deps.cmake)
 
 add_subdirectory(src)
+
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_subdirectory(test)
+endif ()

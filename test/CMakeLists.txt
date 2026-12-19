@@ -1,0 +1,16 @@
+enable_testing()
+
+add_executable(LdpcMatrixGenerator_Test
+        test/Main.cpp
+)
+
+target_link_libraries(LdpcMatrixGenerator_Test
+        PRIVATE
+        GTest::gtest_main
+        LdpcMatrixGenerator_Core
+        LdpcMatrixGenerator_Matrix
+)
+
+include(GoogleTest)
+
+gtest_discover_tests(LdpcMatrixGenerator_Test)
