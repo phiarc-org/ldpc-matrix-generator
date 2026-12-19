@@ -1,6 +1,5 @@
 # TODO List
 
-- Update Log Recorder
 - Update README
 - Add Release Action
 - Release v1.0.0-Beta-1

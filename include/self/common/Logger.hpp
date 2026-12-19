@@ -24,12 +24,24 @@ namespace logger
     }
 }
 
-#define LOG_TRACE(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::trace, __VA_ARGS__)
-#define LOG_DEBUG(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::debug, __VA_ARGS__)
-#define LOG_INFO(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::info, __VA_ARGS__)
-#define LOG_WARN(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::warn, __VA_ARGS__)
-#define LOG_ERROR(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::err, __VA_ARGS__)
-#define LOG_CRITICAL(logger, ...) (logger).log(__FILE__, __LINE__, __func__, spdlog::level::critical, __VA_ARGS__)
+#ifdef NDEBUG
+#define LOG_TRACE(logger, ...) ((void)0)
+#define LOG_DEBUG(logger, ...) ((void)0)
+#else
+#define LOG_TRACE(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::trace, __VA_ARGS__)
+#define LOG_DEBUG(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::debug, __VA_ARGS__)
+#endif
+
+#define LOG_INFO(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::info, __VA_ARGS__)
+#define LOG_WARN(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::warn, __VA_ARGS__)
+#define LOG_ERROR(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::err, __VA_ARGS__)
+#define LOG_CRITICAL(logger, ...) \
+    (logger).log(__FILE__, __LINE__, __func__, spdlog::level::critical, __VA_ARGS__)
 
 class ThreadLogger
 {
