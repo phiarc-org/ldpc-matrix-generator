@@ -10,6 +10,8 @@
 #pragma once
 
 #include <self/method/GenerateMethodType.hpp>
+#include <self/matrix/Matrix.hpp>
+#include <self/core/encode/methods/LowerTriangular.hpp>
 
 enum class EncodeMethod
 {
@@ -17,10 +19,19 @@ enum class EncodeMethod
     Common,
 };
 
-inline EncodeMethod GetEncodeMethod(const GenerateMethodType& method)
+namespace encode_method
 {
-    if (method == GenerateMethodType::LowerTriangularOnlyRandom)
-        return EncodeMethod::LowerTriangular;
+    inline EncodeMethod Get(const GenerateMethodType& method)
+    {
+        if (method == GenerateMethodType::LowerTriangularOnlyRandom)
+            return EncodeMethod::LowerTriangular;
 
-    return EncodeMethod::Common;
+        return EncodeMethod::Common;
+    }
+
+    inline void Encode(const EncodeMethod& method, const SparseMatrix& matrix, std::vector<uint64_t>& code)
+    {
+        if (method == EncodeMethod::LowerTriangular)
+            lower_triangular::Encode(matrix, code);
+    }
 }

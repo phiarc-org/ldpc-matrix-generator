@@ -56,7 +56,7 @@ void WorkerThread::Run(const std::stop_token& st)
         generate_method::Generate(method_, matrix_, rng);
         LOG_TRACE(logger_, "Generate matrix \n{}", matrix_);
 
-        LdpcEncoder encoder(matrix_);
+        LdpcEncoder encoder(matrix_, encode_method::Get(generate_method::GetType(method_)));
         LOG_TRACE(logger_, "Initialize the encoder");
         std::vector<uint64_t>& code = encoder.GetCode();
 

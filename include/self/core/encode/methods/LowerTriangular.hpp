@@ -9,5 +9,10 @@
 
 #pragma once
 
+#include <self/matrix/Matrix.hpp>
+
 namespace lower_triangular
-{}
+{
+    void Encode(const SparseMatrix& matrix, std::vector<uint64_t>& code);
+    void EncodeStep(const SparseMatrix& matrix, std::vector<uint64_t>& code);
+}
