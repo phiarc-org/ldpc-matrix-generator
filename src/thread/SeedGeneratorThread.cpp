@@ -24,13 +24,13 @@ void SeedGeneratorThread::Run()
     SeedRequest request{};
     while (requests_.Pop(request))
     {
-        LOG_TRACE(logger_, "Handle Seed Request");
+        LOG_TRACE(logger_, "Handling Seed Request");
 
         {
             std::lock_guard lock(*request.completion_mutex);
 
             *request.matrix_index_output = GenerateSeed(*request.seed_output);
-            LOG_TRACE(logger_, "Get Seed Request index: {}, seed: {}", *request.matrix_index_output, *request.seed_output);
+            LOG_TRACE(logger_, "Generated seed for request {}: {}", *request.matrix_index_output, *request.seed_output);
 
             *request.is_completed = true;
         }

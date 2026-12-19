@@ -40,9 +40,7 @@ int main(const int argc, char* argv[])
     spdlog::set_level(config.general.log_level);
 
     ThreadLogger logger("Main");
-    LOG_INFO(logger, "Starting LDPC Matrix Generator.");
-
-    LOG_INFO(logger, "Running seed: {}", config.generation.matrix_seed);
+    LOG_INFO(logger, "Starting LDPC Matrix Generator, with seed: {}", config.generation.matrix_seed);
 
     test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
@@ -52,7 +50,7 @@ int main(const int argc, char* argv[])
     LOG_DEBUG(logger, "Queue initialized");
 
     SeedGeneratorThread seed_generator(config, seed_requests);
-    LOG_DEBUG(logger, "Generator thread initialized");
+    LOG_DEBUG(logger, "Seed Generator thread initialized");
 
     RecordThread recorder(config, record_requests, is_failed);
     LOG_DEBUG(logger, "Record thread initialized");
@@ -69,10 +67,10 @@ int main(const int argc, char* argv[])
     if (is_failed) return EXIT_FAILURE;
 
     std::jthread generator_thread(&SeedGeneratorThread::Run, &seed_generator);
-    LOG_DEBUG(logger, "Generator thread started");
+    LOG_TRACE(logger, "Generator thread started");
 
     std::jthread recorder_thread(&RecordThread::Run, &recorder);
-    LOG_DEBUG(logger, "Record thread started");
+    LOG_TRACE(logger, "Record thread started");
 
     std::vector<std::jthread> worker_threads;
     worker_threads.reserve(workers.size());

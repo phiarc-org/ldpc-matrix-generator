@@ -1,6 +1,5 @@
 # TODO List
 
-- Standardized Log Level
 - Update Log Recorder
 - Update README
 - Add Release Action

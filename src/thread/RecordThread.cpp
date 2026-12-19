@@ -15,7 +15,6 @@
 #include <ctrlc/Notify.hpp>
 #include <spdlog/spdlog.h>
 
-#include <project.hpp>
 #include <self/core/RecordHeader.hpp>
 
 RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests, bool& is_failed)
@@ -29,24 +28,27 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
     const auto kUnixTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
         std::chrono::system_clock::now().time_since_epoch()
     ).count();
+    LOG_TRACE(logger_, "Timestamp: {}", kUnixTimestamp);
 
     const std::filesystem::path kRecordDataPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.data");
     record_data_file_.open(kRecordDataPath, std::ios::binary);
     if (!record_data_file_.is_open())
     {
-        LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordDataPath.string());
+        LOG_CRITICAL(logger_, "Could not open the ofstream {}", kRecordDataPath.string());
         is_failed = true;
         return;
     }
+    LOG_DEBUG(logger_, "Create Data File in {}", kRecordDataPath);
 
     const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.seed");
     record_seed_file_.open(kRecordSeedPath, std::ios::binary);
     if (!record_seed_file_.is_open())
     {
-        LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordSeedPath.string());
+        LOG_CRITICAL(logger_, "Could not open the ofstream {}", kRecordSeedPath.string());
         is_failed = true;
         return;
     }
+    LOG_DEBUG(logger_, "Create Seed File in {}", kRecordSeedPath);
 
     {
         const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.toml");
@@ -54,11 +56,12 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         record_header_file.open(kRecordHeaderPath);
         if (!record_header_file.is_open())
         {
-            LOG_ERROR(logger_, "Could not open the ofstream {}", kRecordHeaderPath.string());
+            LOG_CRITICAL(logger_, "Could not open the ofstream {}", kRecordHeaderPath.string());
             is_failed = true;
             return;
         }
         record_header_file << RecordHeader::FromConfig(config).ToTomlTable();
+        LOG_DEBUG(logger_, "Create Header File in {}", kRecordHeaderPath);
     }
 }
 

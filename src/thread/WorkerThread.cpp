@@ -37,7 +37,7 @@ void WorkerThread::Run(const std::stop_token& st)
     std::condition_variable_any cv;
     size_t matrix_index = 0;
 
-    LOG_INFO(logger_, "Started");
+    LOG_DEBUG(logger_, "Started");
 
     while (!st.stop_requested())
     {
@@ -47,10 +47,10 @@ void WorkerThread::Run(const std::stop_token& st)
         const SeedRequest seed_request(&seed, &matrix_index, &completed, &mutex, &cv);
         std::unique_lock lock(mutex);
         seeds_.Push(seed_request);
-        LOG_DEBUG(logger_, "Push request");
+        LOG_TRACE(logger_, "Push request");
 
         cv.wait(lock, [&completed] {return completed;});
-        LOG_DEBUG(logger_, "Complete request {}", seed);
+        LOG_TRACE(logger_, "Complete request {}", seed);
         std::mt19937_64 rng(seed);
 
         generate_method::Generate(method_, matrix_, rng);
