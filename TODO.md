@@ -6,6 +6,7 @@
 - Update README
 - Add Release Action
 - Release v1.0.0-Beta-1
+- Complete the Docs
 - Public Test
 - Release v1.0.0-Stable
 - Make noise by GaussianGenerator
