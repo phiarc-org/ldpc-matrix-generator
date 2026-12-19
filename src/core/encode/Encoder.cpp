@@ -3,11 +3,11 @@
 // Licensed under the Apache 2.0.
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /src/tester/Encoder.cpp
+// Path /src/core/encode/Encoder.cpp
 // LDPC encoder.
 
 
-#include <self/core/Encoder.hpp>
+#include <self/core/encode/Encoder.hpp>
 
 #include <random>
 

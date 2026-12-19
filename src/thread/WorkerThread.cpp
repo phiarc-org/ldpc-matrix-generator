@@ -13,7 +13,7 @@
 #include <random>
 
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
-#include <self/core/Encoder.hpp>
+#include <self/core/encode/Encoder.hpp>
 #include <self/core/TestData.hpp>
 #include <self/core/Decoder.hpp>
 

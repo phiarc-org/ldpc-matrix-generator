@@ -1,4 +1,4 @@
-add_library(LdpcMatrixGenerator_Core Encoder.cpp Decoder.cpp RecordHeader.cpp)
+add_library(LdpcMatrixGenerator_Core encode/Encoder.cpp Decoder.cpp RecordHeader.cpp)
 add_library(LdpcMatrixGenerator::Core ALIAS LdpcMatrixGenerator_Core)
 
 target_include_directories(LdpcMatrixGenerator_Core
