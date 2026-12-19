@@ -23,7 +23,7 @@ FetchContent_MakeAvailable(spdlog)
 FetchContent_Declare(
         ctrlc
         GIT_REPOSITORY https://github.com/phiarc-org/ctrlc.git
-        GIT_TAG v1.1.2
+        GIT_TAG v1.1.3
         GIT_SHALLOW TRUE
 )
 
