@@ -1,6 +1,5 @@
 # TODO List
 
-- Add Google Test
 - Standardized Log Level
 - Update Log Recorder
 - Update README
