@@ -9,7 +9,18 @@
 
 #pragma once
 
+#include <self/method/GenerateMethodType.hpp>
+
 enum class EncodeMethod
 {
     LowerTriangular,
+    Common,
 };
+
+inline EncodeMethod GetEncodeMethod(const GenerateMethodType& method)
+{
+    if (method == GenerateMethodType::LowerTriangularOnlyRandom)
+        return EncodeMethod::LowerTriangular;
+
+    return EncodeMethod::Common;
+}
