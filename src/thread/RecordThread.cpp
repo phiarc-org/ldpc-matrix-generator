@@ -105,6 +105,9 @@ void RecordThread::Run()
         record_data_file_.write(reinterpret_cast<const char*>(&request.failure_rate_percent), sizeof(double));
         record_seed_file_.write(reinterpret_cast<const char*>(&request.seed), sizeof(uint64_t));
 
+        if (record_data_file_.fail() | record_seed_file_.fail())
+            LOG_ERROR(logger_, "Could not write record data file or seed file");
+
         if (request.matrix_index > notified_index_ && request.matrix_index % config_.general.systemd_status_update_interval == 0)
         {
             notified_index_ = request.matrix_index;
