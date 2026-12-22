@@ -11,6 +11,8 @@
 
 #include <algorithm>
 
+static constexpr double kDoubleMax = std::numeric_limits<double>::max();
+
 LdpcDecoder::LdpcDecoder(const SparseMatrix& matrix, const double sigma, const double alpha)
     : tanner_matrix_(ToTannerMatrix(matrix))
     , encoder_matrix_(matrix)
@@ -57,8 +59,8 @@ void LdpcDecoder::RunNmsIteration()
     for (size_t cn = 0; cn < tanner_matrix_.height; cn++)
     {
         bool total_sign = false;
-        double smallest_first = std::numeric_limits<double>::max();
-        double smallest_second = std::numeric_limits<double>::max();
+        double smallest_first = kDoubleMax;
+        double smallest_second = kDoubleMax;
         size_t smallest_first_edge = std::numeric_limits<size_t>::max();
         for (size_t edge = tanner_matrix_.check_to_variable.offsets[cn]; edge < tanner_matrix_.check_to_variable.offsets[cn + 1]; edge++)
         {
