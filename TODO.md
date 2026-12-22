@@ -1,7 +1,6 @@
 # TODO List
 
 - Add Test
-- Update README
 - Add Release Action
 - Release v1.0.0-Beta-1
 - Complete the Docs
