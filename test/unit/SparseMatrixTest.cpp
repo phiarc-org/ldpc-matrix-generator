@@ -1,0 +1,22 @@
+// =============================================================
+// Copyright (c) 2026 PhiARC Inc
+// Licensed under the Apache 2.0.
+// https://github.com/phiarc-org/ldpc-matrix-generator
+// =============================================================
+// Path /test/unit/SparseMatrixTest.cpp
+// Tests for SparseMatrix.
+
+
+#include <gtest/gtest.h>
+
+#include <self/matrix/Matrix.hpp>
+
+TEST(SparseMatrixTest, Construction)
+{
+  const SparseMatrix kMatrix(65,2);
+
+  EXPECT_EQ(kMatrix.width,65);
+  EXPECT_EQ(kMatrix.height,2);
+  EXPECT_TRUE(kMatrix.adjacency_list.offsets.empty());
+  EXPECT_TRUE(kMatrix.adjacency_list.neighbors.empty());
+}
