@@ -38,7 +38,7 @@ namespace matrix_util
 DenseMatrix::DenseMatrix(const size_t width, const size_t height)
     : width(width), height(height)
 {
-    auto [index, offset] = matrix_util::GetOffset(width, height, width);
+    auto [index, offset] = matrix_util::GetOffset(width, height, 0);
 
     data = std::vector<uint64_t>(index + 1);
 }
