@@ -11,7 +11,7 @@
 
 #include <algorithm>
 
-static constexpr double kDoubleMax = std::numeric_limits<double>::max();
+static constexpr double kDoubleMax = std::numeric_limits<double>::max() / 2;
 
 LdpcDecoder::LdpcDecoder(const SparseMatrix& matrix, const double sigma, const double alpha)
     : tanner_matrix_(ToTannerMatrix(matrix))
