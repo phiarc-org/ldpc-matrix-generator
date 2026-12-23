@@ -1,6 +1,6 @@
 // =============================================================
 // Copyright (c) 2026 PhiARC Inc
-// Licensed under the Apache 2.0.
+// SPDX-License-Identifier: Apache-2.0
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
 // Path /src/thread/RecordThread.cpp
@@ -104,6 +104,9 @@ void RecordThread::Run()
 
         record_data_file_.write(reinterpret_cast<const char*>(&request.failure_rate_percent), sizeof(double));
         record_seed_file_.write(reinterpret_cast<const char*>(&request.seed), sizeof(uint64_t));
+
+        if (record_data_file_.fail() | record_seed_file_.fail())
+            LOG_ERROR(logger_, "Write record file failed");
 
         if (request.matrix_index > notified_index_ && request.matrix_index % config_.general.systemd_status_update_interval == 0)
         {
