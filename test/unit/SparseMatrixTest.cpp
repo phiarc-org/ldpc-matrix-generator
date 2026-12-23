@@ -13,10 +13,10 @@
 
 TEST(SparseMatrixTest, Construction)
 {
-  const SparseMatrix kMatrix(65,2);
+    const SparseMatrix kMatrix(65, 2);
 
-  EXPECT_EQ(kMatrix.width,65);
-  EXPECT_EQ(kMatrix.height,2);
-  EXPECT_TRUE(kMatrix.adjacency_list.offsets.empty());
-  EXPECT_TRUE(kMatrix.adjacency_list.neighbors.empty());
+    EXPECT_EQ(kMatrix.width, 65);
+    EXPECT_EQ(kMatrix.height, 2);
+    EXPECT_TRUE(kMatrix.adjacency_list.offsets.empty());
+    EXPECT_TRUE(kMatrix.adjacency_list.neighbors.empty());
 }
