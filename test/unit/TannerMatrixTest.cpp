@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://github.com/phiarc-org/ldpc-matrix-generator
 // =============================================================
-// Path /test/unit/ToTannerMatrixTest.cpp
-// Tests for ToTannerMatrix.
+// Path /test/unit/TannerMatrixTest.cpp
+// Tests for Tanner Matrix.
 
 
 #include <gtest/gtest.h>
 
 #include <self/matrix/Matrix.hpp>
 
-TEST(ToTannerMatrixTest, ConvertsAdjacencyLists)
+TEST(TannerMatrixTest, ConstructionFromSparseMatrix)
 {
     SparseMatrix sparse(5, 3);
     sparse.adjacency_list.neighbors = {1, 4, 2};
@@ -21,7 +21,8 @@ TEST(ToTannerMatrixTest, ConvertsAdjacencyLists)
 
     EXPECT_EQ(kTanner.width, 5);
     EXPECT_EQ(kTanner.height, 3);
-    EXPECT_EQ(kTanner.check_to_variable.neighbors,(std::vector<size_t>{1, 4, 2}));
+
+    EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{1, 4, 2}));
     EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 2, 3, 3}));
     EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 0, 1, 2, 2, 3}));
     EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1, 0}));
