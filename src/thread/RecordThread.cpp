@@ -38,7 +38,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         is_failed = true;
         return;
     }
-    LOG_DEBUG(logger_, "Create Data File in {}", kRecordDataPath);
+    LOG_DEBUG(logger_, "Create Data File in {}", kRecordDataPath.string());
 
     const std::filesystem::path kRecordSeedPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.seed");
     record_seed_file_.open(kRecordSeedPath, std::ios::binary);
@@ -48,7 +48,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
         is_failed = true;
         return;
     }
-    LOG_DEBUG(logger_, "Create Seed File in {}", kRecordSeedPath);
+    LOG_DEBUG(logger_, "Create Seed File in {}", kRecordSeedPath.string());
 
     {
         const std::filesystem::path kRecordHeaderPath = config_.storage.output_path / (std::to_string(kUnixTimestamp) + ".lmg.toml");
@@ -61,7 +61,7 @@ RecordThread::RecordThread(const Config& config, BlockingQueue<RecordRequest>& r
             return;
         }
         record_header_file << RecordHeader::FromConfig(config).ToTomlTable();
-        LOG_DEBUG(logger_, "Create Header File in {}", kRecordHeaderPath);
+        LOG_DEBUG(logger_, "Create Header File in {}", kRecordHeaderPath.string());
     }
 }
 
