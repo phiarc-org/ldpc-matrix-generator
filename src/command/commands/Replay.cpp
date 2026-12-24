@@ -1,7 +1,7 @@
 // =============================================================
 // Copyright (c) 2026 PhiARC Inc
 // SPDX-License-Identifier: Apache-2.0
-// https://github.com/phiarc-org/ldpc-matrix-generator
+// https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
 // Path /src/command/commands/Replay.cpp
 // Replay command.
