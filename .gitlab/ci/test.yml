@@ -1,0 +1,30 @@
+
+test_linux:
+  stage: test
+  extends: .linux
+  needs:
+    - job: build_linux
+      artifacts: true
+  script:
+    - ctest --test-dir build -C Release --output-on-failure
+
+test_windows:
+  extends: .windows
+  stage: test
+  needs:
+    - job: build_windows
+      artifacts: true
+  script:
+    - $env:Path = "$PWD\toolchain\mingw64\bin;$env:Path"
+    - ctest --test-dir build -C Release --output-on-failure
+
+test_macos:
+  extends: .macos
+  stage: test
+  needs:
+    - job: build_macos
+      artifacts: true
+  before_script:
+    - brew install cmake
+  script:
+    - ctest --test-dir build -C Release --output-on-failure

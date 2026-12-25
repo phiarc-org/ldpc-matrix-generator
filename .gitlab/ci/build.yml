@@ -1,0 +1,78 @@
+
+build_linux:
+  stage: build
+  extends: .linux
+  script:
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+    - cmake --build build --config Release --parallel
+  artifacts:
+    name: linux-build
+    paths:
+      - build/
+    expire_in: 1 week
+  cache:
+    - key: linux-deps
+      paths:
+        - build/_deps/
+      policy: pull-push
+    - key: linux-ccache
+      paths:
+        - .ccache/
+      policy: pull-push
+
+build_windows:
+  extends: .windows
+  stage: build
+  variables:
+    WINLIBS_URL: "https://github.com/brechtsanders/winlibs_mingw/releases/download/16.2.0posix-23.1.3-14.0.0-ucrt-r3/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3.zip"
+  script:
+    - |
+      if (!(Test-Path "toolchain/mingw64/bin/g++.exe")) {
+        Invoke-WebRequest -Uri "$env:WINLIBS_URL" -OutFile mingw.zip
+        Expand-Archive -Path mingw.zip -DestinationPath toolchain -Force
+      }
+    - $env:Path = "$PWD\toolchain\mingw64\bin;$env:Path"
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+    - cmake --build build --config Release --parallel
+  artifacts:
+    name: windows-build
+    paths:
+      - build/
+      - toolchain/
+    expire_in: 1 week
+  cache:
+    - key: windows-deps
+      paths:
+        - build/_deps/
+      policy: pull-push
+    - key: windows-ccache
+      paths:
+        - .ccache/
+      policy: pull-push
+    - key: winlibs
+      paths:
+        - toolchain/
+      policy: pull-push
+
+build_macos:
+  extends: .macos
+  stage: build
+  before_script:
+    - brew install cmake ccache
+  script:
+    - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+    - cmake --build build --config Release --parallel
+  artifacts:
+    name: macos-build
+    paths:
+      - build/
+    expire_in: 1 week
+  cache:
+    - key: macos-deps
+      paths:
+        - build/_deps/
+      policy: pull-push
+    - key: macos-ccache
+      paths:
+        - .ccache/
+      policy: pull-push

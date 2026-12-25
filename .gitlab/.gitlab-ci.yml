@@ -1,0 +1,26 @@
+
+variables:
+  CCACHE_DIR: "$CI_PROJECT_DIR/.ccache"
+
+stages:
+  - build
+  - test
+
+include:
+  - local: .gitlab/ci/build.yml
+  - local: .gitlab/ci/test.yml
+
+# Runner Definitions
+
+.linux:
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:debian-13
+
+.windows:
+  tags:
+    - saas-windows-medium-amd64
+
+.macos:
+  tags:
+    - saas-macos-medium-m1
+  image: macos-27-xcode-27
