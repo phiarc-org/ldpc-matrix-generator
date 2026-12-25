@@ -1,7 +1,7 @@
 // =============================================================
 // Copyright (c) 2026 PhiARC Inc
 // SPDX-License-Identifier: Apache-2.0
-// https://github.com/phiarc-org/ldpc-matrix-generator
+// https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
 // Path /include/self/matrix/Formatter.tpp
 // Formatter for Matrix.
@@ -39,7 +39,10 @@ struct std::formatter<SparseMatrix> : std::formatter<std::string>
         return ctx.begin();
     }
 
-    static constexpr auto format(const SparseMatrix& matrix_in, std::format_context& ctx)
+    // TODO(C3615): The MSVC toolchain provided by GitLab Windows Runners has incomplete C++23 support.
+    // The build fails on GitLab Windows Runners, while succeeding on GitHub Actions and local environments.
+    //static constexpr auto format(const SparseMatrix& matrix_in, std::format_context& ctx)
+    static auto format(const SparseMatrix& matrix_in, std::format_context& ctx)
     {
         const DenseMatrix kMatrix = ToDenseMatrix(matrix_in);
         return std::formatter<DenseMatrix>::format(kMatrix, ctx);

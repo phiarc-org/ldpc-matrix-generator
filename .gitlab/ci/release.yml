@@ -1,0 +1,14 @@
+
+release_prepare:
+  stage: release
+  environment:
+    name: release
+  rules:
+    - if: '$RELEASE_FLAG != ""'
+    - when: never
+  variables:
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:release-prepare-debian-13
+  script:
+    - cp -r .gitlab/shell /tmp
+    - bash /tmp/shell/release-prepare.sh
