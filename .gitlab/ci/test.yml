@@ -2,6 +2,8 @@
 test_linux:
   stage: test
   extends: .linux
+  rules:
+    - if: '$RELEASE_FLAG == ""'
   needs:
     - job: build_linux
       artifacts: true
@@ -11,6 +13,8 @@ test_linux:
 test_windows:
   extends: .windows
   stage: test
+  rules:
+    - if: '$RELEASE_FLAG == ""'
   needs:
     - job: build_windows
       artifacts: true
@@ -21,6 +25,8 @@ test_windows:
 test_macos:
   extends: .macos
   stage: test
+  rules:
+    - if: '$RELEASE_FLAG == ""'
   needs:
     - job: build_macos
       artifacts: true

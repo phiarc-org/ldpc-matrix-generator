@@ -1,20 +1,32 @@
 
+spec:
+  inputs:
+    release:
+      type: string
+      default: ""
+      description: "Release version. Leave empty for a normal pipeline."
+
+---
+
 variables:
   CCACHE_DIR: "$CI_PROJECT_DIR/.ccache"
+  RELEASE_FLAG: "$[[ inputs.release ]]"
 
 stages:
   - build
   - test
+  - release
 
 include:
   - local: .gitlab/ci/build.yml
   - local: .gitlab/ci/test.yml
+  - local: .gitlab/ci/release.yml
 
 # Runner Definitions
 
 .linux:
   image:
-    name: registry.gitlab.com/phiarc/ci-images:debian-13
+    name: registry.gitlab.com/phiarc/ci-images:build-debian-13
 
 .windows:
   tags:
