@@ -15,7 +15,7 @@ git push origin "release/${RELEASE_FLAG}"
 
 curl --fail --silent --show-error \
     --request POST \
-    --header "PRIVATE-TOKEN: $(cat "${MR_TOKEN}")" \
+    --header "PRIVATE-TOKEN: ${MR_TOKEN}" \
     --data-urlencode "source_branch=release/${RELEASE_FLAG}" \
     --data-urlencode "target_branch=main" \
     --data-urlencode "title=merge dev to main" \
