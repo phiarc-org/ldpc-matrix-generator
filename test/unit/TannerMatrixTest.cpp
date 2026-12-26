@@ -44,3 +44,19 @@ TEST(TannerMatrixTest, HandlesEmptyColumns)
     EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 1, 1, 2}));
     EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1}));
 }
+
+TEST(TannerMatrixTest, HandlesDegreeOneNodes)
+{
+    SparseMatrix sparse(2, 2);
+    sparse.adjacency_list.neighbors = {0, 0, 1};
+    sparse.adjacency_list.offsets = {0, 1, 3};
+
+    const TannerMatrix kTanner = ToTannerMatrix(sparse);
+
+    EXPECT_EQ(kTanner.width, 2);
+    EXPECT_EQ(kTanner.height, 2);
+    EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{0, 0, 1}));
+    EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 1, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 2, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1, 1}));
+}
