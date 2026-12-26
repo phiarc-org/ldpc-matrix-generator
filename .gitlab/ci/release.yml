@@ -6,9 +6,24 @@ release_prepare:
   rules:
     - if: '$RELEASE_FLAG != ""'
     - when: never
-  variables:
   image:
     name: registry.gitlab.com/phiarc/ci-images:release-prepare-debian-13
   script:
-    - cp -r .gitlab/shell /tmp
-    - bash /tmp/shell/release-prepare.sh
+    - cp -r .gitlab/shell/release-prepare.sh /tmp
+    - bash /tmp/release-prepare.sh
+
+release_enable:
+  stage: release
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "main"'
+      changes:
+        - LATEST
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:release-prepare-debian-13
+  script:
+    - VERSION="$(cat LATEST)"
+    - cp -r .gitlab/shell/release-enable.sh /tmp
+    - bash /tmp/release-enable.sh
+
+#release_build:
+# TODO(release): add build job for Windows, macOS and Linux

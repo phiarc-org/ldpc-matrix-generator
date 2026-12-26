@@ -9,7 +9,12 @@ git switch --detach origin/main
 
 git switch -c "release/${RELEASE_FLAG}"
 
-git merge --no-ff --no-edit "origin/dev"
+git merge --no-ff --no-commit "origin/dev"
+
+printf '%s\n' "${RELEASE_FLAG}" > LATEST
+git add LATEST
+
+git commit -m "chore(release): merge dev for ${RELEASE_FLAG}"
 
 git push origin "release/${RELEASE_FLAG}"
 
