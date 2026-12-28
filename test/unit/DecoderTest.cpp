@@ -1,0 +1,26 @@
+// =============================================================
+// Copyright (c) 2026 PhiARC Inc
+// SPDX-License-Identifier: Apache-2.0
+// https://gitlab.com/phiarc/ldpc-matrix-generator
+// =============================================================
+// Path /test/unit/DecoderTest.cpp
+// Tests for Decoder.
+
+#include <gtest/gtest.h>
+
+#include <self/core/Decoder.hpp>
+
+TEST(DecoderTest, DecodesNoiselessSignal)
+{
+    SparseMatrix matrix(4, 2);
+    matrix.adjacency_list.neighbors = {0, 2, 1, 3};
+    matrix.adjacency_list.offsets = {0, 2, 4};
+
+    std::vector<double> signal = {-1.0, 1.0, -1.0, 1.0};
+
+    LdpcDecoder decoder(matrix, 0.5, 0.8);
+    decoder.LoadSignal(signal);
+
+    EXPECT_TRUE(decoder.Decode(16));
+    EXPECT_EQ(decoder.GetDecodedBits(), (std::vector<bool>{true, false, true, false}));
+}

@@ -15,6 +15,7 @@ add_executable(LdpcMatrixGenerator_Test
         unit/DenseMatrixTest.cpp
         unit/SparseMatrixTest.cpp
         unit/TannerMatrixTest.cpp
+        unit/DecoderTest.cpp
 )
 
 target_link_libraries(LdpcMatrixGenerator_Test
