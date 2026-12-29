@@ -9,16 +9,25 @@
 
 #pragma once
 
-#include <string_view>
 #include <phiarc/version/VersionNumber.hpp>
+#include <string_view>
 
-namespace project
-{
-    inline constexpr std::string_view kProgramName = "LDPC Matrix Generator";
-    inline constexpr std::string_view kVersion = "@SEM_VERSION@";
-    inline constexpr VersionNumber kVersionNumber = VersionNumber::Parse(kVersion).value();
-    inline constexpr std::string_view kCompatibleVersion = "@COMPATIBLE_VERSION@";
-    inline constexpr VersionNumber kCompatibleVersionNumber = VersionNumber::Parse(kCompatibleVersion).value();
-    inline constexpr std::string_view kCopyright = "Copyright (c) 2026 PhiARC Inc";
-    inline constexpr std::string_view kLicense = "Licensed under the Apache 2.0";
-}
+namespace project {
+
+inline constexpr std::string_view kProgramName = "LDPC Matrix Generator";
+
+inline constexpr std::string_view kVersion = "@SEM_VERSION@";
+
+inline constexpr VersionNumber kVersionNumber =
+    VersionNumber::Parse(kVersion).value();
+
+inline constexpr std::string_view kCompatibleVersion = "@COMPATIBLE_VERSION@";
+
+inline constexpr VersionNumber kCompatibleVersionNumber =
+    VersionNumber::Parse(kCompatibleVersion).value();
+
+inline constexpr std::string_view kCopyright = "Copyright (c) 2026 PhiARC Inc";
+
+inline constexpr std::string_view kLicense = "Licensed under the Apache 2.0";
+
+}  // namespace project

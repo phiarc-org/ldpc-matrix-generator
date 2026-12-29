@@ -1,0 +1,8 @@
+
+format:
+  stage: format
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:format-debian-13
+  script:
+    - git ls-files '*.cpp' '*.hpp' '*.hpp.in' |
+      xargs -r clang-format --dry-run --Werror

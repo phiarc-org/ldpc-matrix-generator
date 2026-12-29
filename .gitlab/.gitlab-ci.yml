@@ -13,11 +13,13 @@ variables:
   RELEASE_FLAG: "$[[ inputs.release ]]"
 
 stages:
+  - format
   - build
   - test
   - release
 
 include:
+  - local: .gitlab/ci/format.yml
   - local: .gitlab/ci/build.yml
   - local: .gitlab/ci/test.yml
   - local: .gitlab/ci/release.yml
