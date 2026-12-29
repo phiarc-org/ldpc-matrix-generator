@@ -29,7 +29,7 @@ namespace header_parser
                 return std::unexpected(std::string("Version is missing or invalid."));
             const auto version_number = VersionNumber::Parse(version.value());
             if (!version_number)
-                return std::unexpected(version_number.error());
+                return std::unexpected(std::string(version_number.error()));
 
             const auto seed_text = header["Seed"].value<std::string>();
             if (!seed_text)

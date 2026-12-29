@@ -13,6 +13,7 @@ target_link_libraries(LdpcMatrixGenerator_Core
     PUBLIC
         tomlplusplus::tomlplusplus
         LdpcMatrixGenerator::Core::Encode
+        PhiARC::Version
     PRIVATE
         spdlog::spdlog_header_only
         LdpcMatrixGenerator::Matrix

@@ -10,12 +10,12 @@
 #pragma once
 
 #include <string_view>
-#include <self/util/VersionParse.hpp>
+#include <phiarc/version/VersionNumber.hpp>
 
 namespace project
 {
     inline constexpr std::string_view kProgramName = "LDPC Matrix Generator";
-    inline constexpr std::string_view kVersion = "@PROJECT_VERSION@";
+    inline constexpr std::string_view kVersion = "@SEM_VERSION@";
     inline constexpr VersionNumber kVersionNumber = VersionNumber::Parse(kVersion).value();
     inline constexpr std::string_view kCompatibleVersion = "@COMPATIBLE_VERSION@";
     inline constexpr VersionNumber kCompatibleVersionNumber = VersionNumber::Parse(kCompatibleVersion).value();

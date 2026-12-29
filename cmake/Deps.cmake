@@ -5,10 +5,11 @@ set(FETCHCONTENT_QUIET OFF)
 FetchContent_Declare(
         PhiARC_VersionManager
         GIT_REPOSITORY https://github.com/phiarc-org/version-manager.git
-        GIT_TAG v1.0.0-beta.2
+        GIT_TAG v1.0.0-beta.4
         GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(PhiARC_VersionManager)
+list(APPEND CMAKE_MODULE_PATH "${phiarc_versionmanager_SOURCE_DIR}/cmake/phiarc")
 
 FetchContent_Declare(
         spdlog

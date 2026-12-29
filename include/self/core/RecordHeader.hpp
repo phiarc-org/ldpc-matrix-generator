@@ -12,8 +12,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <toml++/toml.hpp>
+#include <phiarc/version/VersionNumber.hpp>
 
-#include <self/util/VersionParse.hpp>
 #include <self/method/GenerateMethod.hpp>
 
 struct Config;
