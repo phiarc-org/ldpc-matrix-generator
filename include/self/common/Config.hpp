@@ -12,16 +12,14 @@
 #include <cstdint>
 #include <expected>
 #include <filesystem>
+#include <spdlog/spdlog.h>
 #include <string>
 #include <string_view>
-#include <spdlog/spdlog.h>
 
 #include <self/method/GenerateMethodType.hpp>
 
-struct Config
-{
-    struct General
-    {
+struct Config {
+    struct General {
         spdlog::level::level_enum log_level;
         size_t workers;
         size_t seed_queue_size;
@@ -29,8 +27,7 @@ struct Config
         size_t systemd_status_update_interval;
     };
 
-    struct Generation
-    {
+    struct Generation {
         uint64_t matrix_seed;
         size_t check_bit_count;
         size_t information_bit_count;
@@ -42,8 +39,7 @@ struct Config
         size_t matrix_height;
     };
 
-    struct Test
-    {
+    struct Test {
         uint64_t test_data_seed;
         size_t data_block_count;
         double channel_noise_sigma;
@@ -55,8 +51,7 @@ struct Config
         size_t noise_sample_count;
     };
 
-    struct Storage
-    {
+    struct Storage {
         double failure_rate_threshold;
         std::filesystem::path output_path;
     };
@@ -66,6 +61,7 @@ struct Config
     Test test{};
     Storage storage{};
 
-    static std::expected<Config, std::string> Load(std::string_view config_path);
+    static std::expected<Config, std::string> Load(
+        std::string_view config_path);
     std::expected<void, std::string_view> Check() const;
 };

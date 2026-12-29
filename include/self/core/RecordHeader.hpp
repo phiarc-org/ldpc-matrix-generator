@@ -11,15 +11,14 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <toml++/toml.hpp>
 #include <phiarc/version/VersionNumber.hpp>
+#include <toml++/toml.hpp>
 
 #include <self/method/GenerateMethod.hpp>
 
 struct Config;
 
-struct RecordHeader
-{
+struct RecordHeader {
     VersionNumber version;
     uint64_t seed;
     GenerateMethod method;

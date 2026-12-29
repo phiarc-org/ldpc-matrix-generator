@@ -15,8 +15,7 @@
 #include <self/matrix/Matrix.hpp>
 #include <self/util/GaussianGenerator.hpp>
 
-struct LowerTriangularOnlyRandom
-{
+struct LowerTriangularOnlyRandom {
     const double center;
     const double sigma;
     const size_t max_weight;
@@ -25,6 +24,7 @@ struct LowerTriangularOnlyRandom
     LowerTriangularOnlyRandom(double center, double sigma, size_t max_weight);
     void Generate(SparseMatrix& matrix, std::mt19937_64 rng) const;
 
-    static std::expected<LowerTriangularOnlyRandom, std::string> FromToml(const toml::table& table);
+    static std::expected<LowerTriangularOnlyRandom, std::string> FromToml(
+        const toml::table& table);
     [[nodiscard]] toml::table ToTomlTable() const;
 };

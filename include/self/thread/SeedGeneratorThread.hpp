@@ -11,25 +11,22 @@
 
 #include <random>
 
-#include <self/util/Queue.hpp>
+#include <self/common/Config.hpp>
+#include <self/common/Logger.hpp>
 #include <self/core/request/SeedRequest.hpp>
 #include <self/util/GaussianGenerator.hpp>
-#include <self/common/Logger.hpp>
-#include <self/common/Config.hpp>
+#include <self/util/Queue.hpp>
 
-class SeedGeneratorThread
-{
-public:
-    SeedGeneratorThread(
-        const Config& config,
-        BlockingQueue<SeedRequest>& requests
-    );
+class SeedGeneratorThread {
+   public:
+    SeedGeneratorThread(const Config& config,
+                        BlockingQueue<SeedRequest>& requests);
 
     void Run();
 
     size_t GenerateSeed(uint64_t& seed);
 
-private:
+   private:
     std::mt19937_64 rng_;
     size_t index_ = 0;
     BlockingQueue<SeedRequest>& requests_;

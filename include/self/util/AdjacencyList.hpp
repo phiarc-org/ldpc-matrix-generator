@@ -12,8 +12,7 @@
 #include <cstddef>
 #include <vector>
 
-struct AdjacencyList
-{
+struct AdjacencyList {
     std::vector<size_t> offsets;
     std::vector<size_t> neighbors;
 };

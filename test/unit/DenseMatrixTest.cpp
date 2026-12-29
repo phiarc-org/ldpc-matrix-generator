@@ -11,8 +11,7 @@
 
 #include <self/matrix/Matrix.hpp>
 
-TEST(DenseMatrixTest, CreatesZeroInitializedMatrix)
-{
+TEST(DenseMatrixTest, CreatesZeroInitializedMatrix) {
     const DenseMatrix kMatrix(65, 2);
 
     EXPECT_EQ(kMatrix.width, 65);
@@ -23,8 +22,7 @@ TEST(DenseMatrixTest, CreatesZeroInitializedMatrix)
     EXPECT_FALSE(kMatrix.Get(1, 64));
 }
 
-TEST(DenseMatrixTest, GetsAndSetsByCoordinatesAndLocation)
-{
+TEST(DenseMatrixTest, GetsAndSetsByCoordinatesAndLocation) {
     DenseMatrix matrix(65, 2);
 
     matrix.Set(0, 64);
@@ -36,8 +34,7 @@ TEST(DenseMatrixTest, GetsAndSetsByCoordinatesAndLocation)
     EXPECT_FALSE(matrix.Get(1, 1));
 }
 
-TEST(DenseMatrixTest, ConstructionFromSparseMatrix)
-{
+TEST(DenseMatrixTest, ConstructionFromSparseMatrix) {
     {
         SparseMatrix sparse(5, 3);
         sparse.adjacency_list.neighbors = {1, 4, 2};

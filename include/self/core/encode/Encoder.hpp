@@ -9,18 +9,18 @@
 
 #pragma once
 
-#include <self/matrix/Matrix.hpp>
 #include <self/core/encode/EncodeMethod.hpp>
+#include <self/matrix/Matrix.hpp>
 
-class LdpcEncoder
-{
-public:
-    explicit LdpcEncoder(const SparseMatrix& matrix, const EncodeMethod& method);
+class LdpcEncoder {
+   public:
+    explicit LdpcEncoder(const SparseMatrix& matrix,
+                         const EncodeMethod& method);
 
     std::vector<uint64_t>& GetCode();
     void Encode();
 
-private:
+   private:
     const EncodeMethod method_;
 
     const SparseMatrix& matrix_;

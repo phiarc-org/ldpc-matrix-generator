@@ -10,8 +10,7 @@
 
 #include <self/core/Decoder.hpp>
 
-TEST(DecoderTest, DecodesNoiselessSignal)
-{
+TEST(DecoderTest, DecodesNoiselessSignal) {
     SparseMatrix matrix(4, 2);
     matrix.adjacency_list.neighbors = {0, 2, 1, 3};
     matrix.adjacency_list.offsets = {0, 2, 4};
@@ -22,5 +21,6 @@ TEST(DecoderTest, DecodesNoiselessSignal)
     decoder.LoadSignal(signal);
 
     EXPECT_TRUE(decoder.Decode(16));
-    EXPECT_EQ(decoder.GetDecodedBits(), (std::vector<bool>{true, false, true, false}));
+    EXPECT_EQ(decoder.GetDecodedBits(),
+              (std::vector<bool>{true, false, true, false}));
 }

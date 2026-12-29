@@ -14,8 +14,7 @@
 #include <cstdint>
 #include <mutex>
 
-struct SeedRequest
-{
+struct SeedRequest {
     std::uint64_t* seed_output;
     std::size_t* matrix_index_output;
 

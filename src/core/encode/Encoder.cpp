@@ -12,16 +12,8 @@
 #include <random>
 
 LdpcEncoder::LdpcEncoder(const SparseMatrix& matrix, const EncodeMethod& method)
-    : method_(method)
-    , matrix_(matrix)
-{}
+    : method_(method), matrix_(matrix) {}
 
-std::vector<uint64_t>& LdpcEncoder::GetCode()
-{
-    return code_;
-}
+std::vector<uint64_t>& LdpcEncoder::GetCode() { return code_; }
 
-void LdpcEncoder::Encode()
-{
-    encode_method::Encode(method_, matrix_, code_);
-}
+void LdpcEncoder::Encode() { encode_method::Encode(method_, matrix_, code_); }

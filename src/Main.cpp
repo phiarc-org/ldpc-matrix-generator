@@ -6,32 +6,34 @@
 // Path /src/Main.cpp
 // Entrypoint for LDPC Matrix Generator.
 
-#include <iostream>
+
 #include <ctrlc/Exit.hpp>
 #include <ctrlc/Notify.hpp>
+#include <iostream>
 
-#include <self/common/Logger.hpp>
-#include <self/thread/SeedGeneratorThread.hpp>
-#include <self/thread/WorkerThread.hpp>
 #include <self/common/Config.hpp>
+#include <self/common/Logger.hpp>
 #include <self/core/TestData.hpp>
 #include <self/thread/RecordThread.hpp>
+#include <self/thread/SeedGeneratorThread.hpp>
+#include <self/thread/WorkerThread.hpp>
 
-int main(const int argc, char* argv[])
-{
+int main(const int argc, char* argv[]) {
     bool is_failed = false;
 
     logger::InitLogger();
     Exit::Init();
 
     std::string path;
-    if (argc <= 1) path = "config.toml";
-    else path = argv[1];
+    if (argc <= 1)
+        path = "config.toml";
+    else
+        path = argv[1];
 
     const std::expected<Config, std::string> config_result = Config::Load(path);
-    if (!config_result)
-    {
-        std::cerr << std::format("Failed to load config: {}", config_result.error());
+    if (!config_result) {
+        std::cerr << std::format("Failed to load config: {}",
+                                 config_result.error());
         is_failed = true;
         return EXIT_FAILURE;
     }
@@ -40,13 +42,15 @@ int main(const int argc, char* argv[])
     spdlog::set_level(config.general.log_level);
 
     ThreadLogger logger("Main");
-    LOG_INFO(logger, "Starting LDPC Matrix Generator, with seed: {}", config.generation.matrix_seed);
+    LOG_INFO(logger, "Starting LDPC Matrix Generator, with seed: {}",
+             config.generation.matrix_seed);
 
     test_data::Init(config.test);
     LOG_DEBUG(logger, "Test data initialized");
 
     BlockingQueue<SeedRequest> seed_requests(config.general.seed_queue_size);
-    BlockingQueue<RecordRequest> record_requests(config.general.record_queue_size);
+    BlockingQueue<RecordRequest> record_requests(
+        config.general.record_queue_size);
     LOG_DEBUG(logger, "Queue initialized");
 
     SeedGeneratorThread seed_generator(config, seed_requests);
@@ -76,10 +80,10 @@ int main(const int argc, char* argv[])
     worker_threads.reserve(workers.size());
 
     for (WorkerThread& thread : workers)
-        worker_threads.emplace_back([worker = &thread](const std::stop_token& stop_token)
-        {
-            worker->Run(stop_token);
-        });
+        worker_threads.emplace_back(
+            [worker = &thread](const std::stop_token& stop_token) {
+                worker->Run(stop_token);
+            });
     LOG_DEBUG(logger, "Worker threads started");
 
     Notify::Ready();
@@ -92,8 +96,7 @@ int main(const int argc, char* argv[])
         worker_thread.request_stop();
     LOG_DEBUG(logger, "Worker thread be requested stop");
 
-    for (std::jthread& worker_thread : worker_threads)
-        worker_thread.join();
+    for (std::jthread& worker_thread : worker_threads) worker_thread.join();
     LOG_INFO(logger, "Worker thread stopped");
 
     seed_requests.NotifyNoMorePushes();

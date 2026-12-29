@@ -12,23 +12,21 @@
 #include <cstddef>
 #include <cstdint>
 #include <vector>
+
 #include <self/util/AdjacencyList.hpp>
 
-struct OffsetLocation
-{
+struct OffsetLocation {
     size_t index;
     size_t offset;
 };
 
-namespace matrix_util
-{
-    size_t GetLocation(size_t width, size_t row, size_t column);
-    OffsetLocation GetOffset(size_t location);
-    OffsetLocation GetOffset(size_t width, size_t row, size_t column);
-}
+namespace matrix_util {
+size_t GetLocation(size_t width, size_t row, size_t column);
+OffsetLocation GetOffset(size_t location);
+OffsetLocation GetOffset(size_t width, size_t row, size_t column);
+}  // namespace matrix_util
 
-struct DenseMatrix
-{
+struct DenseMatrix {
     std::vector<uint64_t> data;
     size_t width;
     size_t height;
@@ -41,8 +39,7 @@ struct DenseMatrix
     void Set(size_t row, size_t column);
 };
 
-struct SparseMatrix
-{
+struct SparseMatrix {
     AdjacencyList adjacency_list;
     size_t width;
     size_t height;
@@ -50,8 +47,7 @@ struct SparseMatrix
     SparseMatrix(size_t width, size_t height);
 };
 
-struct TannerMatrix
-{
+struct TannerMatrix {
     AdjacencyList variable_to_check;
     AdjacencyList check_to_variable;
 

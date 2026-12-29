@@ -15,8 +15,8 @@
 
 #include <self/core/RecordHeader.hpp>
 
-namespace header_parser
-{
-    std::expected<RecordHeader, std::string> Parse(const std::filesystem::path& header_path);
-    std::expected<void, std::string> IsCompatibleVersion(const VersionNumber& in);
-}
+namespace header_parser {
+std::expected<RecordHeader, std::string> Parse(
+    const std::filesystem::path& header_path);
+std::expected<void, std::string> IsCompatibleVersion(const VersionNumber& in);
+}  // namespace header_parser

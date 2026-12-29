@@ -9,21 +9,18 @@
 
 #pragma once
 
+#include <CLI/App.hpp>
 #include <cstddef>
 #include <cstdint>
 
-#include <CLI/App.hpp>
+namespace commands::replay {
+struct Arguments {
+    size_t index{};
+    std::string path;
+    bool not_seed;
+};
 
-namespace commands::replay
-{
-    struct Arguments
-    {
-        size_t index{};
-        std::string path;
-        bool not_seed;
-    };
-
-    void Register(CLI::App& app, Arguments& arguments);
-    bool WasParsed(const CLI::App& app);
-    void Run(const Arguments& arguments);
-}
+void Register(CLI::App& app, Arguments& arguments);
+bool WasParsed(const CLI::App& app);
+void Run(const Arguments& arguments);
+}  // namespace commands::replay

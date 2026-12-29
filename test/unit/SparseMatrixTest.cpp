@@ -11,8 +11,7 @@
 
 #include <self/matrix/Matrix.hpp>
 
-TEST(SparseMatrixTest, Construction)
-{
+TEST(SparseMatrixTest, Construction) {
     const SparseMatrix kMatrix(65, 2);
 
     EXPECT_EQ(kMatrix.width, 65);

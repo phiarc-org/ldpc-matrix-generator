@@ -11,17 +11,15 @@
 
 #include <CLI/App.hpp>
 
-namespace commands::export_
-{
-    struct Arguments
-    {
-        size_t index;
-        std::string path;
-        std::string out;
-        bool not_seed;
-    };
+namespace commands::export_ {
+struct Arguments {
+    size_t index;
+    std::string path;
+    std::string out;
+    bool not_seed;
+};
 
-    void Register(CLI::App& app, Arguments& arguments);
-    bool WasParsed(const CLI::App& app);
-    void Run(const Arguments& arguments);
-}
+void Register(CLI::App& app, Arguments& arguments);
+bool WasParsed(const CLI::App& app);
+void Run(const Arguments& arguments);
+}  // namespace commands::export_

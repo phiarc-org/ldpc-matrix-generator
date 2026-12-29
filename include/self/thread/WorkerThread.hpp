@@ -9,30 +9,26 @@
 
 #pragma once
 
-#include <self/util/Queue.hpp>
-#include <self/core/request/SeedRequest.hpp>
-#include <self/common/Logger.hpp>
-#include <self/core/request/RecordRequest.hpp>
 #include <self/common/Config.hpp>
-#include <self/matrix/Matrix.hpp>
+#include <self/common/Logger.hpp>
 #include <self/core/TestData.hpp>
-#include <self/util/GaussianGenerator.hpp>
+#include <self/core/request/RecordRequest.hpp>
+#include <self/core/request/SeedRequest.hpp>
+#include <self/matrix/Matrix.hpp>
 #include <self/method/GenerateMethod.hpp>
+#include <self/util/GaussianGenerator.hpp>
+#include <self/util/Queue.hpp>
 
-class WorkerThread
-{
-public:
-    WorkerThread(
-        const size_t& number,
-        const Config& config,
-        const GenerateMethod& method,
-        BlockingQueue<SeedRequest>& seeds,
-        BlockingQueue<RecordRequest>& recorder
-    );
+class WorkerThread {
+   public:
+    WorkerThread(const size_t& number, const Config& config,
+                 const GenerateMethod& method,
+                 BlockingQueue<SeedRequest>& seeds,
+                 BlockingQueue<RecordRequest>& recorder);
 
     void Run(const std::stop_token& st);
 
-private:
+   private:
     ThreadLogger logger_;
 
     const Config& config_;
@@ -43,5 +39,6 @@ private:
     BlockingQueue<SeedRequest>& seeds_;
     BlockingQueue<RecordRequest>& recorder_;
 
-    double count_frac_ = static_cast<double>(matrix_.width - matrix_.height) / static_cast<double>(64 * test_data::data.size()) * 100;
+    double count_frac_ = static_cast<double>(matrix_.width - matrix_.height) /
+                         static_cast<double>(64 * test_data::data.size()) * 100;
 };

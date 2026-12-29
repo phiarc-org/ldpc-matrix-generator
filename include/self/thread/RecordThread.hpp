@@ -16,14 +16,14 @@
 #include <self/core/request/RecordRequest.hpp>
 #include <self/util/Queue.hpp>
 
-class RecordThread
-{
-public:
-    RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests, bool& is_failed);
+class RecordThread {
+   public:
+    RecordThread(const Config& config, BlockingQueue<RecordRequest>& requests,
+                 bool& is_failed);
 
     void Run();
 
-private:
+   private:
     const Config& config_;
     ThreadLogger logger_;
 
@@ -39,4 +39,3 @@ private:
     static constexpr double kEmptyFailureRate{};
     static constexpr uint64_t kEmptySeed{};
 };
-

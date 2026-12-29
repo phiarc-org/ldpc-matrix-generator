@@ -11,8 +11,7 @@
 
 #include <self/matrix/Matrix.hpp>
 
-TEST(TannerMatrixTest, ConstructionFromSparseMatrix)
-{
+TEST(TannerMatrixTest, ConstructionFromSparseMatrix) {
     SparseMatrix sparse(5, 3);
     sparse.adjacency_list.neighbors = {1, 4, 2};
     sparse.adjacency_list.offsets = {0, 2, 3, 3};
@@ -22,14 +21,17 @@ TEST(TannerMatrixTest, ConstructionFromSparseMatrix)
     EXPECT_EQ(kTanner.width, 5);
     EXPECT_EQ(kTanner.height, 3);
 
-    EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{1, 4, 2}));
-    EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 2, 3, 3}));
-    EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 0, 1, 2, 2, 3}));
-    EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1, 0}));
+    EXPECT_EQ(kTanner.check_to_variable.neighbors,
+              (std::vector<size_t>{1, 4, 2}));
+    EXPECT_EQ(kTanner.check_to_variable.offsets,
+              (std::vector<size_t>{0, 2, 3, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.offsets,
+              (std::vector<size_t>{0, 0, 1, 2, 2, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.neighbors,
+              (std::vector<size_t>{0, 1, 0}));
 }
 
-TEST(TannerMatrixTest, HandlesEmptyColumns)
-{
+TEST(TannerMatrixTest, HandlesEmptyColumns) {
     SparseMatrix sparse(3, 2);
     sparse.adjacency_list.neighbors = {0, 2};
     sparse.adjacency_list.offsets = {0, 1, 2};
@@ -40,13 +42,14 @@ TEST(TannerMatrixTest, HandlesEmptyColumns)
     EXPECT_EQ(kTanner.height, 2);
 
     EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{0, 2}));
-    EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 1, 2}));
-    EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 1, 1, 2}));
+    EXPECT_EQ(kTanner.check_to_variable.offsets,
+              (std::vector<size_t>{0, 1, 2}));
+    EXPECT_EQ(kTanner.variable_to_check.offsets,
+              (std::vector<size_t>{0, 1, 1, 2}));
     EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1}));
 }
 
-TEST(TannerMatrixTest, HandlesDegreeOneNodes)
-{
+TEST(TannerMatrixTest, HandlesDegreeOneNodes) {
     SparseMatrix sparse(2, 2);
     sparse.adjacency_list.neighbors = {0, 0, 1};
     sparse.adjacency_list.offsets = {0, 1, 3};
@@ -55,14 +58,17 @@ TEST(TannerMatrixTest, HandlesDegreeOneNodes)
 
     EXPECT_EQ(kTanner.width, 2);
     EXPECT_EQ(kTanner.height, 2);
-    EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{0, 0, 1}));
-    EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 1, 3}));
-    EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 2, 3}));
-    EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1, 1}));
+    EXPECT_EQ(kTanner.check_to_variable.neighbors,
+              (std::vector<size_t>{0, 0, 1}));
+    EXPECT_EQ(kTanner.check_to_variable.offsets,
+              (std::vector<size_t>{0, 1, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.offsets,
+              (std::vector<size_t>{0, 2, 3}));
+    EXPECT_EQ(kTanner.variable_to_check.neighbors,
+              (std::vector<size_t>{0, 1, 1}));
 }
 
-TEST(TannerMatrixTest, HandlesAdjacentEmptyColumns)
-{
+TEST(TannerMatrixTest, HandlesAdjacentEmptyColumns) {
     SparseMatrix sparse(6, 2);
     sparse.adjacency_list.neighbors = {0, 4};
     sparse.adjacency_list.offsets = {0, 1, 2};
@@ -72,7 +78,9 @@ TEST(TannerMatrixTest, HandlesAdjacentEmptyColumns)
     EXPECT_EQ(kTanner.width, 6);
     EXPECT_EQ(kTanner.height, 2);
     EXPECT_EQ(kTanner.check_to_variable.neighbors, (std::vector<size_t>{0, 4}));
-    EXPECT_EQ(kTanner.check_to_variable.offsets, (std::vector<size_t>{0, 1, 2}));
-    EXPECT_EQ(kTanner.variable_to_check.offsets, (std::vector<size_t>{0, 1, 1, 1, 1, 2, 2}));
+    EXPECT_EQ(kTanner.check_to_variable.offsets,
+              (std::vector<size_t>{0, 1, 2}));
+    EXPECT_EQ(kTanner.variable_to_check.offsets,
+              (std::vector<size_t>{0, 1, 1, 1, 1, 2, 2}));
     EXPECT_EQ(kTanner.variable_to_check.neighbors, (std::vector<size_t>{0, 1}));
 }

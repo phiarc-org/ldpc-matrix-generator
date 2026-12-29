@@ -11,16 +11,15 @@
 
 #include <CLI/App.hpp>
 
-namespace commands::analyze
-{
-    struct Arguments
-    {
-        std::string path;
-    };
+namespace commands::analyze {
+struct Arguments {
+    std::string path;
+};
 
-    void Register(CLI::App& app, Arguments& arguments);
-    bool WasParsed(const CLI::App& app);
-    void Run(const Arguments& arguments);
+void Register(CLI::App& app, Arguments& arguments);
+bool WasParsed(const CLI::App& app);
+void Run(const Arguments& arguments);
 
-    constexpr std::array<double, 8> kPercentLocation = {0, 1, 5, 10, 25, 50, 75, 100};
-}
+constexpr std::array<double, 8> kPercentLocation = {0,  1,  5,  10,
+                                                    25, 50, 75, 100};
+}  // namespace commands::analyze

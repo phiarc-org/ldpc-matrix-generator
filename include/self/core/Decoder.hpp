@@ -11,10 +11,10 @@
 
 #include <self/matrix/Matrix.hpp>
 
-class LdpcDecoder
-{
-public:
-    explicit LdpcDecoder(const SparseMatrix& matrix, double sigma, double alpha);
+class LdpcDecoder {
+   public:
+    explicit LdpcDecoder(const SparseMatrix& matrix, double sigma,
+                         double alpha);
 
     [[nodiscard]] std::vector<bool> GetDecodedBits() const;
     void LoadSignal(std::vector<double>& received_signal);
@@ -24,7 +24,7 @@ public:
     void RunNmsIteration();
     [[nodiscard]] bool SatisfiesParityChecks() const;
 
-private:
+   private:
     const TannerMatrix tanner_matrix_;
     const SparseMatrix& encoder_matrix_;
 
@@ -35,5 +35,4 @@ private:
 
     std::vector<double> channel_llr_;
     std::vector<double> check_to_variable_messages_;
-
 };
