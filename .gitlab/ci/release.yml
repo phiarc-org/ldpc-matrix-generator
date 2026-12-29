@@ -21,9 +21,10 @@ release_enable:
   image:
     name: registry.gitlab.com/phiarc/ci-images:release-prepare-debian-13
   script:
-    - VERSION="$(cat LATEST)"
     - cp -r .gitlab/shell/release-enable.sh /tmp
-    - bash /tmp/release-enable.sh
+    - |
+      VERSION="$(cat LATEST)" \
+      bash /tmp/release-enable.sh
 
 #release_build:
 # TODO(release): add build job for Windows, macOS and Linux
