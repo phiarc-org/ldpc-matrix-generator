@@ -24,3 +24,21 @@ TEST(DecoderTest, DecodesNoiselessSignal) {
     EXPECT_EQ(decoder.GetDecodedBits(),
               (std::vector<bool>{true, false, true, false}));
 }
+
+TEST(DecoderTest, DecodesNoisySignal) {
+    SparseMatrix matrix(4, 2);
+    matrix.adjacency_list.neighbors = {0, 2, 1, 3};
+    matrix.adjacency_list.offsets = {0, 2, 4};
+
+    std::vector<double> signal = {0.1, 1.1, -0.7, 0.8};
+
+    LdpcDecoder decoder(matrix, 1.0, 0.8);
+    decoder.LoadSignal(signal);
+
+    EXPECT_FALSE(decoder.SatisfiesParityChecks());
+
+    EXPECT_TRUE(decoder.Decode(16));
+    EXPECT_TRUE(decoder.SatisfiesParityChecks());
+    EXPECT_EQ(decoder.GetDecodedBits(),
+              (std::vector<bool>{true, false, true, false}));
+}
