@@ -1,6 +1,8 @@
 
 format:
   stage: format
+  rules:
+    - if: '$RELEASE_FLAG == ""'
   image:
     name: registry.gitlab.com/phiarc/ci-images:format-debian-13
   script:
