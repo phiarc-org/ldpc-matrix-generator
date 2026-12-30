@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
-// Path /test/unit/DecoderTest.cpp
+// Path /tests/unit/DecoderTest.cpp
 // Tests for Decoder.
 
 #include <gtest/gtest.h>

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
-// Path /test/unit/TannerMatrixTest.cpp
+// Path /tests/unit/TannerMatrixTest.cpp
 // Tests for Tanner Matrix.
 
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
-// Path /test/unit/SparseMatrixTest.cpp
+// Path /tests/unit/SparseMatrixTest.cpp
 // Tests for SparseMatrix.
 
 
