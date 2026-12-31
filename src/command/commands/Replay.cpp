@@ -65,8 +65,10 @@ void Run(const Arguments& arguments) {
             static_cast<int64_t>(arguments.index * sizeof(uint64_t)));
         seed_file.read(reinterpret_cast<char*>(&seed), sizeof(uint64_t));
 
-        if (seed_file.fail() || seed_file.gcount() != sizeof(uint64_t))
+        if (seed_file.fail() || seed_file.gcount() != sizeof(uint64_t)) {
             std::cerr << "Read record seed file failed";
+            return;
+        }
     }
 
     std::mt19937_64 rng(seed);
