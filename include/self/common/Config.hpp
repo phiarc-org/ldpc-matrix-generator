@@ -61,7 +61,7 @@ struct Config {
     Test test{};
     Storage storage{};
 
-    static std::expected<Config, std::string> Load(
+    static std::expected<Config, std::string_view> Load(
         std::string_view config_path);
     std::expected<void, std::string_view> Check() const;
 };

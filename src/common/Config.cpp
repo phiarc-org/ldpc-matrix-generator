@@ -15,7 +15,7 @@
 #include <string>
 #include <toml++/toml.hpp>
 
-std::expected<Config, std::string> Config::Load(
+std::expected<Config, std::string_view> Config::Load(
     const std::string_view config_path) {
     try {
         toml::table config = toml::parse_file(config_path);
@@ -76,90 +76,85 @@ std::expected<Config, std::string> Config::Load(
 
         if (std::expected<void, std::string_view> result_check = result.Check();
             !result_check)
-            return std::unexpected(std::string(result_check.error()));
+            return std::unexpected(result_check.error());
 
         return result;
     } catch (const toml::parse_error& error) {
-        return std::unexpected(std::string(error.description()));
+        return std::unexpected(error.description());
     }
 }
 
 std::expected<void, std::string_view> Config::Check() const {
     if (general.workers == 0)
-        return std::unexpected(
-            std::string("Workers must be greater than zero."));
+        return std::unexpected("Workers must be greater than zero.");
     if (general.seed_queue_size == 0)
-        return std::unexpected(
-            std::string("SeedQueueSize must be greater than zero."));
+        return std::unexpected("SeedQueueSize must be greater than zero.");
     if (general.record_queue_size == 0)
-        return std::unexpected(
-            std::string("RecordQueueSize must be greater than zero."));
+        return std::unexpected("RecordQueueSize must be greater than zero.");
     if (generation.check_bit_count == 0)
-        return std::unexpected(
-            std::string("CheckBitCount must be greater than zero."));
+        return std::unexpected("CheckBitCount must be greater than zero.");
     if (generation.information_bit_count == 0)
         return std::unexpected(
-            std::string("InformationBitCount must be greater than zero."));
+            "InformationBitCount must be greater than zero.");
     if (generation.check_bit_count >
         std::numeric_limits<size_t>::max() - generation.information_bit_count)
         return std::unexpected(
-            std::string("CheckBitCount plus InformationBitCount exceeds the "
-                        "supported range."));
+            "CheckBitCount plus InformationBitCount exceeds the "
+            "supported range.");
     if (generation.method == GenerateMethodType::Unknown)
         return std::unexpected(
-            std::string("Method does not name a supported generation method."));
+            "Method does not name a supported generation method.");
     if (!std::isfinite(generation.row_weight_center) ||
         generation.row_weight_center < 0 ||
         generation.row_weight_center >
             static_cast<double>(generation.matrix_width))
         return std::unexpected(
-            std::string("RowWeightCenter must be finite and between zero and "
-                        "the matrix width."));
+            "RowWeightCenter must be finite and between zero and "
+            "the matrix width.");
     if (!std::isfinite(generation.row_weight_standard_deviation) ||
         generation.row_weight_standard_deviation <= 0)
         return std::unexpected(
-            std::string("RowWeightStandardDeviation must be finite and greater "
-                        "than zero."));
+            "RowWeightStandardDeviation must be finite and greater "
+            "than zero.");
     if (general.systemd_status_update_interval <= 0)
-        return std::unexpected(std::string(
-            "SystemdStatusUpdateInterval must be greater than zero."));
+        return std::unexpected(
+            "SystemdStatusUpdateInterval must be greater than zero.");
 
     if (test.data_block_count == 0)
-        return std::unexpected(
-            std::string("DataBlockCount must be greater than zero."));
+        return std::unexpected("DataBlockCount must be greater than zero.");
     if (!std::isfinite(test.channel_noise_sigma) ||
         test.channel_noise_sigma <= 0)
-        return std::unexpected(std::string(
-            "ChannelNoiseSigma must be finite and greater than zero."));
+        return std::unexpected(
+            "ChannelNoiseSigma must be finite and greater than zero.");
     if (!std::isfinite(test.nms_normalization_factor) ||
         test.nms_normalization_factor <= 0 || test.nms_normalization_factor > 1)
         return std::unexpected(
-            std::string("NmsNormalizationFactor must be greater than zero and "
-                        "at most one."));
+            ("NmsNormalizationFactor must be greater than zero and "
+             "at most one."));
     if (test.max_decoder_iterations == 0)
         return std::unexpected(
-            std::string("MaxDecoderIterations must be greater than zero."));
+            "MaxDecoderIterations must be greater than zero.");
     if (test.data_block_count >
         std::numeric_limits<size_t>::max() / generation.information_bit_count)
-        return std::unexpected(std::string(
-            "DataBlockCount is too large for InformationBitCount."));
+        return std::unexpected(
+            "DataBlockCount is too large for InformationBitCount.");
     if (test.data_block_count >
         std::numeric_limits<size_t>::max() / generation.matrix_width)
         return std::unexpected(
-            std::string("DataBlockCount is too large for the matrix width."));
+            "DataBlockCount is too large for the matrix width.");
     if (!test.same_noise_for_parallel_tests &&
         test.data_block_count * generation.matrix_width >
             std::numeric_limits<size_t>::max() / 64)
-        return std::unexpected(std::string(
-            "DataBlockCount is too large for the parallel noise samples."));
+        return std::unexpected(
+            "DataBlockCount is too large for the parallel noise samples.");
 
     if (!std::isfinite(storage.failure_rate_threshold) ||
         storage.failure_rate_threshold < 0 ||
         storage.failure_rate_threshold > 100)
-        return std::unexpected(std::string(
-            "FailureRateThreshold must be finite and between zero and 100."));
+        return std::unexpected(
+            "FailureRateThreshold must be finite and between zero and 100.");
     if (storage.output_path.empty())
-        return std::unexpected(std::string("OutputPath must not be empty."));
+        return std::unexpected(("OutputPath must not be empty."));
 
     return {};
 }

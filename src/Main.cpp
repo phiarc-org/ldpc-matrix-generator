@@ -30,7 +30,8 @@ int main(const int argc, char* argv[]) {
     else
         path = argv[1];
 
-    const std::expected<Config, std::string> config_result = Config::Load(path);
+    const std::expected<Config, std::string_view> config_result =
+        Config::Load(path);
     if (!config_result) {
         std::cerr << std::format("Failed to load config: {}",
                                  config_result.error());
