@@ -16,12 +16,14 @@ stages:
   - format
   - build
   - test
+  - sanitizer
   - release
 
 include:
   - local: .gitlab/ci/format.yml
   - local: .gitlab/ci/build.yml
   - local: .gitlab/ci/test.yml
+  - local: .gitlab/ci/sanitizer.yml
   - local: .gitlab/ci/release.yml
 
 # Runner Definitions

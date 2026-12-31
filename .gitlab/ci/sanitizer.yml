@@ -1,0 +1,60 @@
+
+sanitizer_asan:
+  stage: sanitizer
+  rules:
+    - if: '$RELEASE_FLAG == ""'
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+  needs:
+    - job: format
+  script:
+    - cmake -S . -B build-asan
+      -G Ninja
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      -DBUILD_TESTING=ON
+      -DCMAKE_C_COMPILER=clang
+      -DCMAKE_CXX_COMPILER=clang++
+      -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=address -fno-omit-frame-pointer"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address"
+    - cmake --build build-asan --parallel
+    - ctest --test-dir build-asan --output-on-failure
+
+sanitizer_ubsan:
+  stage: sanitizer
+  rules:
+    - if: '$RELEASE_FLAG == ""'
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+  needs:
+    - job: format
+  script:
+    - cmake -S . -B build-ubsan
+      -G Ninja
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      -DBUILD_TESTING=ON
+      -DCMAKE_C_COMPILER=clang
+      -DCMAKE_CXX_COMPILER=clang++
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=undefined -fno-omit-frame-pointer"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=undefined"
+    - cmake --build build-ubsan --parallel
+    - ctest --test-dir build-ubsan --output-on-failure
+
+sanitizer_tsan:
+  stage: sanitizer
+  rules:
+    - if: '$RELEASE_FLAG == ""'
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+  needs:
+    - job: format
+  script:
+    - cmake -S . -B build-tsan
+      -G Ninja
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      -DBUILD_TESTING=ON
+      -DCMAKE_C_COMPILER=clang
+      -DCMAKE_CXX_COMPILER=clang++
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=thread -fno-omit-frame-pointer"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
+    - cmake --build build-tsan --parallel
+    - ctest --test-dir build-tsan --output-on-failure
