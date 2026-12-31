@@ -9,6 +9,8 @@
 
 #pragma once
 
+#include <stop_token>
+
 #include <self/common/Config.hpp>
 #include <self/common/Logger.hpp>
 #include <self/core/TestData.hpp>
@@ -16,7 +18,6 @@
 #include <self/core/request/SeedRequest.hpp>
 #include <self/matrix/Matrix.hpp>
 #include <self/method/GenerateMethod.hpp>
-#include <self/util/GaussianGenerator.hpp>
 #include <self/util/Queue.hpp>
 
 class WorkerThread {
