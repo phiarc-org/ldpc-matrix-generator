@@ -42,3 +42,29 @@ TEST(DecoderTest, DecodesNoisySignal) {
     EXPECT_EQ(decoder.GetDecodedBits(),
               (std::vector<bool>{true, false, true, false}));
 }
+
+TEST(DecoderTest, DecodesDifferentCodewords) {
+    SparseMatrix matrix(4, 2);
+    matrix.adjacency_list.neighbors = {0, 2, 1, 3};
+    matrix.adjacency_list.offsets = {0, 2, 4};
+
+    const std::vector<std::vector<double>> kSignals = {
+        {1.0, 1.0, 1.0, 1.0},
+        {1.0, -1.0, 1.0, -1.0},
+        {-1.0, -1.0, -1.0, -1.0},
+    };
+
+    const std::vector<std::vector<bool>> kExpectedBits = {
+        {false, false, false, false},
+        {false, true, false, true},
+        {true, true, true, true},
+    };
+    for (size_t i = 0; i < kSignals.size(); i++) {
+        std::vector<double> signal = kSignals[i];
+        LdpcDecoder decoder(matrix, 0.5, 0.8);
+        decoder.LoadSignal(signal);
+
+        EXPECT_TRUE(decoder.Decode(16));
+        EXPECT_EQ(decoder.GetDecodedBits(), kExpectedBits[i]);
+    }
+}
