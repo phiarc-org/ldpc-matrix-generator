@@ -68,3 +68,16 @@ TEST(DecoderTest, DecodesDifferentCodewords) {
         EXPECT_EQ(decoder.GetDecodedBits(), kExpectedBits[i]);
     }
 }
+
+TEST(DecoderTest, AcceptsSatisfiedParityChecks) {
+    SparseMatrix matrix(4, 2);
+    matrix.adjacency_list.neighbors = {0, 2, 1, 3};
+    matrix.adjacency_list.offsets = {0, 2, 4};
+
+    std::vector<double> signal = {1.0, -1.0, 1.0, -1.0};
+
+    LdpcDecoder decoder(matrix, 0.5, 0.8);
+    decoder.LoadSignal(signal);
+
+    EXPECT_TRUE(decoder.SatisfiesParityChecks());
+}
