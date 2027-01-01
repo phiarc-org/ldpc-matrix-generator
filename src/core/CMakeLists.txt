@@ -1,3 +1,12 @@
+# =============================================================
+# Copyright (c) 2026 PhiARC Inc
+# SPDX-License-Identifier: Apache-2.0
+# https://gitlab.com/phiarc/ldpc-matrix-generator
+# =============================================================
+# Path /core/CMakeLists.txt
+# CMakeLists of core module.
+
+
 add_subdirectory(encode)
 
 add_library(LdpcMatrixGenerator_Core Decoder.cpp RecordHeader.cpp)

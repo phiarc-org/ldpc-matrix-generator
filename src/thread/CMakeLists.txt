@@ -1,3 +1,12 @@
+# =============================================================
+# Copyright (c) 2026 PhiARC Inc
+# SPDX-License-Identifier: Apache-2.0
+# https://gitlab.com/phiarc/ldpc-matrix-generator
+# =============================================================
+# Path /thread/CMakeLists.txt
+# CMakeLists of thread module.
+
+
 add_library(LdpcMatrixGenerator_Thread WorkerThread.cpp RecordThread.cpp SeedGeneratorThread.cpp)
 add_library(LdpcMatrixGenerator::Thread ALIAS LdpcMatrixGenerator_Thread)
 

@@ -1,3 +1,11 @@
+# =============================================================
+# Copyright (c) 2026 PhiARC Inc
+# SPDX-License-Identifier: Apache-2.0
+# https://gitlab.com/phiarc/ldpc-matrix-generator
+# =============================================================
+# Path /cmake/Deps.cmake
+# Download dependencies.
+
 
 include(FetchContent)
 set(FETCHCONTENT_QUIET OFF)
