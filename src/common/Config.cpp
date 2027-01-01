@@ -35,17 +35,38 @@ std::expected<Config, std::string_view> Config::Load(
 
         result.generation.matrix_seed =
             config["Generation"]["MatrixSeed"].value_or(std::random_device{}());
-        result.generation.check_bit_count =
-            config["Generation"]["CheckBitCount"].value_or(64);
-        result.generation.information_bit_count =
-            config["Generation"]["InformationBitCount"].value_or(64);
-        result.generation.row_weight_center =
-            config["Generation"]["RowWeightCenter"].value_or(6.0);
+
+        if (const auto kCheckBitCount =
+                config["Generation"]["CheckBitCount"].value<size_t>())
+            result.generation.check_bit_count = kCheckBitCount.value();
+        else
+            return std::unexpected(
+                "CheckBitCount must exist and be of type size_t");
+
+        if (const auto kInformationBitCount =
+                config["Generation"]["InformationBitCount"].value<size_t>())
+            result.generation.information_bit_count =
+                kInformationBitCount.value();
+        else
+            return std::unexpected(
+                "InformationBitCount must exist and be of type size_t");
+
+        if (const auto kRowWeightCenter =
+                config["Generation"]["RowWeightCenter"].value<double>())
+            result.generation.row_weight_center = kRowWeightCenter.value();
+        else
+            return std::unexpected(
+                "RowWeightCenter must exist and be of type double");
+
         result.generation.row_weight_standard_deviation =
             config["Generation"]["RowWeightStandardDeviation"].value_or(0.5);
-        result.generation.method =
-            ParseGenerateMethodType(config["Generation"]["Method"].value_or(
-                "lower_triangular_only_random"));
+
+        if (const auto kMethod =
+                config["Generation"]["Method"].value<std::string>())
+            result.generation.method = ParseGenerateMethodType(kMethod.value());
+        else
+            return std::unexpected("Method must exist");
+
         result.generation.matrix_height = result.generation.check_bit_count;
         result.generation.matrix_width =
             result.generation.check_bit_count +
