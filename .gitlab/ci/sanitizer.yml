@@ -4,7 +4,7 @@ sanitizer_asan:
   rules:
     - if: '$RELEASE_FLAG == ""'
   image:
-    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-fedora-43
   needs:
     - job: format
   script:
@@ -14,8 +14,8 @@ sanitizer_asan:
       -DBUILD_TESTING=ON
       -DCMAKE_C_COMPILER=clang
       -DCMAKE_CXX_COMPILER=clang++
-      -DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=address -fno-omit-frame-pointer"
-      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address"
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=address -fno-omit-frame-pointer -stdlib=libc++"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address -stdlib=libc++"
     - cmake --build build-asan --parallel
     - ctest --test-dir build-asan --output-on-failure
 
@@ -24,7 +24,7 @@ sanitizer_ubsan:
   rules:
     - if: '$RELEASE_FLAG == ""'
   image:
-    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-fedora-43
   needs:
     - job: format
   script:
@@ -34,8 +34,8 @@ sanitizer_ubsan:
       -DBUILD_TESTING=ON
       -DCMAKE_C_COMPILER=clang
       -DCMAKE_CXX_COMPILER=clang++
-      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=undefined -fno-omit-frame-pointer"
-      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=undefined"
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=undefined -fno-omit-frame-pointer -stdlib=libc++"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=undefined -stdlib=libc++"
     - cmake --build build-ubsan --parallel
     - ctest --test-dir build-ubsan --output-on-failure
 
@@ -44,7 +44,7 @@ sanitizer_tsan:
   rules:
     - if: '$RELEASE_FLAG == ""'
   image:
-    name: registry.gitlab.com/phiarc/ci-images:sanitizer-debian-13
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-fedora-43
   needs:
     - job: format
   script:
@@ -54,7 +54,27 @@ sanitizer_tsan:
       -DBUILD_TESTING=ON
       -DCMAKE_C_COMPILER=clang
       -DCMAKE_CXX_COMPILER=clang++
-      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=thread -fno-omit-frame-pointer"
-      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
+      -DCMAKE_CXX_FLAGS="-O2 -g -Wall -Wextra -Wpedantic -fsanitize=thread -fno-omit-frame-pointer -stdlib=libc++"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread -stdlib=libc++"
     - cmake --build build-tsan --parallel
     - ctest --test-dir build-tsan --output-on-failure
+
+sanitizer_msan:
+  stage: sanitizer
+  rules:
+    - if: '$RELEASE_FLAG == ""'
+  image:
+    name: registry.gitlab.com/phiarc/ci-images:sanitizer-msan-fedora-43
+  needs:
+    - job: format
+  script:
+    - cmake -S . -B build-msan
+      -DCMAKE_C_COMPILER=clang
+      -DCMAKE_CXX_COMPILER=clang++
+      -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      -DCMAKE_C_FLAGS="-O2 -g -fsanitize=memory -fsanitize-memory-track-origins=2 -fno-omit-frame-pointer"
+      -DCMAKE_CXX_FLAGS="-O2 -g -fsanitize=memory -fsanitize-memory-track-origins=2 -fno-omit-frame-pointer -nostdinc++ -isystem /opt/libcxx-msan/include/c++/v1"
+      -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=memory -fsanitize-memory-track-origins=2 -fsanitize-link-c++-runtime -nostdlib++"
+      -DCMAKE_CXX_STANDARD_LIBRARIES="-L/opt/libcxx-msan/lib -lc++ -lc++abi -lgcc_s -lm -Wl,-rpath,/opt/libcxx-msan/lib"
+    - cmake --build build-msan --parallel
+    - ctest --test-dir build-msan --output-on-failure
