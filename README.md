@@ -177,4 +177,4 @@ GitHub Actions CI builds and executes the test suite on Ubuntu, Windows, and mac
 
 ## License
 
-Copyright (c) 2026 PhiARC Inc. Licensed under the [Apache License 2.0](LICENSE).
+Copyright (c) 2026-2027 PhiARC Inc. Licensed under the [Apache License 2.0](LICENSE).

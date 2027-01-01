@@ -1,5 +1,5 @@
 // =============================================================
-// Copyright (c) 2026 PhiARC Inc
+// Copyright (c) 2026-2027 PhiARC Inc
 // Licensed under the Apache 2.0.
 // https://gitlab.com/phiarc/ldpc-matrix-generator
 // =============================================================
@@ -26,7 +26,8 @@ inline constexpr std::string_view kCompatibleVersion = "@COMPATIBLE_VERSION@";
 inline constexpr VersionNumber kCompatibleVersionNumber =
     VersionNumber::Parse(kCompatibleVersion).value();
 
-inline constexpr std::string_view kCopyright = "Copyright (c) 2026 PhiARC Inc";
+inline constexpr std::string_view kCopyright =
+    "Copyright (c) 2026-2027 PhiARC Inc";
 
 inline constexpr std::string_view kLicense = "Licensed under the Apache 2.0";
 
