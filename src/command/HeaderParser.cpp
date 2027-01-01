@@ -9,9 +9,9 @@
 
 #include <self/command/HeaderParser.hpp>
 
+#include <Project.hpp>
 #include <charconv>
 #include <cstdint>
-#include <project.hpp>
 #include <toml++/toml.hpp>
 #include <utility>
 

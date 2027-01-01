@@ -35,8 +35,8 @@ set(PROJECT_DESCRIPTION "A generator and tester for LDPC matrix.")
 
 file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/generated")
 configure_file(
-    cmake/project.hpp.in
-    "${PROJECT_BINARY_DIR}/generated/project.hpp"
+        cmake/Project.hpp.in
+    "${PROJECT_BINARY_DIR}/generated/Project.hpp"
     @ONLY
 )
 

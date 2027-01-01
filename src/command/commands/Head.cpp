@@ -9,7 +9,7 @@
 
 #include <self/command/commands/Head.hpp>
 
-#include <project.hpp>
+#include <Project.hpp>
 
 #include <self/command/HeaderParser.hpp>
 #include <self/core/RecordHeader.hpp>

@@ -8,8 +8,8 @@
 
 
 #include <CLI/CLI.hpp>
+#include <Project.hpp>
 #include <format>
-#include <project.hpp>
 
 #include <self/command/commands/Analyze.hpp>
 #include <self/command/commands/Export.hpp>
