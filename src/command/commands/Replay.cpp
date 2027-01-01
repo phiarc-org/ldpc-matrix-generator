@@ -12,6 +12,7 @@
 #include <random>
 
 #include <self/command/HeaderParser.hpp>
+#include <self/command/SeedReader.hpp>
 #include <self/core/RecordHeader.hpp>
 #include <self/method/methods/LowerTriangularOnlyRandom.hpp>
 
@@ -48,30 +49,20 @@ void Run(const Arguments& arguments) {
     }
     const RecordHeader header = header_result.value();
 
-    uint64_t seed;
-    if (arguments.not_seed) {
-        std::mt19937_64 rng(header.seed);
-        rng.discard(arguments.index);
-        seed = rng();
-    } else {
-        const std::string kSeedPath = arguments.path + ".seed";
-        std::ifstream seed_file(kSeedPath, std::ios::binary);
-        if (!seed_file.is_open()) {
-            std::cerr << kSeedPath << " open failed\n";
-            return;
-        }
+    std::optional<std::string> seed_path;
+    if (arguments.not_seed)
+        seed_path = std::nullopt;
+    else
+        seed_path = arguments.path + ".seed";
 
-        seed_file.seekg(
-            static_cast<int64_t>(arguments.index * sizeof(uint64_t)));
-        seed_file.read(reinterpret_cast<char*>(&seed), sizeof(uint64_t));
-
-        if (seed_file.fail() || seed_file.gcount() != sizeof(uint64_t)) {
-            std::cerr << "Read record seed file failed";
-            return;
-        }
+    const auto seed =
+        seed_reader::GetSeed(header.seed, arguments.index, seed_path);
+    if (!seed) {
+        std::cerr << seed.error();
+        return;
     }
 
-    std::mt19937_64 rng(seed);
+    std::mt19937_64 rng(seed.value());
 
     SparseMatrix matrix(header.width, header.height);
     generate_method::Generate(header.method, matrix, rng);
